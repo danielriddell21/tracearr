@@ -31,7 +31,9 @@ func TestBackendsDupLate(t *testing.T) {
 	tid2 := TraceIDFor(salt, "late", "root")
 	root2 := trace.NewSpanContext(trace.SpanContextConfig{TraceID: tid2, SpanID: SpanIDFor(salt, "late", "root"), TraceFlags: trace.FlagsSampled, Remote: true})
 
-	exps := map[string]*struct{ tp interface{ ForceFlush(context.Context) error } }{}
+	exps := map[string]*struct {
+		tp interface{ ForceFlush(context.Context) error }
+	}{}
 	_ = exps
 	var tps []*struct {
 		ep endpoint

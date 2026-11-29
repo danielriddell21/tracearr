@@ -121,3 +121,17 @@ func normKeys(v any) []string {
 		return nil
 	}
 }
+
+// Fmt is the host-provided `fmt(format, [args])` (registered in both engines;
+// CEL's own format() has no %02d, expr has no printf). Integral floats (every
+// JSON number) are passed to Sprintf as int64 so %d works.
+func Fmt(format string, args []any) string {
+	a := make([]any, len(args))
+	for i, v := range args {
+		if f, ok := v.(float64); ok && f == math.Trunc(f) && math.Abs(f) < 1e18 {
+			v = int64(f)
+		}
+		a[i] = v
+	}
+	return fmt.Sprintf(format, a...)
+}

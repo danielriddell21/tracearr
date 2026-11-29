@@ -228,24 +228,3 @@ func EventView(e fixtures.Event) map[string]any {
 	}
 	return map[string]any{"source": e.Source, "type": e.Type, "id": e.ID, "keys": keys, "attrs": attrs}
 }
-
-// SpanName evaluates the model's span rules for an event.
-func (m *Model) SpanName(e fixtures.Event) (name, kind string, ok bool, err error) {
-	act := map[string]any{"event": EventView(e)}
-	for _, r := range m.Spans {
-		v, err := r.When.prog.Eval(act)
-		if err != nil {
-			return "", "", false, err
-		}
-		if b, _ := v.(bool); b {
-			n, err := (&Source{Name: m.Name}).tmpl(r.Name, act, "span.name")
-			return n, r.Kind, true, err
-		}
-	}
-	return "", "", false, nil
-}
-
-// RootName evaluates the root name template for the trace's first event.
-func (m *Model) RootName(e fixtures.Event) (string, error) {
-	return (&Source{Name: m.Name}).tmpl(m.Root, map[string]any{"event": EventView(e)}, "root.name")
-}

@@ -2,7 +2,6 @@
 package expreng
 
 import (
-	"fmt"
 	"reflect"
 
 	"github.com/expr-lang/expr"
@@ -35,9 +34,10 @@ func sample(t def.VarType) any {
 
 var funcs = []expr.Option{
 	expr.Function("str", func(p ...any) (any, error) { return def.Str(p[0]), nil }, new(func(any) string)),
-	// expr has no printf builtin; this is host-provided (CEL has "...".format()).
-	expr.Function("sprintf", func(p ...any) (any, error) { return fmt.Sprintf(p[0].(string), p[1:]...), nil },
-		new(func(string, ...any) string)),
+	expr.Function("fmt", func(p ...any) (any, error) {
+		l, _ := p[1].([]any)
+		return def.Fmt(p[0].(string), l), nil
+	}, new(func(string, []any) string)),
 }
 
 type program struct{ p *vm.Program }

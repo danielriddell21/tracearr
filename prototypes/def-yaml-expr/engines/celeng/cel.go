@@ -55,6 +55,11 @@ func (e *Engine) env(decls []def.Decl) (*cel.Env, error) {
 		cel.OptionalTypes(),
 		ext.Strings(),
 		ext.Lists(),
+		cel.Function("fmt", cel.Overload("fmt_string_list", []*cel.Type{cel.StringType, cel.ListType(cel.DynType)}, cel.StringType,
+			cel.BinaryBinding(func(f, a ref.Val) ref.Val {
+				l, _ := ToGo(a).([]any)
+				return types.String(def.Fmt(string(f.(types.String)), l))
+			}))),
 		cel.Function("str", cel.Overload("str_dyn", []*cel.Type{cel.DynType}, cel.StringType,
 			cel.UnaryBinding(func(v ref.Val) ref.Val { return types.String(def.Str(ToGo(v))) }))),
 	}

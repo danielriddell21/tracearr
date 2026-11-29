@@ -40,10 +40,10 @@ type bcase struct {
 }
 
 var bcases = []bcase{
-	{"a-3h", "arr-movie-happy", func(_, l, now time.Time) time.Duration { return now.Add(-3*time.Hour).Sub(l) }},
-	{"a-now", "arr-movie-happy", func(_, l, now time.Time) time.Duration { return now.Add(-2*time.Minute).Sub(l) }},
-	{"f-end1h", "arr-multi-day", func(_, l, now time.Time) time.Duration { return now.Add(-1*time.Hour).Sub(l) }},
-	{"f-start6d", "arr-multi-day", func(f, _, now time.Time) time.Duration { return now.Add(-6*24*time.Hour).Sub(f) }},
+	{"a-3h", "arr-movie-happy", func(_, l, now time.Time) time.Duration { return now.Add(-3 * time.Hour).Sub(l) }},
+	{"a-now", "arr-movie-happy", func(_, l, now time.Time) time.Duration { return now.Add(-2 * time.Minute).Sub(l) }},
+	{"f-end1h", "arr-multi-day", func(_, l, now time.Time) time.Duration { return now.Add(-1 * time.Hour).Sub(l) }},
+	{"f-start6d", "arr-multi-day", func(f, _, now time.Time) time.Duration { return now.Add(-6 * 24 * time.Hour).Sub(f) }},
 }
 
 type endpoint struct{ name, otlp, query string }
@@ -90,13 +90,13 @@ type searchView struct {
 }
 
 type result struct {
-	Case     string                           `json:"case"`
-	Strategy string                           `json:"strategy"`
-	Phase    string                           `json:"phase"`
-	Backend  string                           `json:"backend"`
-	ByID     map[string]traceView             `json:"by_id"`
-	Search   []searchView                     `json:"search"`
-	Expected map[string]int                   `json:"expected_spans_by_trace"`
+	Case     string               `json:"case"`
+	Strategy string               `json:"strategy"`
+	Phase    string               `json:"phase"`
+	Backend  string               `json:"backend"`
+	ByID     map[string]traceView `json:"by_id"`
+	Search   []searchView         `json:"search"`
+	Expected map[string]int       `json:"expected_spans_by_trace"`
 }
 
 func TestBackends(t *testing.T) {
@@ -220,7 +220,6 @@ func queryAll(t *testing.T, runs []*run, phase string, now time.Time) []result {
 	return out
 }
 
-
 func getJSON(u string, v any) error {
 	resp, err := http.Get(u)
 	if err != nil {
@@ -283,7 +282,7 @@ func normID(s string) string {
 
 type flatSpan struct {
 	id, parent, name, state string
-	start, end           int64
+	start, end              int64
 }
 
 func analyse(spans []flatSpan) traceView {

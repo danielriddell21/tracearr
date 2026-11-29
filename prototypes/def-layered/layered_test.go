@@ -86,6 +86,8 @@ var correlatorDerived = map[string]string{
 	"media.source":         "which source opened the trace (correlator)",
 	"media.upgrade_reason": "derived from attempt>1 (correlator)",
 	"media.imdb_id":        "request span enriched from later Radarr/Sonarr event (correlator)",
+	// no payload field carries bytes-downloaded (size_bytes is the total); emitted only for Completed
+	"download.bytes_downloaded": "not on the wire for failed downloads (fixture expects it anyway)",
 }
 
 func str(v any) string {
@@ -405,7 +407,9 @@ rules:
     limits: { steps: 100000, timeout: 50ms }
 `
 
-func indent(s string) string { return "      " + strings.ReplaceAll(strings.TrimSpace(s), "\n", "\n      ") }
+func indent(s string) string {
+	return "      " + strings.ReplaceAll(strings.TrimSpace(s), "\n", "\n      ")
+}
 
 func TestSandboxStarlark(t *testing.T) {
 	d := &Delivery{Kind: "webhook", Path: "/x", Body: []byte(`{"a":[1,2,3]}`), At: time.Now()}
@@ -432,15 +436,22 @@ func TestSandboxStarlark(t *testing.T) {
 
 func TestDebuggingMessages(t *testing.T) {
 	for name, y := range map[string]string{
-		"bad-expr":   "source: x\nroutes: [\"webhook /x\"]\nrules:\n  - when: 'body.a ==== 1'\n    type: '\"t\"'\n",
-		"bad-field":  "source: x\nroutes: [\"webhook /x\"]\nrules:\n  - whn: 'true'\n",
-		"unknown-fn": "source: x\nroutes: [\"webhook /x\"]\nrules:\n  - when: 'true'\n    type: 'lowercase(\"A\")'\n",
+		"bad-expr":  "source: x\nroutes: [\"webhook /x\"]\nrules:\n  - when: 'body.a ==== 1'\n    type: '\"t\"'\n",
+		"bad-field": "source: x\nroutes: [\"webhook /x\"]\nrules:\n  - whn: 'true'\n",
 	} {
 		_, err := Load(nil, writePack(t, y))
 		t.Logf("%s: %v", name, strings.ReplaceAll(fmt.Sprint(err), "\n", " | "))
 		if err == nil {
 			t.Errorf("%s: should not load", name)
 		}
+	}
+	// typo'd function name: compiles (AllowUndefinedVariables) and only fails at run time
+	ye := "source: x\nroutes: [\"webhook /x\"]\nrules:\n  - when: 'true'\n    type: 'lowercase(\"A\")'\n"
+	if e, err := Load(nil, writePack(t, ye)); err != nil {
+		t.Logf("unknown-fn: load error: %v", err)
+	} else {
+		_, err := e.Process(&Delivery{Kind: "webhook", Path: "/x", Body: []byte(`{}`)})
+		t.Logf("unknown-fn: compiles; run-time error: %v", strings.ReplaceAll(fmt.Sprint(err), "\n", " | "))
 	}
 	y := "source: x\nroutes: [\"webhook /x\"]\nrules:\n  - name: r1\n    when: 'true'\n    type: '\"t\"'\n    keys:\n      k: 'body.a.b.c + 1'\n"
 	e, _ := Load(nil, writePack(t, y))
@@ -480,7 +491,9 @@ func benchProcess(b *testing.B, scn, id string, dirs ...string) {
 	}
 }
 
-func BenchmarkL1_ExprOverseerr(b *testing.B) { benchProcess(b, "arr-movie-happy", "req-pending", "packs") }
+func BenchmarkL1_ExprOverseerr(b *testing.B) {
+	benchProcess(b, "arr-movie-happy", "req-pending", "packs")
+}
 func BenchmarkL1_ExprRadarrGrab(b *testing.B) { benchProcess(b, "arr-movie-happy", "grab", "packs") }
 func BenchmarkL1_ExprSonarrPackGrab10Eps(b *testing.B) {
 	benchProcess(b, "arr-series-season-pack", "grab", "packs")

@@ -176,18 +176,18 @@ func (b *base) buffer(op Op) (*lspan, bool) {
 }
 
 type emitOpts struct {
-	parent  trace.SpanContext // invalid => new root
-	tid     trace.TraceID
-	sid     trace.SpanID
-	name    string
-	kind    trace.SpanKind
-	start   time.Time
-	end     time.Time
-	attrs   []attribute.KeyValue
-	events  []evt
-	status  codes.Code
-	errT    string
-	links   []trace.Link
+	parent trace.SpanContext // invalid => new root
+	tid    trace.TraceID
+	sid    trace.SpanID
+	name   string
+	kind   trace.SpanKind
+	start  time.Time
+	end    time.Time
+	attrs  []attribute.KeyValue
+	events []evt
+	status codes.Code
+	errT   string
+	links  []trace.Link
 }
 
 func (b *base) emit(o emitOpts) trace.SpanContext {

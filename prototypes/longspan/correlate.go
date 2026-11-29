@@ -72,7 +72,7 @@ type workflow struct {
 }
 
 type pendingClose struct {
-	op     Op
+	op      Op
 	flushAt time.Time
 }
 

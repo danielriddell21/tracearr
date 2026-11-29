@@ -56,12 +56,16 @@ type Source struct {
 type Model struct {
 	Name     string
 	JoinKeys []string
-	Root     cTemplate
-	Spans    []struct {
-		When cExpr
-		Name cTemplate
-		Kind string
-	}
+	Links    []LinkRule
+	Fallback cTemplate
+	Spans    []cSpanRule
+}
+
+type cSpanRule struct {
+	When cExpr
+	Name cTemplate
+	Kind string
+	Root bool
 }
 
 // LoadError collects every problem in a definition directory, each with a
@@ -209,15 +213,14 @@ func (c *compiler) source(d SourceDoc, secret func(string) string) *Source {
 var modelDecls = []Decl{{"event", DynMap}}
 
 func (c *compiler) model(d ModelDoc) *Model {
-	m := &Model{Name: d.Metadata.Name, JoinKeys: d.Spec.JoinKeys}
-	m.Root = c.template(d.Spec.Root.Name, "spec.root.name", modelDecls)
+	m := &Model{Name: d.Metadata.Name, JoinKeys: d.Spec.JoinKeys, Links: d.Spec.Links}
+	if len(m.JoinKeys) == 0 {
+		c.fail(1, 1, "spec.join_keys", errors.New("at least one join key is required"))
+	}
+	m.Fallback = c.template(d.Spec.Fallback.Name, "spec.root_fallback.name", modelDecls)
 	for i, sr := range d.Spec.Spans {
 		p := fmt.Sprintf("spec.spans[%d]", i)
-		m.Spans = append(m.Spans, struct {
-			When cExpr
-			Name cTemplate
-			Kind string
-		}{c.expr(sr.When, p+".when", modelDecls, BoolKind), c.template(sr.Name, p+".name", modelDecls), sr.Kind})
+		m.Spans = append(m.Spans, cSpanRule{c.expr(sr.When, p+".when", modelDecls, BoolKind), c.template(sr.Name, p+".name", modelDecls), sr.Kind, sr.Root})
 	}
 	return m
 }

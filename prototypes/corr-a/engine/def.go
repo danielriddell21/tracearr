@@ -46,6 +46,7 @@ type Workflow struct {
 
 type AttemptDef struct {
 	Keys       []string          `yaml:"keys"`
+	Attr       string            `yaml:"attr"`        // root attr that receives the attempt number
 	LinkAttrs  map[string]string `yaml:"link_attrs"`  // when prior attempt ended OK
 	RootAttrs  map[string]string `yaml:"root_attrs"`  // when prior attempt ended OK
 	RetryAttrs map[string]string `yaml:"retry_attrs"` // when prior attempt ended in error
@@ -101,7 +102,7 @@ type Action struct {
 	// modifiers
 	Status    string   `yaml:"status"` // ok | error | unset
 	ErrorType string   `yaml:"error_type"`
-	Set       []string `yaml:"set"`        // overwrite these attrs from the event
+	Set       []string `yaml:"set"`        // close/close_root: overwrite attrs (globs) from the event
 	StartFrom []string `yaml:"start_from"` // for span: "role.start" | "role.end" | "event"
 }
 

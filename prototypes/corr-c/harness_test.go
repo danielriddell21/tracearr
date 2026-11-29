@@ -48,6 +48,10 @@ type runOpts struct {
 	Reorder   func([]fixtures.FixtureEvent) []fixtures.FixtureEvent
 	NoRestart bool
 	Out       Emitter
+	WipeState bool // restart = new engine on EMPTY state (what a truly stateless emitter does)
+	Replicas  int  // >1: events dealt round-robin to N engines
+	Shared    bool // replicas share one store (like Redis); else each has its own
+	ByKey     bool // deal by first key value hash instead of round-robin (sticky LB)
 }
 
 // run replays a scenario through Adapt + Engine. A control:restart event closes the engine and opens a NEW
@@ -61,7 +65,11 @@ func run(t testing.TB, sc *fixtures.Scenario, o runOpts) (*Collector, *Engine) {
 		out = multi{col, o.Out}
 	}
 	mk := func() *Engine {
-		st, err := OpenFileStore(path)
+		p := path
+		if o.WipeState {
+			p = filepath.Join(t.TempDir(), "x.json")
+		}
+		st, err := OpenFileStore(p)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -70,6 +78,20 @@ func run(t testing.TB, sc *fixtures.Scenario, o runOpts) (*Collector, *Engine) {
 		return e
 	}
 	eng := mk()
+	var reps []*Engine
+	if o.Replicas > 1 {
+		shared := NewMemStore()
+		for i := 0; i < o.Replicas; i++ {
+			var st Store = NewMemStore()
+			if o.Shared {
+				st = shared
+			}
+			e := NewEngine("tracearr-proto", allRules(), st, out)
+			e.F = o.F
+			reps = append(reps, e)
+		}
+	}
+	n := 0
 	evs := sc.Events
 	if o.Reorder != nil {
 		evs = o.Reorder(slices.Clone(evs))
@@ -91,6 +113,14 @@ func run(t testing.TB, sc *fixtures.Scenario, o runOpts) (*Collector, *Engine) {
 			t.Fatalf("%s: %v", fe.ID, err)
 		}
 		for _, ev := range cs {
+			if reps != nil {
+				i := n % len(reps)
+				if o.ByKey {
+					i = int(h("lb", ev.Source)[0]) % len(reps)
+				}
+				eng = reps[i]
+				n++
+			}
 			if err := eng.Process(ev); err != nil {
 				t.Fatalf("%s: %v", fe.ID, err)
 			}

@@ -15,13 +15,13 @@ import (
 
 // Auth is presets only (research 04 §4.2), plus a WASM escape hatch.
 type AuthSpec struct {
-	Preset      string    `yaml:"preset"` // none | bearer | basic | hmac
-	SecretEnv   string    `yaml:"secret_env"`
-	UserEnv     string    `yaml:"user_env"`
-	Signatures  []SigSpec `yaml:"signatures"` // hmac preset: every listed header is checked
-	WASM        string    `yaml:"wasm"`       // escape hatch: module exporting verify()
-	WASMLimits  Limits    `yaml:"wasm_limits"`
-	WASMReuse   bool      `yaml:"wasm_reuse"` // keep one instance warm instead of one per call
+	Preset     string    `yaml:"preset"` // none | bearer | basic | hmac
+	SecretEnv  string    `yaml:"secret_env"`
+	UserEnv    string    `yaml:"user_env"`
+	Signatures []SigSpec `yaml:"signatures"` // hmac preset: every listed header is checked
+	WASM       string    `yaml:"wasm"`       // escape hatch: module exporting verify()
+	WASMLimits Limits    `yaml:"wasm_limits"`
+	WASMReuse  bool      `yaml:"wasm_reuse"` // keep one instance warm instead of one per call
 }
 
 type SigSpec struct {

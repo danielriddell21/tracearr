@@ -179,17 +179,26 @@ type ModelDoc struct {
 }
 
 // ModelSpec is a deliberately tiny trace model used only by the sanity
-// key-join emitter: join keys plus span-naming expressions.
+// key-join emitter (def/sanity.go): join keys, link keys, and span-naming
+// expressions. It is NOT a correlation model (no state, no lifecycle).
 type ModelSpec struct {
-	JoinKeys []string `yaml:"join_keys"`
-	Root     struct {
+	JoinKeys []string   `yaml:"join_keys"` // events sharing a value of any of these keys form one trace
+	Links    []LinkRule `yaml:"links"`     // cross-trace links
+	Fallback struct {
 		Name Template `yaml:"name"`
-	} `yaml:"root"`
+	} `yaml:"root_fallback"` // synthetic root name when the first event is not a root rule
 	Spans []SpanRule `yaml:"spans"`
+}
+
+// LinkRule: a trace whose events carry key From=v links to the trace whose events carry key To=v.
+type LinkRule struct {
+	From string `yaml:"from"`
+	To   string `yaml:"to"`
 }
 
 type SpanRule struct {
 	When Expr     `yaml:"when"`
 	Name Template `yaml:"name"`
 	Kind string   `yaml:"kind"`
+	Root bool     `yaml:"root"` // when matched by the trace's first event, this span is the trace root
 }
