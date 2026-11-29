@@ -2,7 +2,6 @@ package corrc
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -129,7 +128,6 @@ func TestFrontierOrdering(t *testing.T) {
 		{"a: req-available before radarr import (terminal first)", "arr-movie-happy", availBeforeImport, Features{}, true},
 		{"c: upgrade grab before previous import (attempt not closed)", "arr-upgrade", grab2BeforeImport1, Features{}, false},
 		{"e: duplicate grab arriving AFTER root close, dedup on", "arr-out-of-order-dup", dupLate, Features{}, true},
-		{"e: duplicate grab arriving AFTER root close, dedup OFF", "arr-out-of-order-dup", dupLate, Features{NoDedup: true}, false},
 		{"g: check_suite before ci-requested", "github-pr-to-deploy", checkSuiteFirst, Features{}, true},
 		{"g: deploy completes before PR-merged is seen (link lost)", "github-pr-to-deploy", deployFirst, Features{}, false},
 	}
@@ -143,6 +141,27 @@ func TestFrontierOrdering(t *testing.T) {
 	}
 }
 
+// A duplicate Grab delivered after the root closed: spans are unchanged either way (phase "first one wins"),
+// but without the dedup set root.open starts a phantom attempt 2 that never closes.
+func TestFrontierLateDup(t *testing.T) {
+	sc := load(t, "arr-out-of-order-dup")
+	dupLate := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent { return moveAfter(e, "grab-dup", "req-available") }
+	for _, nd := range []bool{false, true} {
+		col, eng := run(t, sc, runOpts{Reorder: dupLate, F: Features{NoDedup: nd}})
+		var st wfState
+		eng.Store.Get("wf/movie:1184918", &st)
+		p, _ := Check(sc, col)
+		t.Logf("NoDedup=%v: spans ok=%v attempt counter=%d open=%v", nd, len(p) == 0, st.Attempt, st.Open)
+		want := 1
+		if nd {
+			want = 2
+		}
+		if len(p) != 0 || st.Attempt != want {
+			t.Errorf("NoDedup=%v: problems=%v attempt=%d want %d", nd, p, st.Attempt, want)
+		}
+	}
+}
+
 func TestFrontierReplicas(t *testing.T) {
 	type c struct {
 		Name string
@@ -152,7 +171,7 @@ func TestFrontierReplicas(t *testing.T) {
 	cs := []c{
 		{"2 replicas, shared store, round-robin (sequential)", runOpts{Replicas: 2, Shared: true}, map[string]bool{"a": true, "b": true, "c": true, "e": true, "f": true, "g": true}},
 		{"2 replicas, separate stores, round-robin", runOpts{Replicas: 2}, map[string]bool{"a": false, "b": false}},
-		{"3 replicas, separate stores, hash(source) sticky", runOpts{Replicas: 3, ByKey: true}, map[string]bool{"a": false}},
+		{"3 replicas, separate stores, one replica per source (sticky by webhook URL)", runOpts{Replicas: 3, ByKey: true}, map[string]bool{"a": false, "b": false}},
 	}
 	for _, x := range cs {
 		var row []string
@@ -211,5 +230,5 @@ func TestFrontierConcurrentRMW(t *testing.T) {
 	if closed == trials {
 		t.Log("no lost update observed in this run (race is timing dependent)")
 	}
-	_ = slices.Contains[[]int]
+	
 }

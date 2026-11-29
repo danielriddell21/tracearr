@@ -92,6 +92,7 @@ func run(t testing.TB, sc *fixtures.Scenario, o runOpts) (*Collector, *Engine) {
 		}
 	}
 	n := 0
+	srcIdx := map[string]int{}
 	evs := sc.Events
 	if o.Reorder != nil {
 		evs = o.Reorder(slices.Clone(evs))
@@ -115,8 +116,11 @@ func run(t testing.TB, sc *fixtures.Scenario, o runOpts) (*Collector, *Engine) {
 		for _, ev := range cs {
 			if reps != nil {
 				i := n % len(reps)
-				if o.ByKey {
-					i = int(h("lb", ev.Source)[0]) % len(reps)
+				if o.ByKey { // sticky: each source gets its own replica, in order of first appearance
+					if _, ok := srcIdx[ev.Source]; !ok {
+						srcIdx[ev.Source] = len(srcIdx)
+					}
+					i = srcIdx[ev.Source] % len(reps)
 				}
 				eng = reps[i]
 				n++
