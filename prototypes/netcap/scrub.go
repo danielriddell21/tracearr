@@ -165,14 +165,16 @@ func Secrets(x *Exchange) []string {
 	}
 	if x.Req.URL != nil {
 		walkQuery(x.Req.URL.RawQuery)
+		// Usernames are NOT taint values: NZBGet's default user is "nzbget",
+		// which is also the app name, so tainting it corrupted every event
+		// (found by TestLiveTap_NZBGetAppend_Synthetic). Usernames are still
+		// scrubbed from URLs/headers by ScrubURL/ScrubHeaders.
 		if x.Req.URL.User != nil {
-			add(x.Req.URL.User.Username())
 			p, _ := x.Req.URL.User.Password()
 			add(p)
 		}
 		if m := regexp.MustCompile(`^/([^/:]*):([^/]*)/(jsonrpc|xmlrpc|jsonprpc)`).FindStringSubmatch(x.Req.URL.Path); m != nil {
-			add(m[1])
-			add(m[2])
+			add(m[2]) // password only; see above
 		}
 	}
 	for _, h := range []http.Header{x.Req.Headers, x.Resp.Headers} {
@@ -183,9 +185,8 @@ func Secrets(x *Exchange) []string {
 					add(f[1])
 					if strings.EqualFold(f[0], "Basic") {
 						if dec, err := base64.StdEncoding.DecodeString(f[1]); err == nil {
-							u, p, _ := strings.Cut(string(dec), ":")
-							add(u)
-							add(p)
+							_, p, _ := strings.Cut(string(dec), ":")
+							add(p) // password only; see above
 						}
 					}
 				}

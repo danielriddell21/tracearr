@@ -41,6 +41,9 @@ type Tap struct {
 	ResolveSrc bool              // reverse-DNS the client IP (docker DNS answers PTR with container.network)
 	MaxBody    int               // capture cap per body; larger bodies stream through, captured part truncated
 	Sink       func(*Exchange)
+	// Now is the event clock (request start). nil = time.Now. Tests inject the
+	// fixture `at` from X-Fixture-At (README rule 8).
+	Now func(*http.Request) time.Time
 
 	rp      *httputil.ReverseProxy
 	once    sync.Once
@@ -67,7 +70,7 @@ func (t *Tap) init() {
 			ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
 				if x, ok := r.Context().Value(keyExchange).(*Exchange); ok {
 					x.Resp.Status = http.StatusBadGateway
-					x.End = time.Now()
+					x.End = x.Start.Add(time.Since(x.wall))
 					t.emit(x)
 				}
 				log.Printf("netcap: upstream error: %v", err)
@@ -144,7 +147,10 @@ func (t *Tap) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "netcap forward proxy: absolute URL required", http.StatusBadRequest)
 		return
 	}
-	x := &Exchange{Start: time.Now()}
+	x := &Exchange{Start: time.Now(), wall: time.Now()}
+	if t.Now != nil {
+		x.Start = t.Now(r)
+	}
 	x.Conn.Src = r.RemoteAddr
 	x.Conn.SrcApp = t.srcApp(r.RemoteAddr)
 	x.Conn.DstApp = t.DstApp
@@ -181,7 +187,7 @@ func (t *Tap) modifyResponse(resp *http.Response) error {
 	x.Resp.Headers = resp.Header.Clone()
 	respBuf := &capBuf{max: t.MaxBody}
 	finish := func() {
-		x.End = time.Now()
+		x.End = x.Start.Add(time.Since(x.wall))
 		if reqBuf != nil {
 			x.Req.Body = reqBuf.Bytes()
 			x.Truncate = x.Truncate || reqBuf.truncated

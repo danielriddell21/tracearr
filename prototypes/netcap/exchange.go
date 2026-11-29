@@ -21,6 +21,8 @@ type Exchange struct {
 	Start    time.Time // request start (event time)
 	End      time.Time // response end
 	Truncate bool      // a body was larger than the capture cap
+
+	wall time.Time // wall-clock start, so End = Start + elapsed even with an injected clock
 }
 
 type Conn struct {
