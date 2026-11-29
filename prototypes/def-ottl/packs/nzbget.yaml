@@ -1,0 +1,21 @@
+# tracearr NZBGet helper script (Bearer token). download_id is the drone GUID (see fixtures README, divergence 1).
+source: nzbget
+paths: [/script/nzbget]
+auth:
+  - SecureEquals(log.attributes["header.Authorization"][0], Concat(["Bearer ", Secret("script_token")], ""))
+log_statements:
+  - statements:
+      - set(log.cache["b"], ParseJSON(log.body))
+      - set(log.event_name, "nzbget.download.queued") where log.cache["b"]["event"] == "queue_added"
+      - set(log.event_name, "nzbget.download.done") where log.cache["b"]["event"] == "post_processed" and HasPrefix(log.cache["b"]["status"], "SUCCESS")
+      - set(log.event_name, "nzbget.download.failed") where log.cache["b"]["event"] == "post_processed" and not HasPrefix(log.cache["b"]["status"], "SUCCESS")
+      - set(log.attributes["error.type"], "download.failed") where log.event_name == "nzbget.download.failed"
+      - set(log.attributes["download.status"], log.cache["b"]["status"]) where log.cache["b"]["status"] != nil
+      - set(log.attributes["tracearr.key.download.id"], log.cache["b"]["download_id"])
+      - set(log.attributes["media.download_client"], "NZBGet")
+      - set(log.attributes["media.download_client_id"], log.cache["b"]["download_id"])
+      - set(log.attributes["nzbget.nzbid"], log.cache["b"]["nzbget_nzbid"])
+      - set(log.attributes["media.release_title"], log.cache["b"]["name"])
+      - set(log.attributes["media.category"], log.cache["b"]["category"])
+      - set(log.attributes["download.bytes_downloaded"], Int(log.cache["b"]["size_bytes"])) where log.cache["b"]["event"] == "post_processed"
+      - set(log.attributes["tracearr.id"], Concat(["nzbget", log.cache["b"]["event"], log.cache["b"]["download_id"]], ":"))

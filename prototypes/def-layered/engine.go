@@ -97,11 +97,23 @@ type Engine struct {
 	Trace   func(format string, args ...any) // optional debug tracer
 }
 
-// Load reads every *.yaml pack in dir. secrets stands in for the process environment.
-func Load(dir string, secrets map[string]string) (*Engine, error) {
-	files, err := filepath.Glob(filepath.Join(dir, "*.yaml"))
-	if err != nil {
-		return nil, err
+// Load reads every *.yaml pack in dirs; a pack file in a later dir replaces the
+// same-named file from an earlier one (used for the expr-only alternative packs).
+// secrets stands in for the process environment.
+func Load(secrets map[string]string, dirs ...string) (*Engine, error) {
+	byName := map[string]string{}
+	for _, dir := range dirs {
+		fs, err := filepath.Glob(filepath.Join(dir, "*.yaml"))
+		if err != nil {
+			return nil, err
+		}
+		for _, f := range fs {
+			byName[filepath.Base(f)] = f
+		}
+	}
+	var files []string
+	for _, f := range byName {
+		files = append(files, f)
 	}
 	sort.Strings(files)
 	e := &Engine{secrets: secrets}
@@ -217,8 +229,8 @@ func (e *Engine) Process(d *Delivery) (*Result, error) {
 		if !ok {
 			continue
 		}
-		res.Rule, res.Layer, res.Drop = r.label(i), r.layer(), r.drop
-		if r.drop {
+		res.Rule, res.Layer, res.Drop = r.label(i), r.layer(), r.spec.Drop
+		if r.spec.Drop {
 			e.tracef("%s: rule %s drops", p.Source, res.Rule)
 			return res, nil
 		}

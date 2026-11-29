@@ -1,0 +1,28 @@
+# Overseerr / Jellyseerr webhook (default JSON template). Layer: expr only.
+source: overseerr
+routes: ["webhook /webhook/overseerr"]
+auth: { preset: bearer, secret_env: OVERSEERR_TOKEN }
+vars:
+  nt: 'body.notification_type ?? ""'
+  tv: 'body.media?.media_type == "tv"'
+rules:
+  - name: test
+    when: 'vars.nt in ["", "TEST_NOTIFICATION"]'
+    drop: true
+  - name: media
+    when: 'vars.nt startsWith "MEDIA_"'
+    type: '"overseerr." + lower(trimPrefix(vars.nt, "MEDIA_"))'   # overseerr.pending | approved | auto_approved | available | failed | declined
+    id: '"overseerr:" + str(body.request?.request_id ?? "") + ":" + vars.nt'
+    keys:
+      request.id: 'id(body.request?.request_id)'
+      media.tmdb: 'id(body.media.tmdbId)'
+      media.tvdb: 'vars.tv ? id(body.media.tvdbId) : nil'   # movies render tvdbId as "" (fixture README #4)
+    attrs:
+      media.type: 'vars.tv ? "tv" : "movie"'
+      media.title: 'body.subject'
+      media.tmdb_id: 'num(body.media.tmdbId)'
+      media.tvdb_id: 'vars.tv ? num(body.media.tvdbId) : nil'
+      media.request_id: 'body.request?.request_id'
+      media.requested_by: 'body.request?.requestedBy_username'
+      media.seasons: 'find(body.extra ?? [], .name == "Requested Seasons")?.value'
+      error.type: '{"MEDIA_FAILED": "overseerr.failed", "MEDIA_DECLINED": "overseerr.declined"}[vars.nt]'

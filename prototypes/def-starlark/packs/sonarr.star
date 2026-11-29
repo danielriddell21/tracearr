@@ -6,8 +6,12 @@ load("arr.star", "verify_arr", "release_attrs", "file_attrs", "merge", "queue_ev
 def verify(req):
     return verify_arr(req, "arr_basic")
 
+def pad2(n):
+    return ("0" + str(n)) if n < 10 else str(n)
+
 def ep_code(e):
-    return "S%02dE%02d" % (e["seasonNumber"], e["episodeNumber"])
+    # Starlark's % has no width flags ("%02d" fails), hence pad2.
+    return "S" + pad2(e["seasonNumber"]) + "E" + pad2(e["episodeNumber"])
 
 def series(b):
     s = b.get("series") or {}

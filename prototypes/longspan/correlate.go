@@ -65,6 +65,7 @@ type workflow struct {
 	key      string
 	tmdb     int
 	grabs    int
+	imdb     string // learned from Radarr, added to the root at close
 	spans    map[string]*spanState
 	dlByID   map[string]int       // download id -> grab/download number
 	dlDoneAt map[string]time.Time // download id -> post_processed at
@@ -223,7 +224,7 @@ func (c *Correlator) overseerr(ev fx.FixtureEvent, b map[string]any) error {
 	case "MEDIA_AVAILABLE":
 		if w != nil {
 			c.advance(time.Time{}, true) // children close before the root
-			c.closeSpan(w, RootRole, ev.At, codes.Ok, "")
+			c.closeSpan(w, RootRole, ev.At, codes.Ok, "", attribute.String("media.imdb_id", w.imdb))
 			delete(c.byTMDB, tmdb)
 		}
 	}
@@ -247,6 +248,9 @@ func (c *Correlator) radarr(ev fx.FixtureEvent, b map[string]any) error {
 		return nil // orphan flows are out of scope for this prototype
 	}
 	dl := str(b, "downloadId")
+	if im := str(b, "remoteMovie", "imdbId"); im != "" {
+		w.imdb = im
+	}
 	switch str(b, "eventType") {
 	case "Grab":
 		w.grabs++
@@ -259,6 +263,7 @@ func (c *Correlator) radarr(ev fx.FixtureEvent, b map[string]any) error {
 			attribute.String("media.release_group", str(b, "release", "releaseGroup")),
 			attribute.String("media.quality", str(b, "release", "quality")),
 			attribute.Int64("media.size_bytes", num(b, "release", "size")),
+			attribute.Int64("media.custom_format_score", num(b, "customFormatInfo", "customFormatScore")),
 			attribute.String("media.download_client", str(b, "downloadClient")),
 			attribute.String("media.download_client_id", dl),
 			attribute.String("media.protocol", protocolFor(str(b, "downloadClientType"))),

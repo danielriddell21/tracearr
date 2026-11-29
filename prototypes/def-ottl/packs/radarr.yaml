@@ -1,0 +1,74 @@
+# Radarr webhook (Basic auth) + queue poll. OTTL log context; body = raw JSON string.
+source: radarr
+paths: [/webhook/radarr, /api/v3/queue]
+auth:
+  - >-
+    log.attributes["tracearr.kind"] == "poll" or
+    SecureEquals(log.attributes["header.Authorization"][0],
+                 Concat(["Basic ", Base64Encode(Concat(["tracearr", Secret("radarr_password")], ":"))], ""))
+log_statements:
+  - statements:
+      - set(log.cache["b"], ParseJSON(log.body))
+      - set(log.attributes["media.source"], "radarr")
+      - set(log.attributes["media.type"], "movie")
+
+  # ---- webhooks -------------------------------------------------------------
+  - conditions: [log.attributes["tracearr.kind"] == "webhook"]
+    statements:
+      - set(log.event_name, "radarr.grab") where log.cache["b"]["eventType"] == "Grab"
+      - set(log.event_name, "radarr.import") where log.cache["b"]["eventType"] == "Download"
+      - set(log.event_name, "radarr.manual") where log.cache["b"]["eventType"] == "ManualInteractionRequired"
+      - set(log.cache["m"], log.cache["b"]["movie"])
+      - set(log.attributes["media.title"], Format("%s (%d)", [log.cache["m"]["title"], Int(log.cache["m"]["year"])]))
+      - set(log.attributes["media.tmdb_id"], Int(log.cache["m"]["tmdbId"]))
+      - set(log.attributes["media.imdb_id"], log.cache["m"]["imdbId"]) where log.cache["m"]["imdbId"] != ""
+      - set(log.attributes["tracearr.key.media.tmdb"], String(Int(log.cache["m"]["tmdbId"])))
+      - set(log.attributes["tracearr.key.media.imdb"], log.cache["m"]["imdbId"]) where log.cache["m"]["imdbId"] != ""
+      - set(log.attributes["tracearr.key.download.id"], log.cache["b"]["downloadId"])
+      - set(log.attributes["media.download_client"], log.cache["b"]["downloadClient"])
+      - set(log.attributes["media.download_client_id"], log.cache["b"]["downloadId"])
+      - set(log.cache["dct"], ToLowerCase(log.cache["b"]["downloadClientType"])) where log.cache["b"]["downloadClientType"] != nil
+      - set(log.attributes["media.protocol"], "usenet") where IsMatch(log.cache["dct"], "^(sabnzbd|nzbget|nzbvortex|pneumatic)$")
+      - set(log.attributes["media.protocol"], "torrent") where IsMatch(log.cache["dct"], "^(qbittorrent|transmission|deluge|rtorrent|utorrent|flood|aria2|vuze)$")
+      - set(log.attributes["media.indexer"], log.cache["b"]["release"]["indexer"])
+      - set(log.attributes["media.release_title"], log.cache["b"]["release"]["releaseTitle"])
+      - set(log.attributes["media.size_bytes"], Int(log.cache["b"]["release"]["size"])) where log.cache["b"]["release"]["size"] != nil
+      - set(log.attributes["media.custom_format_score"], Int(log.cache["b"]["customFormatInfo"]["customFormatScore"])) where log.cache["b"]["customFormatInfo"] != nil
+      - set(log.attributes["tracearr.id"], Concat(["radarr", log.event_name, log.cache["b"]["downloadId"]], ":"))
+
+  - conditions: [log.cache["b"]["eventType"] == "Grab"]
+    statements:
+      - set(log.attributes["media.release_group"], log.cache["b"]["release"]["releaseGroup"])
+      - set(log.attributes["media.quality"], log.cache["b"]["release"]["quality"])
+
+  - conditions: [log.cache["b"]["eventType"] == "Download"]
+    statements:
+      - set(log.cache["f"], log.cache["b"]["movieFile"])
+      - set(log.attributes["media.release_group"], log.cache["f"]["releaseGroup"])
+      - set(log.attributes["media.quality"], log.cache["f"]["quality"])
+      - set(log.attributes["media.import_path"], log.cache["f"]["path"])
+      - set(log.attributes["media.file_size_bytes"], Int(log.cache["f"]["size"]))
+      - set(log.attributes["media.codec"], log.cache["f"]["mediaInfo"]["videoCodec"])
+      - set(log.attributes["media.resolution"], Format("%dx%d", [Int(log.cache["f"]["mediaInfo"]["width"]), Int(log.cache["f"]["mediaInfo"]["height"])]))
+      - set(log.attributes["media.is_upgrade"], log.cache["b"]["isUpgrade"]) where log.cache["b"]["isUpgrade"] != nil
+      - set(log.attributes["tracearr.id"], Concat(["radarr:radarr.import", log.cache["b"]["downloadId"], String(Int(log.cache["f"]["id"]))], ":"))
+
+  # ---- queue poll: one response, N records -> N events (needs Explode) --------
+  - conditions: [log.attributes["tracearr.kind"] == "poll" and log.attributes["tracearr.item"] == nil]
+    statements:
+      - Explode(log.cache["b"]["records"], "tracearr.item")
+  - conditions: [log.attributes["tracearr.kind"] == "poll" and log.attributes["tracearr.item"] != nil]
+    statements:
+      - set(log.cache["q"], log.attributes["tracearr.item"])
+      - set(log.event_name, "radarr.queue.issue") where log.cache["q"]["status"] == "failed" or log.cache["q"]["trackedDownloadStatus"] != "ok"
+      - set(log.attributes["tracearr.key.download.id"], log.cache["q"]["downloadId"])
+      - set(log.attributes["media.download_client_id"], log.cache["q"]["downloadId"])
+      - set(log.attributes["queue.status"], log.cache["q"]["status"])
+      - set(log.attributes["queue.tracked_state"], log.cache["q"]["trackedDownloadState"])
+      - set(log.attributes["queue.tracked_status"], log.cache["q"]["trackedDownloadStatus"])
+      - set(log.attributes["error.message"], log.cache["q"]["errorMessage"]) where log.cache["q"]["errorMessage"] != nil
+      - set(log.attributes["tracearr.id"], Concat(["radarr:queue", log.cache["q"]["downloadId"], log.cache["q"]["status"], log.cache["q"]["trackedDownloadState"]], ":"))
+      - delete_key(log.attributes, "tracearr.item")
+
+drop:
+  - log.cache["b"]["eventType"] == "Test"

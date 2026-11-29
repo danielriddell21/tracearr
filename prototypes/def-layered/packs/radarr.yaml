@@ -1,0 +1,46 @@
+# Radarr webhook + Radarr queue poll. Layers: expr (webhook), Starlark file hook (queue poll).
+source: radarr
+routes: ["webhook /webhook/radarr", "poll GET /api/v3/queue"]
+auth: { preset: basic, user_env: ARR_USER, secret_env: ARR_PASS }   # *arr apps can only do Basic (D8#4)
+vars:
+  et: 'body.eventType ?? ""'
+  protocol: |
+    lower(body.downloadClientType ?? "") in ["nzbget","sabnzbd","usenet","nzbvortex"] ? "usenet" :
+    lower(body.downloadClientType ?? "") in ["qbittorrent","deluge","transmission","rtorrent","torrent"] ? "torrent" : nil
+  file: 'body.movieFile ?? {}'
+rules:
+  - name: queue-poll                      # escape hatch 1b: Starlark file hook
+    when: 'kind == "poll"'
+    starlark_file: hooks/arr_queue.star
+    limits: { steps: 200000, timeout: 50ms }
+  - name: test
+    when: 'vars.et == "Test"'
+    drop: true
+  - name: grab-or-import
+    when: 'vars.et in ["Grab", "Download", "ManualInteractionRequired"]'
+    type: '"radarr." + lower(vars.et)'      # radarr.grab | radarr.download | radarr.manualinteractionrequired
+    id: '"radarr:" + lower(vars.et) + ":" + (body.downloadId ?? rawhash)'
+    keys:
+      media.tmdb: 'id(body.movie.tmdbId)'
+      media.imdb: 'body.movie.imdbId'
+      download.id: 'body.downloadId'
+    attrs:
+      media.type: '"movie"'
+      media.title: 'body.movie.title + " (" + str(body.movie.year) + ")"'
+      media.tmdb_id: 'num(body.movie.tmdbId)'
+      media.imdb_id: 'body.movie.imdbId'
+      media.indexer: 'body.release?.indexer'
+      media.release_title: 'body.release?.releaseTitle'
+      media.release_group: 'body.release?.releaseGroup ?? vars.file.releaseGroup'
+      media.quality: 'body.release?.quality ?? vars.file.quality'
+      media.size_bytes: 'body.release?.size'
+      media.custom_format_score: 'body.customFormatInfo?.customFormatScore ?? body.release?.customFormatScore'
+      media.download_client: 'body.downloadClient'
+      media.download_client_id: 'body.downloadId'
+      media.protocol: 'vars.protocol'
+      media.import_path: 'vars.file.path'
+      media.file_size_bytes: 'vars.file.size'
+      media.codec: 'vars.file.mediaInfo?.videoCodec'
+      media.resolution: 'vars.file.mediaInfo != nil ? sprintf("%dx%d", vars.file.mediaInfo.width, vars.file.mediaInfo.height) : nil'  # no `resolution` field on the wire (D8#15)
+      media.is_upgrade: 'vars.et == "Download" ? (body.isUpgrade ?? false) : nil'   # only on Download (D8#14)
+      media.deleted_files: 'len(body.deletedFiles ?? []) > 0 ? len(body.deletedFiles) : nil'

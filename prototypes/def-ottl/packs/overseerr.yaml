@@ -1,0 +1,31 @@
+# Overseerr webhook (default JSON template, Bearer Authorization header).
+source: overseerr
+paths: [/webhook/overseerr]
+auth:
+  - SecureEquals(log.attributes["header.Authorization"][0], Concat(["Bearer ", Secret("overseerr_token")], ""))
+log_statements:
+  - statements:
+      - set(log.cache["b"], ParseJSON(log.body))
+      - set(log.cache["nt"], log.cache["b"]["notification_type"])
+      - set(log.event_name, "overseerr.request.pending") where log.cache["nt"] == "MEDIA_PENDING"
+      - set(log.event_name, "overseerr.request.approved") where log.cache["nt"] == "MEDIA_APPROVED" or log.cache["nt"] == "MEDIA_AUTO_APPROVED"
+      - set(log.attributes["request.auto_approved"], true) where log.cache["nt"] == "MEDIA_AUTO_APPROVED"
+      - set(log.event_name, "overseerr.request.available") where log.cache["nt"] == "MEDIA_AVAILABLE"
+      - set(log.event_name, "overseerr.request.declined") where log.cache["nt"] == "MEDIA_DECLINED"
+      - set(log.event_name, "overseerr.request.failed") where log.cache["nt"] == "MEDIA_FAILED"
+      - set(log.attributes["error.type"], "request.failed") where log.cache["nt"] == "MEDIA_FAILED"
+      - set(log.cache["m"], log.cache["b"]["media"])
+      - set(log.attributes["media.source"], "overseerr")
+      - set(log.attributes["media.type"], log.cache["m"]["media_type"])
+      - set(log.attributes["media.title"], log.cache["b"]["subject"])
+      - set(log.attributes["media.request_id"], log.cache["b"]["request"]["request_id"])
+      - set(log.attributes["media.requested_by"], log.cache["b"]["request"]["requestedBy_username"])
+      - set(log.attributes["media.tmdb_id"], Int(log.cache["m"]["tmdbId"])) where log.cache["m"]["tmdbId"] != "" and log.cache["m"]["tmdbId"] != "0"
+      - set(log.attributes["media.tvdb_id"], Int(log.cache["m"]["tvdbId"])) where log.cache["m"]["tvdbId"] != "" and log.cache["m"]["tvdbId"] != "0"
+      - set(log.attributes["media.seasons"], SliceToMap(log.cache["b"]["extra"], ["name"], ["value"])["Requested Seasons"]) where Len(log.cache["b"]["extra"]) > 0
+      - set(log.attributes["tracearr.key.request.id"], log.cache["b"]["request"]["request_id"])
+      - set(log.attributes["tracearr.key.media.tmdb"], log.cache["m"]["tmdbId"]) where log.cache["m"]["tmdbId"] != "" and log.cache["m"]["tmdbId"] != "0"
+      - set(log.attributes["tracearr.key.media.tvdb"], log.cache["m"]["tvdbId"]) where log.cache["m"]["tvdbId"] != "" and log.cache["m"]["tvdbId"] != "0"
+      - set(log.attributes["tracearr.id"], Concat(["overseerr", log.cache["nt"], log.cache["b"]["request"]["request_id"]], ":"))
+drop:
+  - log.cache["nt"] == "TEST_NOTIFICATION"
