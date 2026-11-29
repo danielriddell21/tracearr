@@ -1,0 +1,28 @@
+# Private Tempo for the longspan prototype: same as prototypes/backends/tempo.yaml
+# except ingestion_time_range_slack is widened so blocks keep the span's own time range.
+stream_over_http_enabled: true
+server:
+  http_listen_port: 3200
+  log_level: info
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+live_store:
+  wal:
+    ingestion_time_range_slack: 336h
+block_builder:
+  wal:
+    ingestion_time_range_slack: 336h
+storage:
+  trace:
+    backend: local
+    local:
+      path: /var/tempo/blocks
+    wal:
+      path: /var/tempo/wal
+      ingestion_time_range_slack: 336h

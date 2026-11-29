@@ -1,0 +1,16 @@
+# Private extra Tempo for prototypes/longspan only (does not touch the shared stack).
+#   docker compose -p proto-longspan -f prototypes/longspan/backend/docker-compose.yaml up -d
+#   docker compose -p proto-longspan -f prototypes/longspan/backend/docker-compose.yaml down -v
+name: proto-longspan
+services:
+  tempo-slack:
+    image: grafana/tempo:latest
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./tempo-slack.yaml:/etc/tempo.yaml:ro
+      - tempo-slack-data:/var/tempo
+    ports:
+      - "23200:3200"
+      - "24318:4318"
+volumes:
+  tempo-slack-data:
