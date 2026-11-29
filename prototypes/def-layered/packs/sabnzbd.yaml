@@ -1,0 +1,22 @@
+# sabnzbd helper-script callbacks (queue_added / post_processed). Layer: expr only.
+source: sabnzbd
+routes: ["script /script/sabnzbd"]
+auth: { preset: bearer, secret_env: SCRIPT_TOKEN }
+vars:
+  ev: 'body.event ?? ""'
+  failed: 'lower(body.status ?? "") startsWith "fail" or lower(body.status ?? "") contains "failure"'
+rules:
+  - name: callback
+    when: 'vars.ev in ["queue_added", "post_processed"]'
+    type: '"sabnzbd." + vars.ev'
+    id: '"sabnzbd:" + vars.ev + ":" + body.download_id + ":" + (body.status ?? "")'
+    keys:
+      download.id: 'body.download_id'
+    attrs:
+      media.download_client_id: 'body.download_id'
+      media.category: 'body.category'
+      media.release_title: 'body.name'
+      media.size_bytes: 'body.size_bytes'
+      download.status: 'body.status'
+      download.bytes_downloaded: 'vars.ev == "post_processed" and not vars.failed ? body.size_bytes : nil'
+      error.type: 'vars.failed ? "download.failed" : nil'

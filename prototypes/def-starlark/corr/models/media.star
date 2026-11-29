@@ -111,10 +111,6 @@ def on_grab(ev, app):
     if did:
         state.put("dl/" + did, f["id"])
     save(f)
-    parked = state.get("park/" + did, []) if did else []
-    state.delete("park/" + did)
-    for p in parked:
-        on_event(p)
 
 def park(ev, did):
     p = state.get("park/" + did, [])
@@ -177,6 +173,15 @@ def on_queue(ev):
 def on_event(ev):
     if seen(ev):
         return
+    dispatch(ev)
+    if ev["type"].endswith(".grab"):  # replay events that arrived before their grab
+        did = key(ev, "download.id")
+        parked = state.get("park/" + did, []) if did else []
+        state.delete("park/" + did)
+        for p in parked:
+            dispatch(p)
+
+def dispatch(ev):
     t = ev["type"]
     app = t.split(".")[0]
     if t.startswith("overseerr.request."):

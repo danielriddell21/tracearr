@@ -1,0 +1,153 @@
+{
+ "after-root/jaeger/dup": {
+  "found": true,
+  "spans": 4,
+  "distinct_span_ids": 3,
+  "orphans": 0,
+  "roots": [
+   "dup.root"
+  ],
+  "duration_h": 6,
+  "root_duration_h": 6,
+  "warnings": [
+   "duplicate span IDs; skipping clock skew adjustment"
+  ]
+ },
+ "after-root/jaeger/late": {
+  "found": true,
+  "spans": 2,
+  "distinct_span_ids": 2,
+  "orphans": 0,
+  "roots": [
+   "late.root"
+  ],
+  "duration_h": 3,
+  "root_duration_h": 3
+ },
+ "after-root/tempo-slack/dup": {
+  "found": true,
+  "spans": 5,
+  "distinct_span_ids": 3,
+  "orphans": 0,
+  "roots": [
+   "dup.root"
+  ],
+  "duration_h": 6,
+  "root_duration_h": 6
+ },
+ "after-root/tempo-slack/late": {
+  "found": true,
+  "spans": 2,
+  "distinct_span_ids": 2,
+  "orphans": 0,
+  "roots": [
+   "late.root"
+  ],
+  "duration_h": 3,
+  "root_duration_h": 3
+ },
+ "after-root/tempo-slack/late-search": {
+  "window": "span-time",
+  "hits": 0
+ },
+ "after-root/tempo/dup": {
+  "found": true,
+  "spans": 5,
+  "distinct_span_ids": 3,
+  "orphans": 0,
+  "roots": [
+   "dup.root"
+  ],
+  "duration_h": 6,
+  "root_duration_h": 6
+ },
+ "after-root/tempo/late": {
+  "found": true,
+  "spans": 2,
+  "distinct_span_ids": 2,
+  "orphans": 0,
+  "roots": [
+   "late.root"
+  ],
+  "duration_h": 3,
+  "root_duration_h": 3
+ },
+ "after-root/tempo/late-search": {
+  "window": "span-time",
+  "hits": 0
+ },
+ "before-root/jaeger/dup": {
+  "found": true,
+  "spans": 4,
+  "distinct_span_ids": 3,
+  "orphans": 0,
+  "roots": [
+   "dup.root"
+  ],
+  "duration_h": 6,
+  "root_duration_h": 6,
+  "warnings": [
+   "duplicate span IDs; skipping clock skew adjustment"
+  ]
+ },
+ "before-root/jaeger/late": {
+  "found": true,
+  "spans": 1,
+  "distinct_span_ids": 1,
+  "orphans": 1,
+  "roots": null,
+  "duration_h": 1,
+  "root_duration_h": 0,
+  "warnings": [
+   "parent span ID=9729b6ecd2a7a841 is not in the trace; skipping clock skew adjustment"
+  ]
+ },
+ "before-root/tempo-slack/dup": {
+  "found": true,
+  "spans": 5,
+  "distinct_span_ids": 3,
+  "orphans": 0,
+  "roots": [
+   "dup.root"
+  ],
+  "duration_h": 6,
+  "root_duration_h": 6
+ },
+ "before-root/tempo-slack/late": {
+  "found": true,
+  "spans": 1,
+  "distinct_span_ids": 1,
+  "orphans": 1,
+  "roots": null,
+  "duration_h": 1,
+  "root_duration_h": 0
+ },
+ "before-root/tempo-slack/late-search": {
+  "window": "span-time",
+  "hits": 0
+ },
+ "before-root/tempo/dup": {
+  "found": true,
+  "spans": 5,
+  "distinct_span_ids": 3,
+  "orphans": 0,
+  "roots": [
+   "dup.root"
+  ],
+  "duration_h": 6,
+  "root_duration_h": 6
+ },
+ "before-root/tempo/late": {
+  "found": true,
+  "spans": 1,
+  "distinct_span_ids": 1,
+  "orphans": 1,
+  "roots": null,
+  "duration_h": 1,
+  "root_duration_h": 0
+ },
+ "before-root/tempo/late-search": {
+  "window": "span-time",
+  "hits": 0
+ }
+}

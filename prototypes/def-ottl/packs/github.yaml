@@ -1,0 +1,75 @@
+# GitHub webhook, HMAC-SHA256 over the raw body. Generic vcs.* / cicd.* / deployment.* vocabulary only.
+source: github
+paths: [/webhook/github]
+auth:
+  - VerifyHMAC(log.attributes["header.X-Hub-Signature-256"][0], log.body, Secret("github_secret"), "sha256", "sha256=")
+log_statements:
+  - statements:
+      - set(log.cache["b"], ParseJSON(log.body))
+      - set(log.cache["ev"], log.attributes["header.X-Github-Event"][0])
+      - set(log.attributes["tracearr.id"], log.attributes["header.X-Github-Delivery"][0])
+      - set(log.attributes["vcs.provider.name"], "github")
+      - set(log.attributes["vcs.repository.url.full"], log.cache["b"]["repository"]["html_url"])
+      - set(log.attributes["tracearr.key.vcs.repo"], log.cache["b"]["repository"]["full_name"])
+  - conditions: [log.cache["ev"] == "pull_request"]
+    statements:
+      - set(log.cache["pr"], log.cache["b"]["pull_request"])
+      - set(log.event_name, Concat(["github.pull_request", log.cache["b"]["action"]], "."))
+      - set(log.event_name, "github.pull_request.merged") where log.cache["b"]["action"] == "closed" and log.cache["pr"]["merged"] == true
+      - set(log.attributes["vcs.change.id"], String(Int(log.cache["pr"]["number"])))
+      - set(log.attributes["vcs.change.title"], log.cache["pr"]["title"])
+      - set(log.attributes["vcs.change.state"], "open") where log.cache["pr"]["state"] == "open"
+      - set(log.attributes["vcs.change.state"], "closed") where log.cache["pr"]["state"] == "closed"
+      - set(log.attributes["vcs.change.state"], "merged") where log.cache["pr"]["merged"] == true
+      - set(log.attributes["vcs.ref.head.name"], log.cache["pr"]["head"]["ref"])
+      - set(log.attributes["vcs.ref.head.revision"], log.cache["pr"]["head"]["sha"])
+      - set(log.attributes["vcs.ref.base.name"], log.cache["pr"]["base"]["ref"])
+      - set(log.attributes["tracearr.key.vcs.change"], String(Int(log.cache["pr"]["number"])))
+      - set(log.attributes["tracearr.key.vcs.sha"], [ToLowerCase(log.cache["pr"]["head"]["sha"])])
+      - append(log.attributes["tracearr.key.vcs.sha"], ToLowerCase(log.cache["pr"]["merge_commit_sha"])) where log.event_name == "github.pull_request.merged"
+  - conditions: [log.cache["ev"] == "workflow_run"]
+    statements:
+      - set(log.cache["r"], log.cache["b"]["workflow_run"])
+      - set(log.event_name, Concat(["github.workflow_run", log.cache["b"]["action"]], "."))
+      - set(log.attributes["cicd.pipeline.name"], log.cache["r"]["name"])
+      - set(log.attributes["cicd.pipeline.run.id"], String(Int(log.cache["r"]["id"])))
+      - set(log.attributes["cicd.pipeline.run.url.full"], log.cache["r"]["html_url"])
+      - set(log.attributes["cicd.pipeline.result"], log.cache["r"]["conclusion"]) where log.cache["r"]["conclusion"] != nil
+      - set(log.attributes["vcs.ref.head.name"], log.cache["r"]["head_branch"])
+      - set(log.attributes["vcs.ref.head.revision"], log.cache["r"]["head_sha"])
+      - set(log.attributes["tracearr.key.cicd.run"], String(Int(log.cache["r"]["id"])))
+      - set(log.attributes["tracearr.key.cicd.check_suite"], String(Int(log.cache["r"]["check_suite_id"])))
+      - set(log.attributes["tracearr.key.vcs.sha"], ToLowerCase(log.cache["r"]["head_sha"]))
+      - set(log.attributes["tracearr.key.vcs.change"], String(Int(log.cache["r"]["pull_requests"][0]["number"]))) where Len(log.cache["r"]["pull_requests"]) > 0
+  - conditions: [log.cache["ev"] == "check_suite"]
+    statements:
+      - set(log.cache["c"], log.cache["b"]["check_suite"])
+      - set(log.event_name, Concat(["github.check_suite", log.cache["b"]["action"]], "."))
+      - set(log.attributes["cicd.pipeline.result"], log.cache["c"]["conclusion"]) where log.cache["c"]["conclusion"] != nil
+      - set(log.attributes["vcs.ref.head.revision"], log.cache["c"]["head_sha"])
+      - set(log.attributes["tracearr.key.cicd.check_suite"], String(Int(log.cache["c"]["id"])))
+      - set(log.attributes["tracearr.key.vcs.sha"], ToLowerCase(log.cache["c"]["head_sha"]))
+      - set(log.attributes["tracearr.key.vcs.change"], String(Int(log.cache["c"]["pull_requests"][0]["number"]))) where Len(log.cache["c"]["pull_requests"]) > 0
+  - conditions: [log.cache["ev"] == "deployment"]
+    statements:
+      - set(log.cache["d"], log.cache["b"]["deployment"])
+      - set(log.event_name, Concat(["github.deployment", log.cache["b"]["action"]], "."))
+      - set(log.attributes["deployment.id"], String(Int(log.cache["d"]["id"])))
+      - set(log.attributes["deployment.environment.name"], log.cache["d"]["environment"])
+      - set(log.attributes["vcs.ref.head.revision"], log.cache["d"]["sha"])
+      - set(log.attributes["tracearr.key.deployment.id"], String(Int(log.cache["d"]["id"])))
+      - set(log.attributes["tracearr.key.vcs.sha"], ToLowerCase(log.cache["d"]["sha"]))
+      - set(log.attributes["tracearr.key.cicd.run"], String(Int(log.cache["b"]["workflow_run"]["id"]))) where log.cache["b"]["workflow_run"] != nil
+  - conditions: [log.cache["ev"] == "deployment_status"]
+    statements:
+      - set(log.cache["d"], log.cache["b"]["deployment"])
+      - set(log.cache["st"], log.cache["b"]["deployment_status"]["state"])
+      - set(log.event_name, Concat(["github.deployment_status", log.cache["st"]], "."))
+      - set(log.attributes["deployment.id"], String(Int(log.cache["d"]["id"])))
+      - set(log.attributes["deployment.environment.name"], log.cache["d"]["environment"])
+      - set(log.attributes["deployment.status"], "succeeded") where log.cache["st"] == "success"
+      - set(log.attributes["deployment.status"], log.cache["st"]) where log.cache["st"] != "success"
+      - set(log.attributes["tracearr.key.deployment.id"], String(Int(log.cache["d"]["id"])))
+      - set(log.attributes["tracearr.key.vcs.sha"], ToLowerCase(log.cache["d"]["sha"]))
+drop:
+  - log.cache["ev"] == "ping"

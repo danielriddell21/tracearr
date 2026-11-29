@@ -1,0 +1,50 @@
+# Sonarr webhook. Layer: expr only. Season pack = ONE Grab event carrying N media.episode keys;
+# each per-episode Download delivery is one event (fixture b).
+source: sonarr
+routes: ["webhook /webhook/sonarr"]
+auth: { preset: basic, user_env: ARR_USER, secret_env: ARR_PASS }
+vars:
+  et: 'body.eventType ?? ""'
+  eps: 'body.episodes ?? []'
+  file: 'body.episodeFile ?? {}'
+  protocol: |
+    lower(body.downloadClientType ?? "") in ["nzbget","sabnzbd","usenet","nzbvortex"] ? "usenet" :
+    lower(body.downloadClientType ?? "") in ["qbittorrent","deluge","transmission","rtorrent","torrent"] ? "torrent" : nil
+  codes: 'map(vars.eps, sprintf("S%02dE%02d", .seasonNumber, .episodeNumber))'
+rules:
+  - name: test
+    when: 'vars.et == "Test"'
+    drop: true
+  - name: grab-or-import
+    when: 'vars.et in ["Grab", "Download", "ManualInteractionRequired"]'
+    type: '"sonarr." + lower(vars.et)'
+    id: '"sonarr:" + lower(vars.et) + ":" + (body.downloadId ?? rawhash) + ":" + join(vars.codes, ",")'
+    keys:
+      media.tvdb: 'id(body.series.tvdbId)'
+      media.tmdb: 'id(body.series.tmdbId)'
+      media.imdb: 'body.series.imdbId'
+      media.episode: 'vars.codes'
+      download.id: 'body.downloadId'
+    attrs:
+      media.type: '"tv"'
+      media.title: 'body.series.title + " (" + str(body.series.year) + ")"'
+      media.tvdb_id: 'num(body.series.tvdbId)'
+      media.tmdb_id: 'num(body.series.tmdbId)'
+      media.imdb_id: 'body.series.imdbId'
+      media.episodes: 'vars.codes'
+      media.season_number: 'len(vars.eps) == 1 ? vars.eps[0].seasonNumber : nil'
+      media.episode_number: 'len(vars.eps) == 1 ? vars.eps[0].episodeNumber : nil'
+      media.indexer: 'body.release?.indexer'
+      media.release_title: 'body.release?.releaseTitle'
+      media.release_group: 'body.release?.releaseGroup ?? vars.file.releaseGroup'
+      media.quality: 'body.release?.quality ?? vars.file.quality'
+      media.size_bytes: 'body.release?.size'
+      media.custom_format_score: 'body.customFormatInfo?.customFormatScore ?? body.release?.customFormatScore'
+      media.download_client: 'body.downloadClient'
+      media.download_client_id: 'body.downloadId'
+      media.protocol: 'vars.protocol'
+      media.import_path: 'vars.file.path'
+      media.file_size_bytes: 'vars.file.size'
+      media.codec: 'vars.file.mediaInfo?.videoCodec'
+      media.resolution: 'vars.file.mediaInfo != nil ? sprintf("%dx%d", vars.file.mediaInfo.width, vars.file.mediaInfo.height) : nil'
+      media.is_upgrade: 'vars.et == "Download" ? (body.isUpgrade ?? false) : nil'

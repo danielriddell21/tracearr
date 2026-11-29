@@ -2,6 +2,8 @@
 # Own project name + host ports 28xxx so it never collides with the shared backends.
 x-img: &img
   image: proto-netcap:dev
+  environment: { TRACEARR_FIXTURES: /fixtures }
+  volumes: ["../../fixtures/scenarios:/fixtures:ro"]
   build: { context: .., dockerfile: deploy/Dockerfile }
 services:
   sab:     { <<: *img, command: ["stubs", "-app", "sabnzbd", "-listen", ":8080"] }
@@ -23,13 +25,13 @@ services:
   client-fwd:
     <<: *img
     command: ["sleep", "infinity"]
-    environment: { HTTP_PROXY: "http://tap-fwd:3128", NO_PROXY: "" }
+    environment: { TRACEARR_FIXTURES: /fixtures, HTTP_PROXY: "http://tap-fwd:3128" }
   # (C) sidecar: the tap joins the client's network namespace (network_mode: service:x)
   # and is reached as 127.0.0.1:3128. Client app is untouched except HTTP_PROXY.
   client-side:
     <<: *img
     command: ["sleep", "infinity"]
-    environment: { HTTP_PROXY: "http://127.0.0.1:3128" }
+    environment: { TRACEARR_FIXTURES: /fixtures, HTTP_PROXY: "http://127.0.0.1:3128" }
   tap-side:
     <<: *img
     network_mode: "service:client-side"

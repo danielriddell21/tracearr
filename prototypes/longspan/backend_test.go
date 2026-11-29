@@ -41,6 +41,7 @@ type bcase struct {
 
 var bcases = []bcase{
 	{"a-3h", "arr-movie-happy", func(_, l, now time.Time) time.Duration { return now.Add(-3*time.Hour).Sub(l) }},
+	{"a-now", "arr-movie-happy", func(_, l, now time.Time) time.Duration { return now.Add(-2*time.Minute).Sub(l) }},
 	{"f-end1h", "arr-multi-day", func(_, l, now time.Time) time.Duration { return now.Add(-1*time.Hour).Sub(l) }},
 	{"f-start6d", "arr-multi-day", func(f, _, now time.Time) time.Duration { return now.Add(-6*24*time.Hour).Sub(f) }},
 }
@@ -132,7 +133,7 @@ func TestBackends(t *testing.T) {
 				exps = append(exps, e)
 			}
 			r.tp = NewProvider(r.service, []attribute.KeyValue{attribute.String("proto.run", runID), attribute.String("proto.case", c.name)}, exps...)
-			sink, err := New(Config{Strategy: st, Salt: runID + c.name}, r.tp.Tracer("tracearr/proto-longspan"))
+			sink, err := New(Config{Strategy: st, Salt: runID + c.name + st}, r.tp.Tracer("tracearr/proto-longspan"))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -195,12 +196,12 @@ func queryAll(t *testing.T, runs []*run, phase string, now time.Time) []result {
 			}
 			spanWin := [2]time.Time{r.first.Add(-time.Hour), r.last.Add(time.Hour)}
 			ingestWin := [2]time.Time{now.Add(-30 * time.Minute), time.Now().Add(5 * time.Minute)}
-			wide := [2]time.Time{now.Add(-7 * 24 * time.Hour), time.Now().Add(5 * time.Minute)}
+			wide := [2]time.Time{now.Add(-165 * time.Hour), time.Now().Add(5 * time.Minute)}
 			if ep.name == "jaeger" {
 				for _, w := range []struct {
 					n string
 					w *[2]time.Time
-				}{{"span-time", &spanWin}, {"ingest-time(last 30m)", &ingestWin}, {"7d", &wide}, {"none", nil}} {
+				}{{"span-time", &spanWin}, {"ingest-time(last 30m)", &ingestWin}, {"165h", &wide}, {"none", nil}} {
 					res.Search = append(res.Search, jaegerSearch(ep.query, r, w.n, w.w))
 				}
 			} else {
@@ -209,7 +210,7 @@ func queryAll(t *testing.T, runs []*run, phase string, now time.Time) []result {
 				for _, w := range []struct {
 					n string
 					w *[2]time.Time
-				}{{"span-time", &spanWin}, {"ingest-time(last 30m)", &ingestWin}, {"7d", &wide}, {"none", nil}} {
+				}{{"span-time", &spanWin}, {"ingest-time(last 30m)", &ingestWin}, {"165h", &wide}, {"none", nil}} {
 					res.Search = append(res.Search, tempoSearch(ep.query, q, w.n, w.w))
 				}
 			}

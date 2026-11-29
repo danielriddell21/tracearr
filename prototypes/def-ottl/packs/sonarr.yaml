@@ -1,0 +1,52 @@
+# Sonarr webhook (Basic auth). Season pack: ONE Grab with N episodes -> ONE Event with N media.episode keys.
+# Uses MapEach (xottl, experimental lambda gate) to build "S02E01" strings.
+source: sonarr
+paths: [/webhook/sonarr]
+auth:
+  - >-
+    SecureEquals(log.attributes["header.Authorization"][0],
+                 Concat(["Basic ", Base64Encode(Concat(["tracearr", Secret("sonarr_password")], ":"))], ""))
+log_statements:
+  - statements:
+      - set(log.cache["b"], ParseJSON(log.body))
+      - set(log.event_name, "sonarr.grab") where log.cache["b"]["eventType"] == "Grab"
+      - set(log.event_name, "sonarr.import") where log.cache["b"]["eventType"] == "Download"
+      - set(log.event_name, "sonarr.manual") where log.cache["b"]["eventType"] == "ManualInteractionRequired"
+      - set(log.cache["s"], log.cache["b"]["series"])
+      - set(log.attributes["media.source"], "sonarr")
+      - set(log.attributes["media.type"], "tv")
+      - set(log.attributes["media.title"], Format("%s (%d)", [log.cache["s"]["title"], Int(log.cache["s"]["year"])]))
+      - set(log.attributes["media.tvdb_id"], Int(log.cache["s"]["tvdbId"]))
+      - set(log.attributes["tracearr.key.media.tvdb"], String(Int(log.cache["s"]["tvdbId"])))
+      - set(log.attributes["tracearr.key.media.tmdb"], String(Int(log.cache["s"]["tmdbId"]))) where log.cache["s"]["tmdbId"] != nil
+      - set(log.attributes["tracearr.key.media.imdb"], log.cache["s"]["imdbId"]) where log.cache["s"]["imdbId"] != nil
+      - set(log.cache["eps"], MapEach(log.cache["b"]["episodes"], (_, e) => Format("S%02dE%02d", [Int(e["seasonNumber"]), Int(e["episodeNumber"])])))
+      - set(log.attributes["media.episodes"], log.cache["eps"])
+      - set(log.attributes["tracearr.key.media.episode"], log.cache["eps"])
+      - set(log.attributes["tracearr.key.download.id"], log.cache["b"]["downloadId"])
+      - set(log.attributes["media.download_client"], log.cache["b"]["downloadClient"])
+      - set(log.attributes["media.download_client_id"], log.cache["b"]["downloadId"])
+      - set(log.cache["dct"], ToLowerCase(log.cache["b"]["downloadClientType"])) where log.cache["b"]["downloadClientType"] != nil
+      - set(log.attributes["media.protocol"], "usenet") where IsMatch(log.cache["dct"], "^(sabnzbd|nzbget|nzbvortex|pneumatic)$")
+      - set(log.attributes["media.protocol"], "torrent") where IsMatch(log.cache["dct"], "^(qbittorrent|transmission|deluge|rtorrent|utorrent|flood|aria2|vuze)$")
+      - set(log.attributes["media.indexer"], log.cache["b"]["release"]["indexer"])
+      - set(log.attributes["media.release_title"], log.cache["b"]["release"]["releaseTitle"])
+      - set(log.attributes["media.size_bytes"], Int(log.cache["b"]["release"]["size"])) where log.cache["b"]["release"]["size"] != nil
+  - conditions: [log.cache["b"]["eventType"] == "Grab"]
+    statements:
+      - set(log.attributes["media.release_group"], log.cache["b"]["release"]["releaseGroup"])
+      - set(log.attributes["media.quality"], log.cache["b"]["release"]["quality"])
+      - set(log.attributes["tracearr.id"], Concat(["sonarr:sonarr.grab", log.cache["b"]["downloadId"]], ":"))
+  - conditions: [log.cache["b"]["eventType"] == "Download"]
+    statements:
+      - set(log.cache["f"], log.cache["b"]["episodeFile"])
+      - set(log.attributes["media.release_group"], log.cache["f"]["releaseGroup"])
+      - set(log.attributes["media.quality"], log.cache["f"]["quality"])
+      - set(log.attributes["media.import_path"], log.cache["f"]["path"])
+      - set(log.attributes["media.file_size_bytes"], Int(log.cache["f"]["size"]))
+      - set(log.attributes["media.codec"], log.cache["f"]["mediaInfo"]["videoCodec"])
+      - set(log.attributes["media.resolution"], Format("%dx%d", [Int(log.cache["f"]["mediaInfo"]["width"]), Int(log.cache["f"]["mediaInfo"]["height"])]))
+      - set(log.attributes["media.is_upgrade"], log.cache["b"]["isUpgrade"]) where log.cache["b"]["isUpgrade"] != nil
+      - set(log.attributes["tracearr.id"], Concat(["sonarr:sonarr.import", log.cache["b"]["downloadId"], String(Int(log.cache["f"]["id"]))], ":"))
+drop:
+  - log.cache["b"]["eventType"] == "Test"

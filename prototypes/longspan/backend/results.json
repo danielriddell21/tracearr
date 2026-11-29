@@ -1,0 +1,5246 @@
+{
+ "now": "2026-11-29T19:54:01Z",
+ "results": [
+  {
+   "case": "a-3h",
+   "strategy": "hold-open",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": {
+     "found": true,
+     "spans": 3,
+     "distinct_span_ids": 3,
+     "orphans": 3,
+     "roots": null,
+     "duration_h": 0.2619444444444444,
+     "root_duration_h": 0
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": 3
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "hold-open",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": {
+     "found": true,
+     "spans": 3,
+     "distinct_span_ids": 3,
+     "orphans": 3,
+     "roots": null,
+     "duration_h": 0.2619444444444444,
+     "root_duration_h": 0
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": 3
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "hold-open",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": {
+     "found": true,
+     "spans": 3,
+     "distinct_span_ids": 3,
+     "orphans": 3,
+     "roots": null,
+     "duration_h": 0.2619444444444444,
+     "root_duration_h": 0,
+     "warnings": [
+      "parent span ID=d70f7e19be7a2604 is not in the trace; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[]"
+     ],
+     "duration_ms": [
+      942999
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[]"
+     ],
+     "duration_ms": [
+      942999
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": 3
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "anchor",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 11,
+     "distinct_span_ids": 5,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.39,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 5
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "anchor",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 11,
+     "distinct_span_ids": 5,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.39,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 5
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "anchor",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 11,
+     "distinct_span_ids": 5,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.39,
+     "root_duration_h": 0,
+     "root_state": "in_progress ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:26:35 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:33:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -7m3s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      1404000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      1404000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 5
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "upsert",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 11,
+     "distinct_span_ids": 5,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.39,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 4
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "upsert",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 11,
+     "distinct_span_ids": 5,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.39,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 4
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "upsert",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 11,
+     "distinct_span_ids": 5,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.39,
+     "root_duration_h": 0,
+     "root_state": "in_progress ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:26:35 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:33:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -7m3s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      1404000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      1404000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 4
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "linked",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.022222222222222223,
+     "root_duration_h": 0.022222222222222223
+    },
+    "a30c804d770e8c2029f1406f6c31e10d": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.23916666666666667,
+     "root_duration_h": 0.23916666666666667
+    },
+    "c00bedd79fe473b2030f69e687e31a66": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.2619444444444444,
+     "root_duration_h": 0.2619444444444444
+    },
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 11,
+     "distinct_span_ids": 5,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.39,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": 1,
+    "a30c804d770e8c2029f1406f6c31e10d": 1,
+    "c00bedd79fe473b2030f69e687e31a66": 1,
+    "dfc78b0783413c101f588ef04c277433": 2
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "linked",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.022222222222222223,
+     "root_duration_h": 0.022222222222222223
+    },
+    "a30c804d770e8c2029f1406f6c31e10d": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.23916666666666667,
+     "root_duration_h": 0.23916666666666667
+    },
+    "c00bedd79fe473b2030f69e687e31a66": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.2619444444444444,
+     "root_duration_h": 0.2619444444444444
+    },
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 11,
+     "distinct_span_ids": 5,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.39,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": 1,
+    "a30c804d770e8c2029f1406f6c31e10d": 1,
+    "c00bedd79fe473b2030f69e687e31a66": 1,
+    "dfc78b0783413c101f588ef04c277433": 2
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "linked",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.022222222222222223,
+     "root_duration_h": 0.022222222222222223
+    },
+    "a30c804d770e8c2029f1406f6c31e10d": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.23916666666666667,
+     "root_duration_h": 0.23916666666666667
+    },
+    "c00bedd79fe473b2030f69e687e31a66": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.2619444444444444,
+     "root_duration_h": 0.2619444444444444
+    },
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 11,
+     "distinct_span_ids": 5,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.39,
+     "root_duration_h": 0,
+     "root_state": "in_progress ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:26:35 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:33:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -7m3s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 4,
+     "roots": [
+      "[radarr.import]",
+      "[radarr.grab]",
+      "[download.transfer]",
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      80000,
+      942999,
+      861000,
+      1404000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 4,
+     "roots": [
+      "[radarr.grab]",
+      "[download.transfer]",
+      "[media.request media.request media.request]",
+      "[radarr.import]"
+     ],
+     "duration_ms": [
+      942999,
+      861000,
+      1404000,
+      80000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": 1,
+    "a30c804d770e8c2029f1406f6c31e10d": 1,
+    "c00bedd79fe473b2030f69e687e31a66": 1,
+    "dfc78b0783413c101f588ef04c277433": 2
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "events-only",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {},
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {}
+  },
+  {
+   "case": "a-3h",
+   "strategy": "events-only",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {},
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {}
+  },
+  {
+   "case": "a-3h",
+   "strategy": "events-only",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {},
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {}
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "hold-open",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "144dddf7df28cf35671307360e99dc88": {
+     "found": true,
+     "spans": 5,
+     "distinct_span_ids": 5,
+     "orphans": 5,
+     "roots": null,
+     "duration_h": 61.823055555555555,
+     "root_duration_h": 0
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "144dddf7df28cf35671307360e99dc88": 5
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "hold-open",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "144dddf7df28cf35671307360e99dc88": {
+     "found": true,
+     "spans": 5,
+     "distinct_span_ids": 5,
+     "orphans": 5,
+     "roots": null,
+     "duration_h": 61.823055555555555,
+     "root_duration_h": 0
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "144dddf7df28cf35671307360e99dc88": 5
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "hold-open",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "144dddf7df28cf35671307360e99dc88": {
+     "found": true,
+     "spans": 5,
+     "distinct_span_ids": 5,
+     "orphans": 5,
+     "roots": null,
+     "duration_h": 61.823055555555555,
+     "root_duration_h": 0,
+     "warnings": [
+      "parent span ID=5b31b18f8235d932 is not in the trace; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[]"
+     ],
+     "duration_ms": [
+      222563000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[]"
+     ],
+     "duration_ms": [
+      222563000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "144dddf7df28cf35671307360e99dc88": 5
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "anchor",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 7
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "anchor",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 7
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "anchor",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-25 22:05:56 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-27 00:24:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      317329000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      317329000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 7
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "upsert",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 6
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "upsert",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 6
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "upsert",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-25 22:05:56 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-27 00:24:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      317329000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      317329000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 6
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "linked",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "7a561efcc17e985d770b3a98f37a8453": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "7a88c9f5a9429debd79ff016a58c01bb": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "a4519c188e2135ea0a1b8772b7dd6181": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "b06670e69f32f61f1955e23fc7ca0ba5": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "cb5b87e5332873ef8b5f1322117f4221": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    },
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "7a561efcc17e985d770b3a98f37a8453": 1,
+    "7a88c9f5a9429debd79ff016a58c01bb": 1,
+    "a4519c188e2135ea0a1b8772b7dd6181": 1,
+    "b06670e69f32f61f1955e23fc7ca0ba5": 1,
+    "cb5b87e5332873ef8b5f1322117f4221": 1,
+    "cf3ce58dae7ab24cd163e3da79aac86f": 2
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "linked",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "7a561efcc17e985d770b3a98f37a8453": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "7a88c9f5a9429debd79ff016a58c01bb": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "a4519c188e2135ea0a1b8772b7dd6181": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "b06670e69f32f61f1955e23fc7ca0ba5": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "cb5b87e5332873ef8b5f1322117f4221": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    },
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "7a561efcc17e985d770b3a98f37a8453": 1,
+    "7a88c9f5a9429debd79ff016a58c01bb": 1,
+    "a4519c188e2135ea0a1b8772b7dd6181": 1,
+    "b06670e69f32f61f1955e23fc7ca0ba5": 1,
+    "cb5b87e5332873ef8b5f1322117f4221": 1,
+    "cf3ce58dae7ab24cd163e3da79aac86f": 2
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "linked",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "7a561efcc17e985d770b3a98f37a8453": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "7a88c9f5a9429debd79ff016a58c01bb": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "a4519c188e2135ea0a1b8772b7dd6181": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "b06670e69f32f61f1955e23fc7ca0ba5": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "cb5b87e5332873ef8b5f1322117f4221": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    },
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-25 22:05:56 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-27 00:24:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 6,
+     "roots": [
+      "[radarr.grab]",
+      "[download.transfer]",
+      "[media.request media.request media.request]",
+      "[radarr.grab]",
+      "[radarr.import]",
+      "[download.transfer]"
+     ],
+     "duration_ms": [
+      1399000,
+      1397000,
+      317329000,
+      2008000,
+      91000,
+      1915000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 6,
+     "roots": [
+      "[radarr.grab]",
+      "[download.transfer]",
+      "[media.request media.request media.request]",
+      "[radarr.grab]",
+      "[radarr.import]",
+      "[download.transfer]"
+     ],
+     "duration_ms": [
+      1399000,
+      1397000,
+      317329000,
+      2008000,
+      91000,
+      1915000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "7a561efcc17e985d770b3a98f37a8453": 1,
+    "7a88c9f5a9429debd79ff016a58c01bb": 1,
+    "a4519c188e2135ea0a1b8772b7dd6181": 1,
+    "b06670e69f32f61f1955e23fc7ca0ba5": 1,
+    "cb5b87e5332873ef8b5f1322117f4221": 1,
+    "cf3ce58dae7ab24cd163e3da79aac86f": 2
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "events-only",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {},
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {}
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "events-only",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {},
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {}
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "events-only",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {},
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {}
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "hold-open",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": {
+     "found": true,
+     "spans": 5,
+     "distinct_span_ids": 5,
+     "orphans": 5,
+     "roots": null,
+     "duration_h": 61.823055555555555,
+     "root_duration_h": 0
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": 5
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "hold-open",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": {
+     "found": true,
+     "spans": 5,
+     "distinct_span_ids": 5,
+     "orphans": 5,
+     "roots": null,
+     "duration_h": 61.823055555555555,
+     "root_duration_h": 0
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": 5
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "hold-open",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": {
+     "found": true,
+     "spans": 5,
+     "distinct_span_ids": 5,
+     "orphans": 5,
+     "roots": null,
+     "duration_h": 61.823055555555555,
+     "root_duration_h": 0,
+     "warnings": [
+      "parent span ID=66cfc92f4b763e9e is not in the trace; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[]"
+     ],
+     "duration_ms": [
+      222563000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[]"
+     ],
+     "duration_ms": [
+      222563000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": 5
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "anchor",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 7
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "anchor",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 7
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "anchor",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-23 19:54:01 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-24 22:12:43 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      317329000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      317329000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 7
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "upsert",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 6
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "upsert",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 6
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "upsert",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-23 19:54:01 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-24 22:12:43 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      317329000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      317329000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 6
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "linked",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {
+    "2cc0187f14147a48b5424a8be388e6f7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    },
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "71f1fd6e77013aa0ff55249b206de9b7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "ada28bf8f313422b88545e552ad1a06f": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "ae2f973577aaaf9e3d63114dd0e3db97": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2cc0187f14147a48b5424a8be388e6f7": 1,
+    "557374f10cc0021a36b4c35c944dfead": 2,
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": 1,
+    "71f1fd6e77013aa0ff55249b206de9b7": 1,
+    "ada28bf8f313422b88545e552ad1a06f": 1,
+    "ae2f973577aaaf9e3d63114dd0e3db97": 1
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "linked",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {
+    "2cc0187f14147a48b5424a8be388e6f7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress "
+    },
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "71f1fd6e77013aa0ff55249b206de9b7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "ada28bf8f313422b88545e552ad1a06f": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "ae2f973577aaaf9e3d63114dd0e3db97": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2cc0187f14147a48b5424a8be388e6f7": 1,
+    "557374f10cc0021a36b4c35c944dfead": 2,
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": 1,
+    "71f1fd6e77013aa0ff55249b206de9b7": 1,
+    "ada28bf8f313422b88545e552ad1a06f": 1,
+    "ae2f973577aaaf9e3d63114dd0e3db97": 1
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "linked",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {
+    "2cc0187f14147a48b5424a8be388e6f7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 7,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 88.14694444444444,
+     "root_duration_h": 0,
+     "root_state": "in_progress ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-23 19:54:01 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-24 22:12:43 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    },
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "71f1fd6e77013aa0ff55249b206de9b7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "ada28bf8f313422b88545e552ad1a06f": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "ae2f973577aaaf9e3d63114dd0e3db97": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 6,
+     "roots": [
+      "[radarr.grab]",
+      "[download.transfer]",
+      "[media.request media.request media.request]",
+      "[radarr.grab]",
+      "[radarr.import]",
+      "[download.transfer]"
+     ],
+     "duration_ms": [
+      1399000,
+      1397000,
+      317329000,
+      2008000,
+      91000,
+      1915000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 6,
+     "roots": [
+      "[radarr.grab]",
+      "[radarr.import]",
+      "[download.transfer]",
+      "[radarr.grab]",
+      "[download.transfer]",
+      "[media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      2008000,
+      91000,
+      1915000,
+      1399000,
+      1397000,
+      317329000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2cc0187f14147a48b5424a8be388e6f7": 1,
+    "557374f10cc0021a36b4c35c944dfead": 2,
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": 1,
+    "71f1fd6e77013aa0ff55249b206de9b7": 1,
+    "ada28bf8f313422b88545e552ad1a06f": 1,
+    "ae2f973577aaaf9e3d63114dd0e3db97": 1
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "events-only",
+   "phase": "in-flight",
+   "backend": "tempo",
+   "by_id": {},
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {}
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "events-only",
+   "phase": "in-flight",
+   "backend": "tempo-slack",
+   "by_id": {},
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {}
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "events-only",
+   "phase": "in-flight",
+   "backend": "jaeger",
+   "by_id": {},
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {}
+  },
+  {
+   "case": "a-3h",
+   "strategy": "hold-open",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": {
+     "found": true,
+     "spans": 4,
+     "distinct_span_ids": 4,
+     "orphans": 0,
+     "roots": [
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": 4
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "hold-open",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": {
+     "found": true,
+     "spans": 4,
+     "distinct_span_ids": 4,
+     "orphans": 0,
+     "roots": [
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": 4
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "hold-open",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": {
+     "found": true,
+     "spans": 4,
+     "distinct_span_ids": 4,
+     "orphans": 0,
+     "roots": [
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request]"
+     ],
+     "duration_ms": [
+      1646000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request]"
+     ],
+     "duration_ms": [
+      1646000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "9fdf09f247da9f0a01e22b40db0b20e8": 4
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "anchor",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 8,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 6
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "anchor",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 8,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 6
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "anchor",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:26:35 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:33:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -7m3s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      1646000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      1646000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 6
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "upsert",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 8,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 5
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "upsert",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 8,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 5
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "upsert",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:26:35 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:33:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -7m3s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      1646000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      1646000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 5
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "linked",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.022222222222222223,
+     "root_duration_h": 0.022222222222222223
+    },
+    "a30c804d770e8c2029f1406f6c31e10d": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.23916666666666667,
+     "root_duration_h": 0.23916666666666667
+    },
+    "c00bedd79fe473b2030f69e687e31a66": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.2619444444444444,
+     "root_duration_h": 0.2619444444444444
+    },
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 8,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": 1,
+    "a30c804d770e8c2029f1406f6c31e10d": 1,
+    "c00bedd79fe473b2030f69e687e31a66": 1,
+    "dfc78b0783413c101f588ef04c277433": 3
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "linked",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.022222222222222223,
+     "root_duration_h": 0.022222222222222223
+    },
+    "a30c804d770e8c2029f1406f6c31e10d": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.23916666666666667,
+     "root_duration_h": 0.23916666666666667
+    },
+    "c00bedd79fe473b2030f69e687e31a66": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.2619444444444444,
+     "root_duration_h": 0.2619444444444444
+    },
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 8,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": 1,
+    "a30c804d770e8c2029f1406f6c31e10d": 1,
+    "c00bedd79fe473b2030f69e687e31a66": 1,
+    "dfc78b0783413c101f588ef04c277433": 3
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "linked",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.022222222222222223,
+     "root_duration_h": 0.022222222222222223
+    },
+    "a30c804d770e8c2029f1406f6c31e10d": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.23916666666666667,
+     "root_duration_h": 0.23916666666666667
+    },
+    "c00bedd79fe473b2030f69e687e31a66": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.2619444444444444,
+     "root_duration_h": 0.2619444444444444
+    },
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:26:35 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:33:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -7m3s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 4,
+     "roots": [
+      "[radarr.grab]",
+      "[download.transfer]",
+      "[media.request media.request media.request media.request media.request]",
+      "[radarr.import]"
+     ],
+     "duration_ms": [
+      942999,
+      861000,
+      1646000,
+      80000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 4,
+     "roots": [
+      "[radarr.grab]",
+      "[download.transfer]",
+      "[media.request media.request media.request media.request media.request]",
+      "[radarr.import]"
+     ],
+     "duration_ms": [
+      942999,
+      861000,
+      1646000,
+      80000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2ac40002cceb1ca9227473c4fd07dc9e": 1,
+    "a30c804d770e8c2029f1406f6c31e10d": 1,
+    "c00bedd79fe473b2030f69e687e31a66": 1,
+    "dfc78b0783413c101f588ef04c277433": 3
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "events-only",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 8,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 1
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "events-only",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 8,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 1
+   }
+  },
+  {
+   "case": "a-3h",
+   "strategy": "events-only",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "dfc78b0783413c101f588ef04c277433": {
+     "found": true,
+     "spans": 15,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 0.4572222222222222,
+     "root_duration_h": 0.4572222222222222,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:26:35 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-29 16:33:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -7m3s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      1646000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      1646000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "dfc78b0783413c101f588ef04c277433": 1
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "hold-open",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "144dddf7df28cf35671307360e99dc88": {
+     "found": true,
+     "spans": 6,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "144dddf7df28cf35671307360e99dc88": 6
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "hold-open",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "144dddf7df28cf35671307360e99dc88": {
+     "found": true,
+     "spans": 6,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "144dddf7df28cf35671307360e99dc88": 6
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "hold-open",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "144dddf7df28cf35671307360e99dc88": {
+     "found": true,
+     "spans": 6,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "144dddf7df28cf35671307360e99dc88": 6
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "anchor",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 8
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "anchor",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 8
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "anchor",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 19,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-25 22:05:56 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-27 00:24:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 8
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "upsert",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 7
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "upsert",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 7
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "upsert",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 19,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-25 22:05:56 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-27 00:24:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 7
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "linked",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "7a561efcc17e985d770b3a98f37a8453": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "7a88c9f5a9429debd79ff016a58c01bb": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "a4519c188e2135ea0a1b8772b7dd6181": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "b06670e69f32f61f1955e23fc7ca0ba5": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "cb5b87e5332873ef8b5f1322117f4221": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    },
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "7a561efcc17e985d770b3a98f37a8453": 1,
+    "7a88c9f5a9429debd79ff016a58c01bb": 1,
+    "a4519c188e2135ea0a1b8772b7dd6181": 1,
+    "b06670e69f32f61f1955e23fc7ca0ba5": 1,
+    "cb5b87e5332873ef8b5f1322117f4221": 1,
+    "cf3ce58dae7ab24cd163e3da79aac86f": 3
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "linked",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "7a561efcc17e985d770b3a98f37a8453": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "7a88c9f5a9429debd79ff016a58c01bb": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "a4519c188e2135ea0a1b8772b7dd6181": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "b06670e69f32f61f1955e23fc7ca0ba5": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "cb5b87e5332873ef8b5f1322117f4221": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    },
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "7a561efcc17e985d770b3a98f37a8453": 1,
+    "7a88c9f5a9429debd79ff016a58c01bb": 1,
+    "a4519c188e2135ea0a1b8772b7dd6181": 1,
+    "b06670e69f32f61f1955e23fc7ca0ba5": 1,
+    "cb5b87e5332873ef8b5f1322117f4221": 1,
+    "cf3ce58dae7ab24cd163e3da79aac86f": 3
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "linked",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "7a561efcc17e985d770b3a98f37a8453": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "7a88c9f5a9429debd79ff016a58c01bb": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "a4519c188e2135ea0a1b8772b7dd6181": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "b06670e69f32f61f1955e23fc7ca0ba5": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "cb5b87e5332873ef8b5f1322117f4221": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    },
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 19,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-25 22:05:56 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-27 00:24:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 6,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]",
+      "[radarr.grab]",
+      "[radarr.import]",
+      "[download.transfer]",
+      "[radarr.grab]",
+      "[download.transfer]"
+     ],
+     "duration_ms": [
+      334085000,
+      2008000,
+      91000,
+      1915000,
+      1399000,
+      1397000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 6,
+     "roots": [
+      "[download.transfer]",
+      "[radarr.grab]",
+      "[download.transfer]",
+      "[media.request media.request media.request media.request media.request]",
+      "[radarr.grab]",
+      "[radarr.import]"
+     ],
+     "duration_ms": [
+      1915000,
+      1399000,
+      1397000,
+      334085000,
+      2008000,
+      91000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "7a561efcc17e985d770b3a98f37a8453": 1,
+    "7a88c9f5a9429debd79ff016a58c01bb": 1,
+    "a4519c188e2135ea0a1b8772b7dd6181": 1,
+    "b06670e69f32f61f1955e23fc7ca0ba5": 1,
+    "cb5b87e5332873ef8b5f1322117f4221": 1,
+    "cf3ce58dae7ab24cd163e3da79aac86f": 3
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "events-only",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 1
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "events-only",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 1
+   }
+  },
+  {
+   "case": "f-end1h",
+   "strategy": "events-only",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": {
+     "found": true,
+     "spans": 19,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-25 22:05:56 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-27 00:24:38 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "cf3ce58dae7ab24cd163e3da79aac86f": 1
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "hold-open",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": {
+     "found": true,
+     "spans": 6,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": 6
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "hold-open",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": {
+     "found": true,
+     "spans": 6,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": 6
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "hold-open",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": {
+     "found": true,
+     "spans": 6,
+     "distinct_span_ids": 6,
+     "orphans": 0,
+     "roots": [
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "289ebbba70b2a1a74c4871cb9e4eb8d4": 6
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "anchor",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 8
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "anchor",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 8
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "anchor",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 19,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-23 19:54:01 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-24 22:12:43 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 8
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "upsert",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 7
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "upsert",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 7
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "upsert",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 19,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-23 19:54:01 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-24 22:12:43 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 7
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "linked",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "2cc0187f14147a48b5424a8be388e6f7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    },
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "71f1fd6e77013aa0ff55249b206de9b7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "ada28bf8f313422b88545e552ad1a06f": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "ae2f973577aaaf9e3d63114dd0e3db97": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2cc0187f14147a48b5424a8be388e6f7": 1,
+    "557374f10cc0021a36b4c35c944dfead": 3,
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": 1,
+    "71f1fd6e77013aa0ff55249b206de9b7": 1,
+    "ada28bf8f313422b88545e552ad1a06f": 1,
+    "ae2f973577aaaf9e3d63114dd0e3db97": 1
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "linked",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "2cc0187f14147a48b5424a8be388e6f7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    },
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "71f1fd6e77013aa0ff55249b206de9b7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "ada28bf8f313422b88545e552ad1a06f": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "ae2f973577aaaf9e3d63114dd0e3db97": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2cc0187f14147a48b5424a8be388e6f7": 1,
+    "557374f10cc0021a36b4c35c944dfead": 3,
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": 1,
+    "71f1fd6e77013aa0ff55249b206de9b7": 1,
+    "ada28bf8f313422b88545e552ad1a06f": 1,
+    "ae2f973577aaaf9e3d63114dd0e3db97": 1
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "linked",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "2cc0187f14147a48b5424a8be388e6f7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.38861111111111113,
+     "root_duration_h": 0.38861111111111113
+    },
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 19,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-23 19:54:01 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-24 22:12:43 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    },
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.38805555555555554,
+     "root_duration_h": 0.38805555555555554
+    },
+    "71f1fd6e77013aa0ff55249b206de9b7": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.import"
+     ],
+     "duration_h": 0.025277777777777777,
+     "root_duration_h": 0.025277777777777777
+    },
+    "ada28bf8f313422b88545e552ad1a06f": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "radarr.grab"
+     ],
+     "duration_h": 0.5577777777777778,
+     "root_duration_h": 0.5577777777777778
+    },
+    "ae2f973577aaaf9e3d63114dd0e3db97": {
+     "found": true,
+     "spans": 1,
+     "distinct_span_ids": 1,
+     "orphans": 0,
+     "roots": [
+      "download.transfer"
+     ],
+     "duration_h": 0.5319444444444444,
+     "root_duration_h": 0.5319444444444444
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 6,
+     "roots": [
+      "[download.transfer]",
+      "[media.request media.request media.request media.request media.request]",
+      "[radarr.grab]",
+      "[radarr.import]",
+      "[download.transfer]",
+      "[radarr.grab]"
+     ],
+     "duration_ms": [
+      1397000,
+      334085000,
+      2008000,
+      91000,
+      1915000,
+      1399000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 6,
+     "roots": [
+      "[radarr.grab]",
+      "[radarr.import]",
+      "[download.transfer]",
+      "[radarr.grab]",
+      "[download.transfer]",
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      2008000,
+      91000,
+      1915000,
+      1399000,
+      1397000,
+      334085000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "2cc0187f14147a48b5424a8be388e6f7": 1,
+    "557374f10cc0021a36b4c35c944dfead": 3,
+    "6d1f46f8d2c8ca4830cfb4b595af6c35": 1,
+    "71f1fd6e77013aa0ff55249b206de9b7": 1,
+    "ada28bf8f313422b88545e552ad1a06f": 1,
+    "ae2f973577aaaf9e3d63114dd0e3db97": 1
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "events-only",
+   "phase": "final",
+   "backend": "tempo",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 1
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "events-only",
+   "phase": "final",
+   "backend": "tempo-slack",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 10,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "final "
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 0
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0
+    },
+    {
+     "window": "7d",
+     "hits": 0,
+     "err": "400 range specified by start and end exceeds 168h0m0s. received start=1795377241 end=1795982062"
+    },
+    {
+     "window": "none",
+     "hits": 0
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 1
+   }
+  },
+  {
+   "case": "f-start6d",
+   "strategy": "events-only",
+   "phase": "final",
+   "backend": "jaeger",
+   "by_id": {
+    "557374f10cc0021a36b4c35c944dfead": {
+     "found": true,
+     "spans": 19,
+     "distinct_span_ids": 8,
+     "orphans": 0,
+     "roots": [
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request",
+      "media.request"
+     ],
+     "duration_h": 92.8013888888889,
+     "root_duration_h": 92.8013888888889,
+     "root_state": "in_progress final ",
+     "warnings": [
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-23 19:54:01 +0000 UTC, adjusted to",
+      "Negative duration detected, sanitizing end timestamp. Original end timestamp: 2026-11-24 22:12:43 +0000 UTC, adjusted to",
+      "clock skew adjustment disabled; not applying calculated delta of -26h18m42s",
+      "duplicate span IDs; skipping clock skew adjustment"
+     ]
+    }
+   },
+   "search": [
+    {
+     "window": "span-time",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "ingest-time(last 30m)",
+     "hits": 0,
+     "err": "404 {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+    },
+    {
+     "window": "7d",
+     "hits": 1,
+     "roots": [
+      "[media.request media.request media.request media.request media.request]"
+     ],
+     "duration_ms": [
+      334085000
+     ]
+    },
+    {
+     "window": "none",
+     "hits": 0,
+     "err": "400 {\"error\":{\"httpCode\":400,\"message\":\"invalid query: min and max start time are required\"}}\n"
+    }
+   ],
+   "expected_spans_by_trace": {
+    "557374f10cc0021a36b4c35c944dfead": 1
+   }
+  }
+ ],
+ "run": "tpa4m1"
+}

@@ -1,4 +1,4 @@
-// Package corr is the "correlation in Starlark too" experiment (variant B''
+// Package corr is the "correlation in Starlark too" experiment (variant B”
 // in research/04-plugin-dsl.md). The Go host only provides:
 //
 //   - a persistent key/value store (`state`), JSON-encoded, flushed to
@@ -23,10 +23,6 @@ import (
 
 	"github.com/danielriddell21/tracearr/prototypes/def-starlark/defstar"
 	"github.com/danielriddell21/tracearr/prototypes/fixtures"
-	starjson "go.starlark.net/lib/json"
-	"go.starlark.net/starlark"
-	"go.starlark.net/starlarkstruct"
-	"go.starlark.net/syntax"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/sdk/instrumentation"
@@ -34,6 +30,10 @@ import (
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
 	"go.opentelemetry.io/otel/trace"
+	starjson "go.starlark.net/lib/json"
+	"go.starlark.net/starlark"
+	"go.starlark.net/starlarkstruct"
+	"go.starlark.net/syntax"
 )
 
 // MaxSteps per on_event call.

@@ -1,0 +1,97 @@
+# GitHub webhooks -> generic vcs.* / cicd.* / deployment.* events (no media vocabulary).
+# Auth: WASM escape hatch (hatch 2). See packs-alt/github.yaml for the preset-only equivalent.
+source: github
+routes: ["webhook /webhook/github"]
+auth:
+  wasm: ../plugins/ghsig.wasm
+  secret_env: GITHUB_WEBHOOK_SECRET
+  wasm_limits: { timeout: 250ms, memory_mb: 32 }
+vars:
+  ev: 'headers["x-github-event"] ?? ""'
+  act: 'body.action ?? ""'
+  repo: 'body.repository?.full_name'
+  repo_url: 'body.repository?.html_url'
+  pr: 'body.pull_request ?? {}'
+  run: 'body.workflow_run ?? {}'
+  dep: 'body.deployment ?? {}'
+  merged: 'body.pull_request?.merged == true'
+  prn: 'len(body.workflow_run?.pull_requests ?? body.check_suite?.pull_requests ?? []) > 0 ? (body.workflow_run?.pull_requests ?? body.check_suite?.pull_requests)[0].number : nil'
+rules:
+  - { name: ping, when: 'vars.ev == "ping"', drop: true }
+  - name: pull_request
+    when: 'vars.ev == "pull_request"'
+    type: '"github.pull_request." + (vars.merged and vars.act == "closed" ? "merged" : vars.act)'
+    id: 'headers["x-github-delivery"]'
+    keys:
+      vcs.repo: 'vars.repo'
+      vcs.change: 'id(body.number)'
+      vcs.sha: '[vars.pr.head?.sha, vars.merged ? vars.pr.merge_commit_sha : nil]'   # merge SHA = the later deploy's head_sha
+    attrs:
+      vcs.provider.name: '"github"'
+      vcs.repository.url.full: 'vars.repo_url'
+      vcs.change.id: 'str(body.number)'
+      vcs.change.title: 'vars.pr.title'
+      vcs.change.state: 'vars.merged ? "merged" : vars.pr.state'
+      vcs.ref.head.name: 'vars.pr.head?.ref'
+      vcs.ref.head.revision: 'vars.pr.head?.sha'
+      vcs.ref.base.name: 'vars.pr.base?.ref'
+  - name: workflow_run
+    when: 'vars.ev == "workflow_run"'
+    type: '"github.workflow_run." + vars.act'
+    id: 'headers["x-github-delivery"]'
+    keys:
+      vcs.repo: 'vars.repo'
+      vcs.change: 'id(vars.prn)'
+      vcs.sha: 'vars.run.head_sha'
+      cicd.run: 'id(vars.run.id)'
+    attrs:
+      vcs.provider.name: '"github"'
+      vcs.repository.url.full: 'vars.repo_url'
+      cicd.pipeline.name: 'vars.run.name'
+      cicd.pipeline.run.id: 'str(vars.run.id)'
+      cicd.pipeline.run.url.full: 'vars.run.html_url'
+      cicd.pipeline.result: 'vars.run.conclusion'
+      vcs.ref.head.name: 'vars.run.head_branch'
+      vcs.ref.head.revision: 'vars.run.head_sha'
+      error.type: 'vars.run.conclusion in ["failure", "timed_out", "startup_failure"] ? "cicd.pipeline.failed" : nil'
+  - name: check_suite
+    when: 'vars.ev == "check_suite"'
+    type: '"github.check_suite." + vars.act'
+    id: 'headers["x-github-delivery"]'
+    keys:
+      vcs.repo: 'vars.repo'
+      vcs.change: 'id(vars.prn)'
+      vcs.sha: 'body.check_suite.head_sha'
+    attrs:
+      vcs.repository.url.full: 'vars.repo_url'
+      vcs.ref.head.revision: 'body.check_suite.head_sha'
+      check.conclusion: 'body.check_suite.conclusion'
+  - name: deployment
+    when: 'vars.ev == "deployment"'
+    type: '"github.deployment." + vars.act'
+    id: 'headers["x-github-delivery"]'
+    keys:
+      vcs.repo: 'vars.repo'
+      vcs.sha: 'vars.dep.sha'
+      deployment.id: 'id(vars.dep.id)'
+      cicd.run: 'id(body.workflow_run?.id)'
+    attrs:
+      vcs.repository.url.full: 'vars.repo_url'
+      deployment.id: 'str(vars.dep.id)'
+      deployment.environment.name: 'vars.dep.environment'
+      vcs.ref.head.revision: 'vars.dep.sha'
+  - name: deployment_status
+    when: 'vars.ev == "deployment_status"'
+    type: '"github.deployment_status." + body.deployment_status.state'
+    id: 'headers["x-github-delivery"]'
+    keys:
+      vcs.repo: 'vars.repo'
+      vcs.sha: 'vars.dep.sha'
+      deployment.id: 'id(vars.dep.id)'
+      cicd.run: 'id(body.workflow_run?.id)'
+    attrs:
+      vcs.repository.url.full: 'vars.repo_url'
+      deployment.id: 'str(vars.dep.id)'
+      deployment.environment.name: 'body.deployment_status.environment'
+      deployment.status: '{"success": "succeeded", "failure": "failed", "error": "failed"}[body.deployment_status.state] ?? body.deployment_status.state'
+      error.type: 'body.deployment_status.state in ["failure", "error"] ? "deployment.failed" : nil'
