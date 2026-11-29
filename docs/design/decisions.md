@@ -33,3 +33,7 @@ From `research/01-codebase-audit.md` and `05-correlation-semantics.md`; found by
 10. Dead config keys: `prowlarr_buffer`, `sampling.strategy`, `logs.format`, `logs.otlp`, `metrics.export_interval`.
 11. Webhook events stamped with arrival time, not source time.
 12. `go.mod` says go 1.27.1, README badge says 1.26.
+13. NZBGet script sends `NZBID`, but Sonarr/Radarr's downloadId for NZBGet is a different value → downloads never join (found while building fixtures).
+14. Radarr Grab payload has no `isUpgrade` field; code reads it.
+15. Webhook `mediaInfo` has width/height, not `resolution`.
+16. Tempo search ignores spans with multi-day-old timestamps unless start/end passed; even then 6-day-old not found (fetch by ID works).

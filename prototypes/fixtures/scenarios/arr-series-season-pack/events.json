@@ -1,0 +1,1351 @@
+[
+  {
+    "id": "req-pending",
+    "at": "2026-11-05T20:31:02Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_PENDING",
+      "event": "New Series Request",
+      "subject": "Severance (2022)",
+      "message": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+      "media": {
+        "media_type": "tv",
+        "tmdbId": "95396",
+        "tvdbId": "371980",
+        "status": "PENDING",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "102",
+        "requestedBy_email": "bob@example.com",
+        "requestedBy_username": "bob",
+        "requestedBy_avatar": "/avatarproxy/bob",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": [
+        {
+          "name": "Requested Seasons",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "req-approved",
+    "at": "2026-11-05T20:53:42Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_APPROVED",
+      "event": "Series Request Approved",
+      "subject": "Severance (2022)",
+      "message": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+      "media": {
+        "media_type": "tv",
+        "tmdbId": "95396",
+        "tvdbId": "371980",
+        "status": "PROCESSING",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "102",
+        "requestedBy_email": "bob@example.com",
+        "requestedBy_username": "bob",
+        "requestedBy_avatar": "/avatarproxy/bob",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": [
+        {
+          "name": "Requested Seasons",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "grab",
+    "at": "2026-11-05T20:54:47Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4100,
+          "episodeNumber": 1,
+          "seasonNumber": 2,
+          "title": "Hello, Ms. Cobel",
+          "overview": "",
+          "airDate": "2025-01-17",
+          "airDateUtc": "2025-01-17T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500000
+        },
+        {
+          "id": 4101,
+          "episodeNumber": 2,
+          "seasonNumber": 2,
+          "title": "Goodbye, Mrs. Selvig",
+          "overview": "",
+          "airDate": "2025-01-24",
+          "airDateUtc": "2025-01-24T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500001
+        },
+        {
+          "id": 4102,
+          "episodeNumber": 3,
+          "seasonNumber": 2,
+          "title": "Who Is Alive?",
+          "overview": "",
+          "airDate": "2025-01-31",
+          "airDateUtc": "2025-01-31T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500002
+        },
+        {
+          "id": 4103,
+          "episodeNumber": 4,
+          "seasonNumber": 2,
+          "title": "Woe's Hollow",
+          "overview": "",
+          "airDate": "2025-02-07",
+          "airDateUtc": "2025-02-07T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500003
+        },
+        {
+          "id": 4104,
+          "episodeNumber": 5,
+          "seasonNumber": 2,
+          "title": "Trojan's Horse",
+          "overview": "",
+          "airDate": "2025-02-14",
+          "airDateUtc": "2025-02-14T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500004
+        },
+        {
+          "id": 4105,
+          "episodeNumber": 6,
+          "seasonNumber": 2,
+          "title": "Attila",
+          "overview": "",
+          "airDate": "2025-02-21",
+          "airDateUtc": "2025-02-21T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500005
+        },
+        {
+          "id": 4106,
+          "episodeNumber": 7,
+          "seasonNumber": 2,
+          "title": "Chikhai Bardo",
+          "overview": "",
+          "airDate": "2025-02-28",
+          "airDateUtc": "2025-02-28T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500006
+        },
+        {
+          "id": 4107,
+          "episodeNumber": 8,
+          "seasonNumber": 2,
+          "title": "Sweet Vitriol",
+          "overview": "",
+          "airDate": "2025-03-07",
+          "airDateUtc": "2025-03-07T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500007
+        },
+        {
+          "id": 4108,
+          "episodeNumber": 9,
+          "seasonNumber": 2,
+          "title": "The After Hours",
+          "overview": "",
+          "airDate": "2025-03-14",
+          "airDateUtc": "2025-03-14T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500008
+        },
+        {
+          "id": 4109,
+          "episodeNumber": 10,
+          "seasonNumber": 2,
+          "title": "Cold Harbor",
+          "overview": "",
+          "airDate": "2025-03-21",
+          "airDateUtc": "2025-03-21T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500009
+        }
+      ],
+      "release": {
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "customFormatScore": 1200,
+        "customFormats": [],
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "indexerFlags": []
+      },
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Grab",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    },
+    "note": "One Grab webhook that lists all 10 episodes. A single downloadId covers the whole pack."
+  },
+  {
+    "id": "dl-queued",
+    "at": "2026-11-05T20:54:48Z",
+    "source": "nzbget",
+    "kind": "script",
+    "path": "/script/nzbget",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "queue_added",
+      "download_id": "8f14e45fceea167a5a36dedd4bea2543",
+      "nzbget_nzbid": "117",
+      "name": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+      "category": "tv",
+      "size_bytes": 38654705664,
+      "ts": "2026-11-05T20:54:48.230000+00:00"
+    },
+    "note": "Assumes the helper script sends NZBGet's `drone` PP-parameter (NZBNA_DRONE / NZBPR_drone), which is what Sonarr reports as downloadId. scripts/nzbget/tracearr.py currently sends NZBID (here 117, kept as nzbget_nzbid), which would NOT match. See fixtures/README.md."
+  },
+  {
+    "id": "dl-done",
+    "at": "2026-11-05T21:36:00Z",
+    "source": "nzbget",
+    "kind": "script",
+    "path": "/script/nzbget",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "post_processed",
+      "download_id": "8f14e45fceea167a5a36dedd4bea2543",
+      "nzbget_nzbid": "117",
+      "name": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+      "category": "tv",
+      "status": "SUCCESS/ALL",
+      "size_bytes": 38654705664,
+      "ts": "2026-11-05T21:36:00.095000+00:00"
+    }
+  },
+  {
+    "id": "import-e01",
+    "at": "2026-11-05T21:36:48Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4100,
+          "episodeNumber": 1,
+          "seasonNumber": 2,
+          "title": "Hello, Ms. Cobel",
+          "overview": "",
+          "airDate": "2025-01-17",
+          "airDateUtc": "2025-01-17T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500000
+        }
+      ],
+      "episodeFile": {
+        "id": 9001,
+        "relativePath": "Season 02/Severance - S02E01 - Hello, Ms. Cobel [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "path": "/tv/Severance (2022)/Season 02/Severance - S02E01 - Hello, Ms. Cobel [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "sceneName": "",
+        "size": 3650000000,
+        "dateAdded": "2026-11-05T21:36:48Z",
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "release": {
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "releaseType": "seasonPack"
+      },
+      "isUpgrade": false,
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Download",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    },
+    "note": "Sonarr sends one Download webhook per imported episode file."
+  },
+  {
+    "id": "import-e02",
+    "at": "2026-11-05T21:36:54Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4101,
+          "episodeNumber": 2,
+          "seasonNumber": 2,
+          "title": "Goodbye, Mrs. Selvig",
+          "overview": "",
+          "airDate": "2025-01-24",
+          "airDateUtc": "2025-01-24T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500001
+        }
+      ],
+      "episodeFile": {
+        "id": 9002,
+        "relativePath": "Season 02/Severance - S02E02 - Goodbye, Mrs. Selvig [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "path": "/tv/Severance (2022)/Season 02/Severance - S02E02 - Goodbye, Mrs. Selvig [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "sceneName": "",
+        "size": 3687000000,
+        "dateAdded": "2026-11-05T21:36:54Z",
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "release": {
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "releaseType": "seasonPack"
+      },
+      "isUpgrade": false,
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Download",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "import-e03",
+    "at": "2026-11-05T21:37:02Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4102,
+          "episodeNumber": 3,
+          "seasonNumber": 2,
+          "title": "Who Is Alive?",
+          "overview": "",
+          "airDate": "2025-01-31",
+          "airDateUtc": "2025-01-31T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500002
+        }
+      ],
+      "episodeFile": {
+        "id": 9003,
+        "relativePath": "Season 02/Severance - S02E03 - Who Is Alive [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "path": "/tv/Severance (2022)/Season 02/Severance - S02E03 - Who Is Alive [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "sceneName": "",
+        "size": 3724000000,
+        "dateAdded": "2026-11-05T21:37:02Z",
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "release": {
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "releaseType": "seasonPack"
+      },
+      "isUpgrade": false,
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Download",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "import-e04",
+    "at": "2026-11-05T21:37:10Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4103,
+          "episodeNumber": 4,
+          "seasonNumber": 2,
+          "title": "Woe's Hollow",
+          "overview": "",
+          "airDate": "2025-02-07",
+          "airDateUtc": "2025-02-07T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500003
+        }
+      ],
+      "episodeFile": {
+        "id": 9004,
+        "relativePath": "Season 02/Severance - S02E04 - Woe's Hollow [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "path": "/tv/Severance (2022)/Season 02/Severance - S02E04 - Woe's Hollow [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "sceneName": "",
+        "size": 3761000000,
+        "dateAdded": "2026-11-05T21:37:10Z",
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "release": {
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "releaseType": "seasonPack"
+      },
+      "isUpgrade": false,
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Download",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "import-e05",
+    "at": "2026-11-05T21:37:19Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4104,
+          "episodeNumber": 5,
+          "seasonNumber": 2,
+          "title": "Trojan's Horse",
+          "overview": "",
+          "airDate": "2025-02-14",
+          "airDateUtc": "2025-02-14T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500004
+        }
+      ],
+      "episodeFile": {
+        "id": 9005,
+        "relativePath": "Season 02/Severance - S02E05 - Trojan's Horse [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "path": "/tv/Severance (2022)/Season 02/Severance - S02E05 - Trojan's Horse [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "sceneName": "",
+        "size": 3798000000,
+        "dateAdded": "2026-11-05T21:37:19Z",
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "release": {
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "releaseType": "seasonPack"
+      },
+      "isUpgrade": false,
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Download",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "import-e06",
+    "at": "2026-11-05T21:37:28Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4105,
+          "episodeNumber": 6,
+          "seasonNumber": 2,
+          "title": "Attila",
+          "overview": "",
+          "airDate": "2025-02-21",
+          "airDateUtc": "2025-02-21T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500005
+        }
+      ],
+      "episodeFile": {
+        "id": 9006,
+        "relativePath": "Season 02/Severance - S02E06 - Attila [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "path": "/tv/Severance (2022)/Season 02/Severance - S02E06 - Attila [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "sceneName": "",
+        "size": 3835000000,
+        "dateAdded": "2026-11-05T21:37:28Z",
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "release": {
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "releaseType": "seasonPack"
+      },
+      "isUpgrade": false,
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Download",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "import-e07",
+    "at": "2026-11-05T21:37:38Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4106,
+          "episodeNumber": 7,
+          "seasonNumber": 2,
+          "title": "Chikhai Bardo",
+          "overview": "",
+          "airDate": "2025-02-28",
+          "airDateUtc": "2025-02-28T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500006
+        }
+      ],
+      "episodeFile": {
+        "id": 9007,
+        "relativePath": "Season 02/Severance - S02E07 - Chikhai Bardo [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "path": "/tv/Severance (2022)/Season 02/Severance - S02E07 - Chikhai Bardo [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "sceneName": "",
+        "size": 3872000000,
+        "dateAdded": "2026-11-05T21:37:38Z",
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "release": {
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "releaseType": "seasonPack"
+      },
+      "isUpgrade": false,
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Download",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "import-e08",
+    "at": "2026-11-05T21:37:49Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4107,
+          "episodeNumber": 8,
+          "seasonNumber": 2,
+          "title": "Sweet Vitriol",
+          "overview": "",
+          "airDate": "2025-03-07",
+          "airDateUtc": "2025-03-07T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500007
+        }
+      ],
+      "episodeFile": {
+        "id": 9008,
+        "relativePath": "Season 02/Severance - S02E08 - Sweet Vitriol [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "path": "/tv/Severance (2022)/Season 02/Severance - S02E08 - Sweet Vitriol [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "sceneName": "",
+        "size": 3909000000,
+        "dateAdded": "2026-11-05T21:37:49Z",
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "release": {
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "releaseType": "seasonPack"
+      },
+      "isUpgrade": false,
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Download",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "import-e09",
+    "at": "2026-11-05T21:38:01Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4108,
+          "episodeNumber": 9,
+          "seasonNumber": 2,
+          "title": "The After Hours",
+          "overview": "",
+          "airDate": "2025-03-14",
+          "airDateUtc": "2025-03-14T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500008
+        }
+      ],
+      "episodeFile": {
+        "id": 9009,
+        "relativePath": "Season 02/Severance - S02E09 - The After Hours [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "path": "/tv/Severance (2022)/Season 02/Severance - S02E09 - The After Hours [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "sceneName": "",
+        "size": 3946000000,
+        "dateAdded": "2026-11-05T21:38:01Z",
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "release": {
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "releaseType": "seasonPack"
+      },
+      "isUpgrade": false,
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Download",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "import-e10",
+    "at": "2026-11-05T21:38:13Z",
+    "source": "sonarr",
+    "kind": "webhook",
+    "path": "/webhook/sonarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)"
+    },
+    "body": {
+      "series": {
+        "id": 57,
+        "title": "Severance",
+        "titleSlug": "severance",
+        "path": "/tv/Severance (2022)",
+        "tvdbId": 371980,
+        "tvMazeId": 44933,
+        "tmdbId": 95396,
+        "imdbId": "tt11280740",
+        "type": "standard",
+        "year": 2022,
+        "genres": [
+          "Drama",
+          "Mystery",
+          "Science Fiction",
+          "Thriller"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "episodes": [
+        {
+          "id": 4109,
+          "episodeNumber": 10,
+          "seasonNumber": 2,
+          "title": "Cold Harbor",
+          "overview": "",
+          "airDate": "2025-03-21",
+          "airDateUtc": "2025-03-21T02:00:00Z",
+          "seriesId": 57,
+          "tvdbId": 10500009
+        }
+      ],
+      "episodeFile": {
+        "id": 9010,
+        "relativePath": "Season 02/Severance - S02E10 - Cold Harbor [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "path": "/tv/Severance (2022)/Season 02/Severance - S02E10 - Cold Harbor [WEBDL-1080p][EAC3 5.1][h264]-NTb.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "NTb",
+        "sceneName": "",
+        "size": 3983000000,
+        "dateAdded": "2026-11-05T21:38:13Z",
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "release": {
+        "releaseTitle": "Severance.S02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 38654705664,
+        "releaseType": "seasonPack"
+      },
+      "isUpgrade": false,
+      "downloadClient": "NZBGet",
+      "downloadClientType": "Nzbget",
+      "downloadId": "8f14e45fceea167a5a36dedd4bea2543",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1200
+      },
+      "eventType": "Download",
+      "instanceName": "Sonarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "req-available",
+    "at": "2026-11-05T21:43:24Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_AVAILABLE",
+      "event": "Series Now Available",
+      "subject": "Severance (2022)",
+      "message": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+      "media": {
+        "media_type": "tv",
+        "tmdbId": "95396",
+        "tvdbId": "371980",
+        "status": "AVAILABLE",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "102",
+        "requestedBy_email": "bob@example.com",
+        "requestedBy_username": "bob",
+        "requestedBy_avatar": "/avatarproxy/bob",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": [
+        {
+          "name": "Requested Seasons",
+          "value": "2"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "scenario": "network-arr-grab",
+  "letter": "h",
+  "title": "Raw HTTP pairs seen by a reverse-proxy tap: Overseerr->Sonarr add series, Sonarr->SABnzbd addfile/queue/history",
+  "traces": [
+    {
+      "id": "T1",
+      "notes": "inferred purely from network captures (no webhooks)",
+      "spans": [
+        {
+          "id": "series-add",
+          "name": "sonarr.series.add",
+          "kind": "SERVER",
+          "parent": null,
+          "start_event": "ov-add-series",
+          "end_event": "ov-add-series",
+          "status": "OK",
+          "attrs": {
+            "media.tvdb_id": 393189,
+            "sonarr.series_id": 27,
+            "http.request.method": "POST",
+            "http.response.status_code": 201,
+            "server.address": "sonarr"
+          },
+          "notes": "Or name it per HTTP semconv ('POST /api/v3/series'). The lookup call can be a sibling or be dropped."
+        },
+        {
+          "id": "grab",
+          "name": "sonarr.grab",
+          "kind": "CLIENT",
+          "parent": "series-add",
+          "start_event": "sab-addfile",
+          "end_event": "sab-addfile",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "SABnzbd_nzo_k2m4p6r8",
+            "media.release_title": "Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+            "media.category": "tv",
+            "media.protocol": "usenet"
+          },
+          "notes": "Built from the request URL (mode=addfile, cat) + multipart filename + response nzo_ids."
+        },
+        {
+          "id": "download",
+          "name": "download.transfer",
+          "kind": "CLIENT",
+          "parent": "series-add",
+          "start_event": "sab-addfile",
+          "end_event": "sab-history",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "SABnzbd_nzo_k2m4p6r8"
+          },
+          "parent_alternatives": [
+            "grab"
+          ],
+          "events": [
+            {
+              "name": "download.progress",
+              "at_event": "sab-queue-poll",
+              "attrs": {
+                "download.percent": 37
+              }
+            }
+          ],
+          "notes": "Ideally the end is history.completed (the time in the body), not the time the poll was captured."
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "notes": "the unrelated Prowlarr addurl grab (optional; may be dropped as noise)",
+      "spans": [
+        {
+          "id": "other-grab",
+          "name": "sabnzbd.addurl",
+          "kind": "CLIENT",
+          "parent": null,
+          "start_event": "sab-addurl-unrelated",
+          "end_event": "sab-addurl-unrelated",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "SABnzbd_nzo_z9y8x7w6"
+          },
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "dropped_events": [
+    "sab-queue-poll-idle"
+  ],
+  "invariants": [
+    "The SAB API key (5ab0f1c2d3e4f5a6b7c8d9e0f1a2b3c4) and the Sonarr API key (50a7700a1b2c3d4e5f60718293a4b5c6) do NOT appear in any exported span name, attribute, event or log.",
+    "Series-add, grab and download join through these keys: tvdbId -> Sonarr seriesId (POST response) -> downloadId/nzo_id (Sonarr queue poll, or the addfile response in time order). They are never joined by matching titles.",
+    "The unrelated addurl nzo_id does not join T1.",
+    "Response bodies are needed for nzo_ids and series id. Record whether your capture method can see them (07-network-capture.md: open question for eBPF)."
+  ],
+  "allowed_variations": [
+    "Joining grab to series-add can use time proximity plus the Sonarr queue poll ('ov-sonarr-queue'). State the rule used and its failure modes.",
+    "The output may be events in the contract format (fixtures/contract.go) and not spans, if the prototype is the capture half only."
+  ],
+  "secrets_must_not_leak": [
+    "5ab0f1c2d3e4f5a6b7c8d9e0f1a2b3c4",
+    "50a7700a1b2c3d4e5f60718293a4b5c6"
+  ]
+}

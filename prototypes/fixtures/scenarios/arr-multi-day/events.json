@@ -1,0 +1,488 @@
+[
+  {
+    "id": "req-pending",
+    "at": "2026-11-14T06:12:09Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_PENDING",
+      "event": "New Movie Request",
+      "subject": "Mickey 17 (2025)",
+      "message": "Unlikely hero Mickey Barnes finds himself in the extraordinary circumstance of working for an employer who demands the ultimate commitment to the job: to die, for a living.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/edKpE9B5qN3e559OuMCLZdW1iBZ.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "696506",
+        "tvdbId": "",
+        "status": "PENDING",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "105",
+        "requestedBy_email": "dave@example.com",
+        "requestedBy_username": "dave",
+        "requestedBy_avatar": "/avatarproxy/dave",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    }
+  },
+  {
+    "id": "req-approved",
+    "at": "2026-11-15T08:30:51Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_APPROVED",
+      "event": "Movie Request Approved",
+      "subject": "Mickey 17 (2025)",
+      "message": "Unlikely hero Mickey Barnes finds himself in the extraordinary circumstance of working for an employer who demands the ultimate commitment to the job: to die, for a living.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/edKpE9B5qN3e559OuMCLZdW1iBZ.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "696506",
+        "tvdbId": "",
+        "status": "PROCESSING",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "105",
+        "requestedBy_email": "dave@example.com",
+        "requestedBy_username": "dave",
+        "requestedBy_avatar": "/avatarproxy/dave",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    },
+    "note": "Admin approves the next morning, about 26 h later."
+  },
+  {
+    "id": "grab-1",
+    "at": "2026-11-15T08:31:35Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 530,
+        "title": "Mickey 17",
+        "year": 2025,
+        "releaseDate": "2025-04-18",
+        "folderPath": "/movies/Mickey 17 (2025)",
+        "tmdbId": 696506,
+        "imdbId": "tt12299608",
+        "overview": "Unlikely hero Mickey Barnes finds himself in the extraordinary circumstance of working for an employer who demands the ultimate commitment to the job: to die, for a living.",
+        "genres": [
+          "Science Fiction",
+          "Comedy",
+          "Adventure"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 696506,
+        "imdbId": "tt12299608",
+        "title": "Mickey 17",
+        "year": 2025
+      },
+      "release": {
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "BYNDR",
+        "releaseTitle": "Mickey.17.2025.1080p.WEB-DL.DDP5.1.Atmos.H.264-BYNDR",
+        "indexer": "NZBgeek (Prowlarr)",
+        "size": 8160437862,
+        "customFormatScore": 1500,
+        "customFormats": [],
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "indexerFlags": []
+      },
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_a0b1c2d3",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1500
+      },
+      "eventType": "Grab",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "dl-queued-1",
+    "at": "2026-11-15T08:31:37Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "queue_added",
+      "download_id": "SABnzbd_nzo_a0b1c2d3",
+      "name": "Mickey.17.2025.1080p.WEB-DL.DDP5.1.Atmos.H.264-BYNDR",
+      "category": "movies",
+      "status": "",
+      "size_bytes": 8160437862,
+      "ts": "2026-11-15T08:31:37+00:00"
+    }
+  },
+  {
+    "id": "dl-failed-1",
+    "at": "2026-11-15T08:54:54Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "post_processed",
+      "download_id": "SABnzbd_nzo_a0b1c2d3",
+      "name": "Mickey.17.2025.1080p.WEB-DL.DDP5.1.Atmos.H.264-BYNDR",
+      "category": "movies",
+      "status": "Failed",
+      "size_bytes": 8160437862,
+      "ts": "2026-11-15T08:54:54+00:00"
+    },
+    "note": "SAB: 'Aborted, cannot be completed' (missing articles)."
+  },
+  {
+    "id": "queue-poll",
+    "at": "2026-11-15T08:56:01Z",
+    "source": "radarr",
+    "kind": "poll",
+    "path": "GET /api/v3/queue?page=1&pageSize=20&includeMovie=false",
+    "headers": {},
+    "body": {
+      "page": 1,
+      "pageSize": 20,
+      "sortKey": "timeleft",
+      "sortDirection": "ascending",
+      "totalRecords": 1,
+      "records": [
+        {
+          "movieId": 530,
+          "languages": [
+            {
+              "id": 1,
+              "name": "English"
+            }
+          ],
+          "quality": {
+            "quality": {
+              "id": 3,
+              "name": "WEBDL-1080p",
+              "source": "webdl",
+              "resolution": 1080,
+              "modifier": "none"
+            },
+            "revision": {
+              "version": 1,
+              "real": 0,
+              "isRepack": false
+            }
+          },
+          "customFormats": [],
+          "customFormatScore": 1500,
+          "size": 8160437862,
+          "title": "Mickey.17.2025.1080p.WEB-DL.DDP5.1.Atmos.H.264-BYNDR",
+          "sizeleft": 0,
+          "timeleft": "00:00:00",
+          "added": "2026-11-15T08:31:37Z",
+          "status": "failed",
+          "trackedDownloadStatus": "warning",
+          "trackedDownloadState": "importBlocked",
+          "statusMessages": [
+            {
+              "title": "Mickey.17.2025.1080p.WEB-DL.DDP5.1.Atmos.H.264-BYNDR",
+              "messages": [
+                "Aborted, cannot be completed - https://sabnzbd.org/not-complete"
+              ]
+            }
+          ],
+          "errorMessage": "Aborted, cannot be completed - https://sabnzbd.org/not-complete",
+          "downloadId": "SABnzbd_nzo_a0b1c2d3",
+          "protocol": "usenet",
+          "downloadClient": "SABnzbd",
+          "downloadClientHasPostImportCategory": false,
+          "indexer": "NZBgeek (Prowlarr)",
+          "outputPath": "/downloads/incomplete/Mickey.17.2025.1080p.WEB-DL.DDP5.1.Atmos.H.264-BYNDR",
+          "id": 1846305211
+        }
+      ]
+    },
+    "note": "Response body of a Radarr queue poll (what internal/poller/queue.go reads). It surfaces the failure reason, which no webhook carries. Radarr then blocklists the release. No suitable release turns up until day 3."
+  },
+  {
+    "id": "grab-2",
+    "at": "2026-11-17T21:47:30Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 530,
+        "title": "Mickey 17",
+        "year": 2025,
+        "releaseDate": "2025-04-18",
+        "folderPath": "/movies/Mickey 17 (2025)",
+        "tmdbId": 696506,
+        "imdbId": "tt12299608",
+        "overview": "Unlikely hero Mickey Barnes finds himself in the extraordinary circumstance of working for an employer who demands the ultimate commitment to the job: to die, for a living.",
+        "genres": [
+          "Science Fiction",
+          "Comedy",
+          "Adventure"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 696506,
+        "imdbId": "tt12299608",
+        "title": "Mickey 17",
+        "year": 2025
+      },
+      "release": {
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "releaseTitle": "Mickey.17.2025.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 8589934592,
+        "customFormatScore": 1750,
+        "customFormats": [],
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "indexerFlags": []
+      },
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_e4f5g6h7",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "eventType": "Grab",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    },
+    "note": "An RSS sync finds a new release about 2.5 days after the failure. Same movie, same attempt (no import happened in between)."
+  },
+  {
+    "id": "dl-queued-2",
+    "at": "2026-11-17T21:47:32Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "queue_added",
+      "download_id": "SABnzbd_nzo_e4f5g6h7",
+      "name": "Mickey.17.2025.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+      "category": "movies",
+      "status": "",
+      "size_bytes": 8589934592,
+      "ts": "2026-11-17T21:47:32+00:00"
+    }
+  },
+  {
+    "id": "dl-done-2",
+    "at": "2026-11-17T22:19:27Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "post_processed",
+      "download_id": "SABnzbd_nzo_e4f5g6h7",
+      "name": "Mickey.17.2025.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+      "category": "movies",
+      "status": "Completed",
+      "size_bytes": 8589934592,
+      "ts": "2026-11-17T22:19:27+00:00"
+    }
+  },
+  {
+    "id": "import",
+    "at": "2026-11-17T22:20:58Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 530,
+        "title": "Mickey 17",
+        "year": 2025,
+        "releaseDate": "2025-04-18",
+        "folderPath": "/movies/Mickey 17 (2025)",
+        "tmdbId": 696506,
+        "imdbId": "tt12299608",
+        "overview": "Unlikely hero Mickey Barnes finds himself in the extraordinary circumstance of working for an employer who demands the ultimate commitment to the job: to die, for a living.",
+        "genres": [
+          "Science Fiction",
+          "Comedy",
+          "Adventure"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 696506,
+        "imdbId": "tt12299608",
+        "title": "Mickey 17",
+        "year": 2025
+      },
+      "movieFile": {
+        "id": 3399,
+        "relativePath": "Mickey 17 (2025) {imdb-tt12299608} [WEBDL-1080p][EAC3 Atmos 5.1][h264]-FLUX.mkv",
+        "path": "/movies/Mickey 17 (2025)/Mickey 17 (2025) {imdb-tt12299608} [WEBDL-1080p][EAC3 Atmos 5.1][h264]-FLUX.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "sceneName": "Mickey.17.2025.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexerFlags": "0",
+        "size": 8583120118,
+        "dateAdded": "2026-11-17T22:20:58Z",
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3 Atmos",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 804,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "isUpgrade": false,
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_e4f5g6h7",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "release": {
+        "releaseTitle": "Mickey.17.2025.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexer": "DrunkenSlug (Prowlarr)",
+        "size": 8589934592
+      },
+      "eventType": "Download",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "req-available",
+    "at": "2026-11-18T03:00:14Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_AVAILABLE",
+      "event": "Movie Now Available",
+      "subject": "Mickey 17 (2025)",
+      "message": "Unlikely hero Mickey Barnes finds himself in the extraordinary circumstance of working for an employer who demands the ultimate commitment to the job: to die, for a living.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/edKpE9B5qN3e559OuMCLZdW1iBZ.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "696506",
+        "tvdbId": "",
+        "status": "AVAILABLE",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "105",
+        "requestedBy_email": "dave@example.com",
+        "requestedBy_username": "dave",
+        "requestedBy_avatar": "/avatarproxy/dave",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    },
+    "note": "The nightly media-server scan picks the file up. The flow took about 3 d 21 h in total."
+  }
+]

@@ -1,0 +1,306 @@
+[
+  {
+    "id": "req-pending",
+    "at": "2026-11-02T18:04:11Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_PENDING",
+      "event": "New Movie Request",
+      "subject": "Dune: Part Two (2024)",
+      "message": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "693134",
+        "tvdbId": "",
+        "status": "PENDING",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "101",
+        "requestedBy_email": "alice@example.com",
+        "requestedBy_username": "alice",
+        "requestedBy_avatar": "/avatarproxy/alice",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    }
+  },
+  {
+    "id": "req-approved",
+    "at": "2026-11-02T18:11:14Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_APPROVED",
+      "event": "Movie Request Approved",
+      "subject": "Dune: Part Two (2024)",
+      "message": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "693134",
+        "tvdbId": "",
+        "status": "PROCESSING",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "101",
+        "requestedBy_email": "alice@example.com",
+        "requestedBy_username": "alice",
+        "requestedBy_avatar": "/avatarproxy/alice",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    }
+  },
+  {
+    "id": "grab",
+    "at": "2026-11-02T18:11:52Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 412,
+        "title": "Dune: Part Two",
+        "year": 2024,
+        "releaseDate": "2024-05-14",
+        "folderPath": "/movies/Dune Part Two (2024)",
+        "tmdbId": 693134,
+        "imdbId": "tt15239678",
+        "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family.",
+        "genres": [
+          "Science Fiction",
+          "Adventure"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 693134,
+        "imdbId": "tt15239678",
+        "title": "Dune: Part Two",
+        "year": 2024
+      },
+      "release": {
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "releaseTitle": "Dune.Part.Two.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexer": "NZBgeek (Prowlarr)",
+        "size": 11874329600,
+        "customFormatScore": 1750,
+        "customFormats": [],
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "indexerFlags": []
+      },
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_x3k9q2vd",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "eventType": "Grab",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "dl-queued",
+    "at": "2026-11-02T18:11:54Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "queue_added",
+      "download_id": "SABnzbd_nzo_x3k9q2vd",
+      "name": "Dune.Part.Two.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+      "category": "movies",
+      "status": "",
+      "size_bytes": 11874329600,
+      "ts": "2026-11-02T18:11:54.412000+00:00"
+    }
+  },
+  {
+    "id": "dl-done",
+    "at": "2026-11-02T18:26:15Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "post_processed",
+      "download_id": "SABnzbd_nzo_x3k9q2vd",
+      "name": "Dune.Part.Two.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+      "category": "movies",
+      "status": "Completed",
+      "size_bytes": 11874329600,
+      "ts": "2026-11-02T18:26:15.087000+00:00"
+    }
+  },
+  {
+    "id": "import",
+    "at": "2026-11-02T18:27:35Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 412,
+        "title": "Dune: Part Two",
+        "year": 2024,
+        "releaseDate": "2024-05-14",
+        "folderPath": "/movies/Dune Part Two (2024)",
+        "tmdbId": 693134,
+        "imdbId": "tt15239678",
+        "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family.",
+        "genres": [
+          "Science Fiction",
+          "Adventure"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 693134,
+        "imdbId": "tt15239678",
+        "title": "Dune: Part Two",
+        "year": 2024
+      },
+      "movieFile": {
+        "id": 3301,
+        "relativePath": "Dune Part Two (2024) {imdb-tt15239678} [WEBDL-1080p][EAC3 Atmos 5.1][h264]-FLUX.mkv",
+        "path": "/movies/Dune Part Two (2024)/Dune Part Two (2024) {imdb-tt15239678} [WEBDL-1080p][EAC3 Atmos 5.1][h264]-FLUX.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "sceneName": "Dune.Part.Two.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexerFlags": "0",
+        "size": 11869104231,
+        "dateAdded": "2026-11-02T18:27:35Z",
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3 Atmos",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 802,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "isUpgrade": false,
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_x3k9q2vd",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "release": {
+        "releaseTitle": "Dune.Part.Two.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexer": "NZBgeek (Prowlarr)",
+        "size": 11874329600
+      },
+      "eventType": "Download",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "req-available",
+    "at": "2026-11-02T18:31:37Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_AVAILABLE",
+      "event": "Movie Now Available",
+      "subject": "Dune: Part Two (2024)",
+      "message": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "693134",
+        "tvdbId": "",
+        "status": "AVAILABLE",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "101",
+        "requestedBy_email": "alice@example.com",
+        "requestedBy_username": "alice",
+        "requestedBy_avatar": "/avatarproxy/alice",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    },
+    "note": "Overseerr sends AVAILABLE after its own media-server scan, i.e. minutes after the import."
+  }
+]

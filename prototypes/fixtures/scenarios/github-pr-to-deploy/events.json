@@ -1,0 +1,1585 @@
+[
+  {
+    "id": "ping",
+    "at": "2026-11-19T11:02:17Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "ping",
+      "X-GitHub-Delivery": "6e0b9c20-c6a1-11f1-8a3c-0f6b1d2e3a40",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=c0daf390753da94039376af57847b98a60c993d2",
+      "X-Hub-Signature-256": "sha256=662da144dcc2892b17b4e0a438d6d382c76ae68a3266ea6c2af76bad0138cb84"
+    },
+    "body": {
+      "zen": "Design for failure.",
+      "hook_id": 512345678,
+      "hook": {
+        "type": "Repository",
+        "id": 512345678,
+        "name": "web",
+        "active": true,
+        "events": [
+          "pull_request",
+          "workflow_run",
+          "check_suite",
+          "deployment",
+          "deployment_status"
+        ],
+        "config": {
+          "content_type": "json",
+          "insecure_ssl": "0",
+          "url": "https://tracearr.example.net/webhook/github"
+        },
+        "created_at": "2026-11-19T11:02:17Z",
+        "updated_at": "2026-11-19T11:02:17Z"
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "sender": {
+        "login": "frank-maint",
+        "id": 5550102,
+        "node_id": "U_kgDOAFSy5g",
+        "type": "User",
+        "html_url": "https://github.com/frank-maint"
+      }
+    },
+    "note": "Sent when the hook is created. Drop it."
+  },
+  {
+    "id": "pr-opened",
+    "at": "2026-11-20T14:02:17Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "pull_request",
+      "X-GitHub-Delivery": "7a2d4e60-c6a1-11f1-9b1e-5c3a2f1e0d71",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=cb150bb77960fc955a874d67f81b7bfbe1b439c2",
+      "X-Hub-Signature-256": "sha256=88d55b9ea392931756d881a776d5e4d13ce7771c724296882e5d867fd78fde42"
+    },
+    "body": {
+      "action": "opened",
+      "number": 42,
+      "pull_request": {
+        "url": "https://api.github.com/repos/acme-fixture/widgets/pulls/42",
+        "id": 2190044221,
+        "node_id": "PR_kwDOMFxyAM6CiYk9",
+        "html_url": "https://github.com/acme-fixture/widgets/pull/42",
+        "number": 42,
+        "state": "open",
+        "locked": false,
+        "title": "Add retry with backoff to webhook client",
+        "user": {
+          "login": "erin-dev",
+          "id": 5550101,
+          "node_id": "U_kgDOAFSy5Q",
+          "type": "User",
+          "html_url": "https://github.com/erin-dev"
+        },
+        "body": "Retries 5xx and connection resets with exponential backoff (max 5).",
+        "created_at": "2026-11-20T14:02:17Z",
+        "updated_at": "2026-11-20T14:02:17Z",
+        "closed_at": null,
+        "merged_at": null,
+        "merge_commit_sha": "b2d4f6a8c0e2a4c6e8a0c2e4a6c8e0a2c4e6a8c0",
+        "assignee": null,
+        "requested_reviewers": [],
+        "labels": [],
+        "draft": false,
+        "head": {
+          "label": "acme-fixture:feature/webhook-retry",
+          "ref": "feature/webhook-retry",
+          "sha": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+          "user": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "url": "https://api.github.com/orgs/acme-fixture",
+            "type": "Organization"
+          },
+          "repo": {
+            "id": 811223344,
+            "node_id": "R_kgDOMFxyAA",
+            "name": "widgets",
+            "full_name": "acme-fixture/widgets",
+            "private": false,
+            "owner": {
+              "login": "acme-fixture",
+              "id": 170001,
+              "node_id": "O_kgDOAAKYcQ",
+              "type": "Organization",
+              "html_url": "https://github.com/acme-fixture"
+            },
+            "html_url": "https://github.com/acme-fixture/widgets",
+            "url": "https://api.github.com/repos/acme-fixture/widgets",
+            "default_branch": "main",
+            "visibility": "public"
+          }
+        },
+        "base": {
+          "label": "acme-fixture:main",
+          "ref": "main",
+          "sha": "1f3a5c7e9b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+          "user": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "url": "https://api.github.com/orgs/acme-fixture",
+            "type": "Organization"
+          },
+          "repo": {
+            "id": 811223344,
+            "node_id": "R_kgDOMFxyAA",
+            "name": "widgets",
+            "full_name": "acme-fixture/widgets",
+            "private": false,
+            "owner": {
+              "login": "acme-fixture",
+              "id": 170001,
+              "node_id": "O_kgDOAAKYcQ",
+              "type": "Organization",
+              "html_url": "https://github.com/acme-fixture"
+            },
+            "html_url": "https://github.com/acme-fixture/widgets",
+            "url": "https://api.github.com/repos/acme-fixture/widgets",
+            "default_branch": "main",
+            "visibility": "public"
+          }
+        },
+        "author_association": "MEMBER",
+        "merged": false,
+        "mergeable": null,
+        "rebaseable": null,
+        "mergeable_state": "unknown",
+        "merged_by": null,
+        "comments": 0,
+        "review_comments": 0,
+        "commits": 3,
+        "additions": 148,
+        "deletions": 21,
+        "changed_files": 4
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "erin-dev",
+        "id": 5550101,
+        "node_id": "U_kgDOAFSy5Q",
+        "type": "User",
+        "html_url": "https://github.com/erin-dev"
+      }
+    },
+    "note": "Payload trimmed to the fields a correlator plausibly uses. The real payload has many more *_url fields."
+  },
+  {
+    "id": "ci-requested",
+    "at": "2026-11-20T14:02:21Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "workflow_run",
+      "X-GitHub-Delivery": "7d9f1a80-c6a1-11f1-8d0e-3b2a1c0f9e82",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=ff8e87eed5feed99fad78b68149ae30b9cae880c",
+      "X-Hub-Signature-256": "sha256=f9bfb36ff84d28890d359575407b4034e31ad2d4cffc1c9091221a0aefe11e65"
+    },
+    "body": {
+      "action": "requested",
+      "workflow_run": {
+        "id": 11234567801,
+        "name": "CI",
+        "node_id": "WFR_kwLOMFxyAM8AAAAC34567801",
+        "head_branch": "feature/webhook-retry",
+        "head_sha": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+        "path": ".github/workflows/ci.yml",
+        "display_title": "Add retry with backoff to webhook client",
+        "run_number": 1287,
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "workflow_id": 98765401,
+        "check_suite_id": 11234574,
+        "url": "https://api.github.com/repos/acme-fixture/widgets/actions/runs/11234567801",
+        "html_url": "https://github.com/acme-fixture/widgets/actions/runs/11234567801",
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/acme-fixture/widgets/pulls/42",
+            "id": 2190044221,
+            "number": 42,
+            "head": {
+              "ref": "feature/webhook-retry",
+              "sha": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+              "repo": {
+                "id": 811223344,
+                "name": "widgets"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "1f3a5c7e9b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+              "repo": {
+                "id": 811223344,
+                "name": "widgets"
+              }
+            }
+          }
+        ],
+        "created_at": "2026-11-20T14:02:21Z",
+        "updated_at": "2026-11-20T14:02:21Z",
+        "actor": {
+          "login": "erin-dev",
+          "id": 5550101,
+          "node_id": "U_kgDOAFSy5Q",
+          "type": "User",
+          "html_url": "https://github.com/erin-dev"
+        },
+        "triggering_actor": {
+          "login": "erin-dev",
+          "id": 5550101,
+          "node_id": "U_kgDOAFSy5Q",
+          "type": "User",
+          "html_url": "https://github.com/erin-dev"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-11-20T14:02:21Z",
+        "head_commit": {
+          "id": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+          "tree_id": "aa1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+          "message": "Add retry with backoff to webhook client",
+          "timestamp": "2026-11-20T14:00:21Z",
+          "author": {
+            "name": "Erin Dev",
+            "email": "erin@example.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com"
+          }
+        },
+        "repository": {
+          "id": 811223344,
+          "node_id": "R_kgDOMFxyAA",
+          "name": "widgets",
+          "full_name": "acme-fixture/widgets",
+          "private": false,
+          "owner": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "type": "Organization",
+            "html_url": "https://github.com/acme-fixture"
+          },
+          "html_url": "https://github.com/acme-fixture/widgets",
+          "url": "https://api.github.com/repos/acme-fixture/widgets",
+          "default_branch": "main",
+          "visibility": "public"
+        },
+        "head_repository": {
+          "id": 811223344,
+          "node_id": "R_kgDOMFxyAA",
+          "name": "widgets",
+          "full_name": "acme-fixture/widgets",
+          "private": false,
+          "owner": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "type": "Organization",
+            "html_url": "https://github.com/acme-fixture"
+          },
+          "html_url": "https://github.com/acme-fixture/widgets",
+          "url": "https://api.github.com/repos/acme-fixture/widgets",
+          "default_branch": "main",
+          "visibility": "public"
+        }
+      },
+      "workflow": {
+        "id": 98765401,
+        "name": "CI",
+        "path": ".github/workflows/ci.yml",
+        "state": "active"
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "erin-dev",
+        "id": 5550101,
+        "node_id": "U_kgDOAFSy5Q",
+        "type": "User",
+        "html_url": "https://github.com/erin-dev"
+      }
+    }
+  },
+  {
+    "id": "ci-in-progress",
+    "at": "2026-11-20T14:02:30Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "workflow_run",
+      "X-GitHub-Delivery": "b13e5c00-c6a2-11f1-8e7f-1a2b3c4d5e93",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=25c30d9eeee79c3fe2a79160d1961cd8029091c1",
+      "X-Hub-Signature-256": "sha256=e8896043ca16746a7e9950afb6376d3ccdcf98a5a3c0c22e8128df7ce300c0ce"
+    },
+    "body": {
+      "action": "in_progress",
+      "workflow_run": {
+        "id": 11234567801,
+        "name": "CI",
+        "node_id": "WFR_kwLOMFxyAM8AAAAC34567801",
+        "head_branch": "feature/webhook-retry",
+        "head_sha": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+        "path": ".github/workflows/ci.yml",
+        "display_title": "Add retry with backoff to webhook client",
+        "run_number": 1287,
+        "event": "pull_request",
+        "status": "in_progress",
+        "conclusion": null,
+        "workflow_id": 98765401,
+        "check_suite_id": 11234574,
+        "url": "https://api.github.com/repos/acme-fixture/widgets/actions/runs/11234567801",
+        "html_url": "https://github.com/acme-fixture/widgets/actions/runs/11234567801",
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/acme-fixture/widgets/pulls/42",
+            "id": 2190044221,
+            "number": 42,
+            "head": {
+              "ref": "feature/webhook-retry",
+              "sha": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+              "repo": {
+                "id": 811223344,
+                "name": "widgets"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "1f3a5c7e9b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+              "repo": {
+                "id": 811223344,
+                "name": "widgets"
+              }
+            }
+          }
+        ],
+        "created_at": "2026-11-20T14:02:21Z",
+        "updated_at": "2026-11-20T14:02:30Z",
+        "actor": {
+          "login": "erin-dev",
+          "id": 5550101,
+          "node_id": "U_kgDOAFSy5Q",
+          "type": "User",
+          "html_url": "https://github.com/erin-dev"
+        },
+        "triggering_actor": {
+          "login": "erin-dev",
+          "id": 5550101,
+          "node_id": "U_kgDOAFSy5Q",
+          "type": "User",
+          "html_url": "https://github.com/erin-dev"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-11-20T14:02:30Z",
+        "head_commit": {
+          "id": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+          "tree_id": "aa1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+          "message": "Add retry with backoff to webhook client",
+          "timestamp": "2026-11-20T14:00:21Z",
+          "author": {
+            "name": "Erin Dev",
+            "email": "erin@example.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com"
+          }
+        },
+        "repository": {
+          "id": 811223344,
+          "node_id": "R_kgDOMFxyAA",
+          "name": "widgets",
+          "full_name": "acme-fixture/widgets",
+          "private": false,
+          "owner": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "type": "Organization",
+            "html_url": "https://github.com/acme-fixture"
+          },
+          "html_url": "https://github.com/acme-fixture/widgets",
+          "url": "https://api.github.com/repos/acme-fixture/widgets",
+          "default_branch": "main",
+          "visibility": "public"
+        },
+        "head_repository": {
+          "id": 811223344,
+          "node_id": "R_kgDOMFxyAA",
+          "name": "widgets",
+          "full_name": "acme-fixture/widgets",
+          "private": false,
+          "owner": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "type": "Organization",
+            "html_url": "https://github.com/acme-fixture"
+          },
+          "html_url": "https://github.com/acme-fixture/widgets",
+          "url": "https://api.github.com/repos/acme-fixture/widgets",
+          "default_branch": "main",
+          "visibility": "public"
+        }
+      },
+      "workflow": {
+        "id": 98765401,
+        "name": "CI",
+        "path": ".github/workflows/ci.yml",
+        "state": "active"
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "erin-dev",
+        "id": 5550101,
+        "node_id": "U_kgDOAFSy5Q",
+        "type": "User",
+        "html_url": "https://github.com/erin-dev"
+      }
+    }
+  },
+  {
+    "id": "checksuite-completed",
+    "at": "2026-11-20T14:09:01Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "check_suite",
+      "X-GitHub-Delivery": "b2c4d6e0-c6a2-11f1-9a1b-2c3d4e5f6a04",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=5c702bbcef17fb32f3d7d4505b92e0d3c6f264e3",
+      "X-Hub-Signature-256": "sha256=9b7d8887a8f029e1e802646e29e6a12b2bdc6c1d9f9296262534c599f5530c81"
+    },
+    "body": {
+      "action": "completed",
+      "check_suite": {
+        "id": 11234574,
+        "node_id": "CS_kwDOMFxyAM8AAAAG1a2b3c",
+        "head_branch": "feature/webhook-retry",
+        "head_sha": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://api.github.com/repos/acme-fixture/widgets/check-suites/11234574",
+        "before": "1f3a5c7e9b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+        "after": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+        "pull_requests": [
+          {
+            "number": 42,
+            "head": {
+              "ref": "feature/webhook-retry",
+              "sha": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e"
+            },
+            "base": {
+              "ref": "main",
+              "sha": "1f3a5c7e9b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a"
+            }
+          }
+        ],
+        "app": {
+          "id": 15368,
+          "slug": "github-actions",
+          "name": "GitHub Actions"
+        },
+        "created_at": "2026-11-20T14:02:21Z",
+        "updated_at": "2026-11-20T14:09:01Z",
+        "rerequestable": true,
+        "runs_rerequestable": false,
+        "latest_check_runs_count": 3,
+        "head_commit": {
+          "id": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+          "message": "Add retry with backoff to webhook client"
+        }
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "type": "Bot",
+        "html_url": "https://github.com/apps/github-actions"
+      }
+    },
+    "note": "Delivered just BEFORE workflow_run.completed for the same run (a real-world race). The check suite ID ties it to the run."
+  },
+  {
+    "id": "ci-completed",
+    "at": "2026-11-20T14:09:02Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "workflow_run",
+      "X-GitHub-Delivery": "e6f80a10-c6a5-11f1-8c2d-3e4f5a6b7c15",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=5c3a33cbb94f8e46542d2aaf68546f8086949c93",
+      "X-Hub-Signature-256": "sha256=1c7f687a21f101cb9dd84ee6823521806f3e0adc5a3b750ecb330f8358ec8b0a"
+    },
+    "body": {
+      "action": "completed",
+      "workflow_run": {
+        "id": 11234567801,
+        "name": "CI",
+        "node_id": "WFR_kwLOMFxyAM8AAAAC34567801",
+        "head_branch": "feature/webhook-retry",
+        "head_sha": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+        "path": ".github/workflows/ci.yml",
+        "display_title": "Add retry with backoff to webhook client",
+        "run_number": 1287,
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_id": 98765401,
+        "check_suite_id": 11234574,
+        "url": "https://api.github.com/repos/acme-fixture/widgets/actions/runs/11234567801",
+        "html_url": "https://github.com/acme-fixture/widgets/actions/runs/11234567801",
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/acme-fixture/widgets/pulls/42",
+            "id": 2190044221,
+            "number": 42,
+            "head": {
+              "ref": "feature/webhook-retry",
+              "sha": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+              "repo": {
+                "id": 811223344,
+                "name": "widgets"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "1f3a5c7e9b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+              "repo": {
+                "id": 811223344,
+                "name": "widgets"
+              }
+            }
+          }
+        ],
+        "created_at": "2026-11-20T14:02:21Z",
+        "updated_at": "2026-11-20T14:09:02Z",
+        "actor": {
+          "login": "erin-dev",
+          "id": 5550101,
+          "node_id": "U_kgDOAFSy5Q",
+          "type": "User",
+          "html_url": "https://github.com/erin-dev"
+        },
+        "triggering_actor": {
+          "login": "erin-dev",
+          "id": 5550101,
+          "node_id": "U_kgDOAFSy5Q",
+          "type": "User",
+          "html_url": "https://github.com/erin-dev"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-11-20T14:02:30Z",
+        "head_commit": {
+          "id": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+          "tree_id": "aa1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+          "message": "Add retry with backoff to webhook client",
+          "timestamp": "2026-11-20T14:00:21Z",
+          "author": {
+            "name": "Erin Dev",
+            "email": "erin@example.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com"
+          }
+        },
+        "repository": {
+          "id": 811223344,
+          "node_id": "R_kgDOMFxyAA",
+          "name": "widgets",
+          "full_name": "acme-fixture/widgets",
+          "private": false,
+          "owner": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "type": "Organization",
+            "html_url": "https://github.com/acme-fixture"
+          },
+          "html_url": "https://github.com/acme-fixture/widgets",
+          "url": "https://api.github.com/repos/acme-fixture/widgets",
+          "default_branch": "main",
+          "visibility": "public"
+        },
+        "head_repository": {
+          "id": 811223344,
+          "node_id": "R_kgDOMFxyAA",
+          "name": "widgets",
+          "full_name": "acme-fixture/widgets",
+          "private": false,
+          "owner": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "type": "Organization",
+            "html_url": "https://github.com/acme-fixture"
+          },
+          "html_url": "https://github.com/acme-fixture/widgets",
+          "url": "https://api.github.com/repos/acme-fixture/widgets",
+          "default_branch": "main",
+          "visibility": "public"
+        }
+      },
+      "workflow": {
+        "id": 98765401,
+        "name": "CI",
+        "path": ".github/workflows/ci.yml",
+        "state": "active"
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "erin-dev",
+        "id": 5550101,
+        "node_id": "U_kgDOAFSy5Q",
+        "type": "User",
+        "html_url": "https://github.com/erin-dev"
+      }
+    }
+  },
+  {
+    "id": "pr-merged",
+    "at": "2026-11-20T14:56:14Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "pull_request",
+      "X-GitHub-Delivery": "e8a1c2e0-c6a5-11f1-9e3f-4a5b6c7d8e26",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=019b8062694a79c40c38ee27ae345109efd88c90",
+      "X-Hub-Signature-256": "sha256=b2e92c61ce8043897b5fab0e2c8d5129f23df30211890963651d9bf9ab2a4510"
+    },
+    "body": {
+      "action": "closed",
+      "number": 42,
+      "pull_request": {
+        "url": "https://api.github.com/repos/acme-fixture/widgets/pulls/42",
+        "id": 2190044221,
+        "node_id": "PR_kwDOMFxyAM6CiYk9",
+        "html_url": "https://github.com/acme-fixture/widgets/pull/42",
+        "number": 42,
+        "state": "closed",
+        "locked": false,
+        "title": "Add retry with backoff to webhook client",
+        "user": {
+          "login": "erin-dev",
+          "id": 5550101,
+          "node_id": "U_kgDOAFSy5Q",
+          "type": "User",
+          "html_url": "https://github.com/erin-dev"
+        },
+        "body": "Retries 5xx and connection resets with exponential backoff (max 5).",
+        "created_at": "2026-11-20T14:02:17Z",
+        "updated_at": "2026-11-20T14:56:14Z",
+        "closed_at": "2026-11-20T14:56:14Z",
+        "merged_at": "2026-11-20T14:56:14Z",
+        "merge_commit_sha": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+        "assignee": null,
+        "requested_reviewers": [],
+        "labels": [],
+        "draft": false,
+        "head": {
+          "label": "acme-fixture:feature/webhook-retry",
+          "ref": "feature/webhook-retry",
+          "sha": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+          "user": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "url": "https://api.github.com/orgs/acme-fixture",
+            "type": "Organization"
+          },
+          "repo": {
+            "id": 811223344,
+            "node_id": "R_kgDOMFxyAA",
+            "name": "widgets",
+            "full_name": "acme-fixture/widgets",
+            "private": false,
+            "owner": {
+              "login": "acme-fixture",
+              "id": 170001,
+              "node_id": "O_kgDOAAKYcQ",
+              "type": "Organization",
+              "html_url": "https://github.com/acme-fixture"
+            },
+            "html_url": "https://github.com/acme-fixture/widgets",
+            "url": "https://api.github.com/repos/acme-fixture/widgets",
+            "default_branch": "main",
+            "visibility": "public"
+          }
+        },
+        "base": {
+          "label": "acme-fixture:main",
+          "ref": "main",
+          "sha": "1f3a5c7e9b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+          "user": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "url": "https://api.github.com/orgs/acme-fixture",
+            "type": "Organization"
+          },
+          "repo": {
+            "id": 811223344,
+            "node_id": "R_kgDOMFxyAA",
+            "name": "widgets",
+            "full_name": "acme-fixture/widgets",
+            "private": false,
+            "owner": {
+              "login": "acme-fixture",
+              "id": 170001,
+              "node_id": "O_kgDOAAKYcQ",
+              "type": "Organization",
+              "html_url": "https://github.com/acme-fixture"
+            },
+            "html_url": "https://github.com/acme-fixture/widgets",
+            "url": "https://api.github.com/repos/acme-fixture/widgets",
+            "default_branch": "main",
+            "visibility": "public"
+          }
+        },
+        "author_association": "MEMBER",
+        "merged": true,
+        "mergeable": null,
+        "rebaseable": null,
+        "mergeable_state": "unknown",
+        "merged_by": {
+          "login": "frank-maint",
+          "id": 5550102,
+          "node_id": "U_kgDOAFSy5g",
+          "type": "User",
+          "html_url": "https://github.com/frank-maint"
+        },
+        "comments": 0,
+        "review_comments": 0,
+        "commits": 3,
+        "additions": 148,
+        "deletions": 21,
+        "changed_files": 4
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "frank-maint",
+        "id": 5550102,
+        "node_id": "U_kgDOAFSy5g",
+        "type": "User",
+        "html_url": "https://github.com/frank-maint"
+      }
+    },
+    "note": "action=closed with merged=true. merge_commit_sha is the key to the deploy."
+  },
+  {
+    "id": "deploy-requested",
+    "at": "2026-11-20T14:56:17Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "workflow_run",
+      "X-GitHub-Delivery": "f1b3d5f0-c6a5-11f1-8f40-5b6c7d8e9f37",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=b9e19c8ac9100da9de2f84a207b174361e4b456c",
+      "X-Hub-Signature-256": "sha256=9b5bec7f4d50a804368faafe0ccd2bf25568ea06d6f7c59699fe2aefa1cac849"
+    },
+    "body": {
+      "action": "requested",
+      "workflow_run": {
+        "id": 11234598702,
+        "name": "Deploy",
+        "node_id": "WFR_kwLOMFxyAM8AAAAC34598702",
+        "head_branch": "main",
+        "head_sha": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+        "path": ".github/workflows/deploy.yml",
+        "display_title": "Merge pull request #42 from acme-fixture/feature/webhook-retry",
+        "run_number": 512,
+        "event": "push",
+        "status": "queued",
+        "conclusion": null,
+        "workflow_id": 98765402,
+        "check_suite_id": 11234605,
+        "url": "https://api.github.com/repos/acme-fixture/widgets/actions/runs/11234598702",
+        "html_url": "https://github.com/acme-fixture/widgets/actions/runs/11234598702",
+        "pull_requests": [],
+        "created_at": "2026-11-20T14:56:17Z",
+        "updated_at": "2026-11-20T14:56:17Z",
+        "actor": {
+          "login": "frank-maint",
+          "id": 5550102,
+          "node_id": "U_kgDOAFSy5g",
+          "type": "User",
+          "html_url": "https://github.com/frank-maint"
+        },
+        "triggering_actor": {
+          "login": "frank-maint",
+          "id": 5550102,
+          "node_id": "U_kgDOAFSy5g",
+          "type": "User",
+          "html_url": "https://github.com/frank-maint"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-11-20T14:56:17Z",
+        "head_commit": {
+          "id": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+          "tree_id": "aa6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+          "message": "Merge pull request #42 from acme-fixture/feature/webhook-retry\n\nAdd retry with backoff to webhook client",
+          "timestamp": "2026-11-20T14:54:17Z",
+          "author": {
+            "name": "Erin Dev",
+            "email": "erin@example.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com"
+          }
+        },
+        "repository": {
+          "id": 811223344,
+          "node_id": "R_kgDOMFxyAA",
+          "name": "widgets",
+          "full_name": "acme-fixture/widgets",
+          "private": false,
+          "owner": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "type": "Organization",
+            "html_url": "https://github.com/acme-fixture"
+          },
+          "html_url": "https://github.com/acme-fixture/widgets",
+          "url": "https://api.github.com/repos/acme-fixture/widgets",
+          "default_branch": "main",
+          "visibility": "public"
+        },
+        "head_repository": {
+          "id": 811223344,
+          "node_id": "R_kgDOMFxyAA",
+          "name": "widgets",
+          "full_name": "acme-fixture/widgets",
+          "private": false,
+          "owner": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "type": "Organization",
+            "html_url": "https://github.com/acme-fixture"
+          },
+          "html_url": "https://github.com/acme-fixture/widgets",
+          "url": "https://api.github.com/repos/acme-fixture/widgets",
+          "default_branch": "main",
+          "visibility": "public"
+        }
+      },
+      "workflow": {
+        "id": 98765402,
+        "name": "Deploy",
+        "path": ".github/workflows/deploy.yml",
+        "state": "active"
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "frank-maint",
+        "id": 5550102,
+        "node_id": "U_kgDOAFSy5g",
+        "type": "User",
+        "html_url": "https://github.com/frank-maint"
+      }
+    },
+    "note": "A push to main triggers the Deploy workflow. pull_requests is empty, so it links back to the PR only through head_sha == merge_commit_sha."
+  },
+  {
+    "id": "deployment-created",
+    "at": "2026-11-20T14:58:22Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "deployment",
+      "X-GitHub-Delivery": "f3c5e710-c6a5-11f1-9051-6c7d8e9f0a48",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=a24a7eda7cd10b435adc6d1be96e3ca75b2d2a3f",
+      "X-Hub-Signature-256": "sha256=4bb7f1d0466433c2b4dcde500001eac88cb542324fc6a3476e95ed8feff5e520"
+    },
+    "body": {
+      "action": "created",
+      "deployment": {
+        "url": "https://api.github.com/repos/acme-fixture/widgets/deployments/2231998877",
+        "id": 2231998877,
+        "node_id": "DE_kwDOMFxyAM6FCX2d",
+        "task": "deploy",
+        "original_environment": "production",
+        "environment": "production",
+        "description": null,
+        "created_at": "2026-11-20T14:58:22Z",
+        "updated_at": "2026-11-20T14:58:22Z",
+        "statuses_url": "https://api.github.com/repos/acme-fixture/widgets/deployments/2231998877/statuses",
+        "repository_url": "https://api.github.com/repos/acme-fixture/widgets",
+        "creator": {
+          "login": "github-actions[bot]",
+          "id": 41898282,
+          "node_id": "MDM6Qm90NDE4OTgyODI=",
+          "type": "Bot",
+          "html_url": "https://github.com/apps/github-actions"
+        },
+        "sha": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+        "ref": "main",
+        "payload": {},
+        "transient_environment": false,
+        "production_environment": true,
+        "performed_via_github_app": {
+          "id": 15368,
+          "slug": "github-actions",
+          "name": "GitHub Actions"
+        }
+      },
+      "workflow": {
+        "id": 98765402,
+        "name": "Deploy",
+        "path": ".github/workflows/deploy.yml"
+      },
+      "workflow_run": {
+        "id": 11234598702,
+        "name": "Deploy",
+        "head_sha": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+        "run_attempt": 1,
+        "status": "in_progress"
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "type": "Bot",
+        "html_url": "https://github.com/apps/github-actions"
+      }
+    },
+    "note": "The deploy job's `environment: production` creates the deployment."
+  },
+  {
+    "id": "deploy-status-in-progress",
+    "at": "2026-11-20T14:58:24Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "deployment_status",
+      "X-GitHub-Delivery": "2a4c6e80-c6a6-11f1-8162-7d8e9f0a1b59",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=669717da1958d16968c1a75e39f2d8d332b9009d",
+      "X-Hub-Signature-256": "sha256=083f7364e67c46a1bc1bd2f8b10355c3d5f42db14ca7f4dd6212cb93aeb14f83"
+    },
+    "body": {
+      "action": "created",
+      "deployment_status": {
+        "url": "https://api.github.com/repos/acme-fixture/widgets/deployments/2231998877/statuses/7001122301",
+        "id": 7001122301,
+        "node_id": "DES_kwDOMFxyAM7001122301",
+        "state": "in_progress",
+        "creator": {
+          "login": "github-actions[bot]",
+          "id": 41898282,
+          "node_id": "MDM6Qm90NDE4OTgyODI=",
+          "type": "Bot",
+          "html_url": "https://github.com/apps/github-actions"
+        },
+        "description": "",
+        "environment": "production",
+        "target_url": "https://github.com/acme-fixture/widgets/actions/runs/11234598702/job/31234567890",
+        "created_at": "2026-11-20T14:58:24Z",
+        "updated_at": "2026-11-20T14:58:24Z",
+        "deployment_url": "https://api.github.com/repos/acme-fixture/widgets/deployments/2231998877",
+        "repository_url": "https://api.github.com/repos/acme-fixture/widgets",
+        "environment_url": ""
+      },
+      "deployment": {
+        "url": "https://api.github.com/repos/acme-fixture/widgets/deployments/2231998877",
+        "id": 2231998877,
+        "node_id": "DE_kwDOMFxyAM6FCX2d",
+        "task": "deploy",
+        "original_environment": "production",
+        "environment": "production",
+        "description": null,
+        "created_at": "2026-11-20T14:58:22Z",
+        "updated_at": "2026-11-20T14:58:24Z",
+        "statuses_url": "https://api.github.com/repos/acme-fixture/widgets/deployments/2231998877/statuses",
+        "repository_url": "https://api.github.com/repos/acme-fixture/widgets",
+        "creator": {
+          "login": "github-actions[bot]",
+          "id": 41898282,
+          "node_id": "MDM6Qm90NDE4OTgyODI=",
+          "type": "Bot",
+          "html_url": "https://github.com/apps/github-actions"
+        },
+        "sha": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+        "ref": "main",
+        "payload": {},
+        "transient_environment": false,
+        "production_environment": true,
+        "performed_via_github_app": {
+          "id": 15368,
+          "slug": "github-actions",
+          "name": "GitHub Actions"
+        }
+      },
+      "workflow": {
+        "id": 98765402,
+        "name": "Deploy",
+        "path": ".github/workflows/deploy.yml"
+      },
+      "workflow_run": {
+        "id": 11234598702,
+        "name": "Deploy",
+        "head_sha": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+        "run_attempt": 1,
+        "status": "in_progress"
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "type": "Bot",
+        "html_url": "https://github.com/apps/github-actions"
+      }
+    }
+  },
+  {
+    "id": "deploy-status-success",
+    "at": "2026-11-20T15:02:12Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "deployment_status",
+      "X-GitHub-Delivery": "2c5e7090-c6a6-11f1-9273-8e9f0a1b2c60",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=b05ff7f887630c56c779cd7a3e82584b0938af97",
+      "X-Hub-Signature-256": "sha256=fb601f476d17bde1f8379aa76173cebabecf7c160ce882bd4751b611260408c3"
+    },
+    "body": {
+      "action": "created",
+      "deployment_status": {
+        "url": "https://api.github.com/repos/acme-fixture/widgets/deployments/2231998877/statuses/7001122302",
+        "id": 7001122302,
+        "node_id": "DES_kwDOMFxyAM7001122302",
+        "state": "success",
+        "creator": {
+          "login": "github-actions[bot]",
+          "id": 41898282,
+          "node_id": "MDM6Qm90NDE4OTgyODI=",
+          "type": "Bot",
+          "html_url": "https://github.com/apps/github-actions"
+        },
+        "description": "",
+        "environment": "production",
+        "target_url": "https://github.com/acme-fixture/widgets/actions/runs/11234598702/job/31234567890",
+        "created_at": "2026-11-20T15:02:12Z",
+        "updated_at": "2026-11-20T15:02:12Z",
+        "deployment_url": "https://api.github.com/repos/acme-fixture/widgets/deployments/2231998877",
+        "repository_url": "https://api.github.com/repos/acme-fixture/widgets",
+        "environment_url": "https://widgets.example.com"
+      },
+      "deployment": {
+        "url": "https://api.github.com/repos/acme-fixture/widgets/deployments/2231998877",
+        "id": 2231998877,
+        "node_id": "DE_kwDOMFxyAM6FCX2d",
+        "task": "deploy",
+        "original_environment": "production",
+        "environment": "production",
+        "description": null,
+        "created_at": "2026-11-20T14:58:22Z",
+        "updated_at": "2026-11-20T15:02:12Z",
+        "statuses_url": "https://api.github.com/repos/acme-fixture/widgets/deployments/2231998877/statuses",
+        "repository_url": "https://api.github.com/repos/acme-fixture/widgets",
+        "creator": {
+          "login": "github-actions[bot]",
+          "id": 41898282,
+          "node_id": "MDM6Qm90NDE4OTgyODI=",
+          "type": "Bot",
+          "html_url": "https://github.com/apps/github-actions"
+        },
+        "sha": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+        "ref": "main",
+        "payload": {},
+        "transient_environment": false,
+        "production_environment": true,
+        "performed_via_github_app": {
+          "id": 15368,
+          "slug": "github-actions",
+          "name": "GitHub Actions"
+        }
+      },
+      "workflow": {
+        "id": 98765402,
+        "name": "Deploy",
+        "path": ".github/workflows/deploy.yml"
+      },
+      "workflow_run": {
+        "id": 11234598702,
+        "name": "Deploy",
+        "head_sha": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+        "run_attempt": 1,
+        "status": "in_progress"
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "type": "Bot",
+        "html_url": "https://github.com/apps/github-actions"
+      }
+    }
+  },
+  {
+    "id": "deploy-completed",
+    "at": "2026-11-20T15:02:18Z",
+    "source": "github",
+    "kind": "webhook",
+    "path": "/webhook/github",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "GitHub-Hookshot/7c1a3f9",
+      "X-GitHub-Event": "workflow_run",
+      "X-GitHub-Delivery": "0d1e2f30-c6a1-11f1-8000-000000000001",
+      "X-GitHub-Hook-ID": "512345678",
+      "X-GitHub-Hook-Installation-Target-ID": "811223344",
+      "X-GitHub-Hook-Installation-Target-Type": "repository",
+      "X-Hub-Signature": "sha1=f8266b7e644d5a135caea04ae5041cf710fbec1f",
+      "X-Hub-Signature-256": "sha256=e449c43bf77bf7f39ff72998529857c04e14eac7c9f1f366bed61c31547b8fd1"
+    },
+    "body": {
+      "action": "completed",
+      "workflow_run": {
+        "id": 11234598702,
+        "name": "Deploy",
+        "node_id": "WFR_kwLOMFxyAM8AAAAC34598702",
+        "head_branch": "main",
+        "head_sha": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+        "path": ".github/workflows/deploy.yml",
+        "display_title": "Merge pull request #42 from acme-fixture/feature/webhook-retry",
+        "run_number": 512,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_id": 98765402,
+        "check_suite_id": 11234605,
+        "url": "https://api.github.com/repos/acme-fixture/widgets/actions/runs/11234598702",
+        "html_url": "https://github.com/acme-fixture/widgets/actions/runs/11234598702",
+        "pull_requests": [],
+        "created_at": "2026-11-20T14:56:17Z",
+        "updated_at": "2026-11-20T15:02:18Z",
+        "actor": {
+          "login": "frank-maint",
+          "id": 5550102,
+          "node_id": "U_kgDOAFSy5g",
+          "type": "User",
+          "html_url": "https://github.com/frank-maint"
+        },
+        "triggering_actor": {
+          "login": "frank-maint",
+          "id": 5550102,
+          "node_id": "U_kgDOAFSy5g",
+          "type": "User",
+          "html_url": "https://github.com/frank-maint"
+        },
+        "run_attempt": 1,
+        "run_started_at": "2026-11-20T14:56:21Z",
+        "head_commit": {
+          "id": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+          "tree_id": "aa6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a",
+          "message": "Merge pull request #42 from acme-fixture/feature/webhook-retry\n\nAdd retry with backoff to webhook client",
+          "timestamp": "2026-11-20T14:54:17Z",
+          "author": {
+            "name": "Erin Dev",
+            "email": "erin@example.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com"
+          }
+        },
+        "repository": {
+          "id": 811223344,
+          "node_id": "R_kgDOMFxyAA",
+          "name": "widgets",
+          "full_name": "acme-fixture/widgets",
+          "private": false,
+          "owner": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "type": "Organization",
+            "html_url": "https://github.com/acme-fixture"
+          },
+          "html_url": "https://github.com/acme-fixture/widgets",
+          "url": "https://api.github.com/repos/acme-fixture/widgets",
+          "default_branch": "main",
+          "visibility": "public"
+        },
+        "head_repository": {
+          "id": 811223344,
+          "node_id": "R_kgDOMFxyAA",
+          "name": "widgets",
+          "full_name": "acme-fixture/widgets",
+          "private": false,
+          "owner": {
+            "login": "acme-fixture",
+            "id": 170001,
+            "node_id": "O_kgDOAAKYcQ",
+            "type": "Organization",
+            "html_url": "https://github.com/acme-fixture"
+          },
+          "html_url": "https://github.com/acme-fixture/widgets",
+          "url": "https://api.github.com/repos/acme-fixture/widgets",
+          "default_branch": "main",
+          "visibility": "public"
+        }
+      },
+      "workflow": {
+        "id": 98765402,
+        "name": "Deploy",
+        "path": ".github/workflows/deploy.yml",
+        "state": "active"
+      },
+      "repository": {
+        "id": 811223344,
+        "node_id": "R_kgDOMFxyAA",
+        "name": "widgets",
+        "full_name": "acme-fixture/widgets",
+        "private": false,
+        "owner": {
+          "login": "acme-fixture",
+          "id": 170001,
+          "node_id": "O_kgDOAAKYcQ",
+          "type": "Organization",
+          "html_url": "https://github.com/acme-fixture"
+        },
+        "html_url": "https://github.com/acme-fixture/widgets",
+        "url": "https://api.github.com/repos/acme-fixture/widgets",
+        "default_branch": "main",
+        "visibility": "public"
+      },
+      "organization": {
+        "login": "acme-fixture",
+        "id": 170001,
+        "node_id": "O_kgDOAAKYcQ",
+        "url": "https://api.github.com/orgs/acme-fixture"
+      },
+      "sender": {
+        "login": "frank-maint",
+        "id": 5550102,
+        "node_id": "U_kgDOAFSy5g",
+        "type": "User",
+        "html_url": "https://github.com/frank-maint"
+      }
+    }
+  }
+]

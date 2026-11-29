@@ -1,0 +1,127 @@
+{
+  "scenario": "github-pr-to-deploy",
+  "letter": "g",
+  "title": "GitHub PR opened -> CI workflow_run/check_suite -> merged -> deploy workflow -> deployment_status success",
+  "traces": [
+    {
+      "id": "T1",
+      "notes": "PR lifecycle (keyed by repo + PR number)",
+      "spans": [
+        {
+          "id": "pr",
+          "name": "pull_request #42",
+          "kind": "SERVER",
+          "parent": null,
+          "start_event": "pr-opened",
+          "end_event": "pr-merged",
+          "status": "OK",
+          "attrs": {
+            "vcs.repository.url.full": "https://github.com/acme-fixture/widgets",
+            "vcs.change.id": "42",
+            "vcs.change.state": "merged",
+            "vcs.ref.head.name": "feature/webhook-retry",
+            "vcs.ref.head.revision": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e",
+            "vcs.ref.base.name": "main"
+          },
+          "attr_keys": [
+            "vcs.change.title",
+            "vcs.provider.name"
+          ]
+        },
+        {
+          "id": "ci",
+          "name": "CI",
+          "kind": "INTERNAL",
+          "parent": "pr",
+          "start_event": "ci-requested",
+          "end_event": "ci-completed",
+          "status": "OK",
+          "attrs": {
+            "cicd.pipeline.name": "CI",
+            "cicd.pipeline.run.id": "11234567801",
+            "cicd.pipeline.result": "success",
+            "vcs.ref.head.revision": "9c1e4b7d2a6f8e0c3b5d7f9a1c2e4b6d8f0a2c4e"
+          },
+          "attr_keys": [
+            "cicd.pipeline.run.url.full"
+          ],
+          "events": [
+            {
+              "name": "run.in_progress",
+              "at_event": "ci-in-progress"
+            },
+            {
+              "name": "check_suite.completed",
+              "at_event": "checksuite-completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "notes": "deploy pipeline run (keyed by merge commit SHA / run id)",
+      "spans": [
+        {
+          "id": "deploy-run",
+          "name": "Deploy",
+          "kind": "SERVER",
+          "parent": null,
+          "start_event": "deploy-requested",
+          "end_event": "deploy-completed",
+          "status": "OK",
+          "attrs": {
+            "cicd.pipeline.name": "Deploy",
+            "cicd.pipeline.run.id": "11234598702",
+            "cicd.pipeline.result": "success",
+            "vcs.ref.head.revision": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a"
+          }
+        },
+        {
+          "id": "deployment",
+          "name": "deploy production",
+          "kind": "INTERNAL",
+          "parent": "deploy-run",
+          "start_event": "deployment-created",
+          "end_event": "deploy-status-success",
+          "status": "OK",
+          "attrs": {
+            "deployment.environment.name": "production",
+            "deployment.id": "2231998877",
+            "deployment.status": "succeeded"
+          },
+          "events": [
+            {
+              "name": "deployment_status.in_progress",
+              "at_event": "deploy-status-in-progress"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "T2.deploy-run",
+      "to": "T1.pr",
+      "attrs": {
+        "vcs.ref.head.revision": "4e6a8c0f2b4d6e8a0c2f4b6d8e0a2c4f6b8d0e2a"
+      },
+      "notes": "joined through pull_request.merge_commit_sha == workflow_run.head_sha / deployment.sha"
+    }
+  ],
+  "dropped_events": [
+    "ping"
+  ],
+  "invariants": [
+    "Every X-Hub-Signature-256 verifies with the secret 'tracearr-fixture-secret' over the wire bytes. Reject the event if the signature doesn't verify.",
+    "X-GitHub-Delivery is unique per event and is the natural dedup key.",
+    "check_suite.completed, delivered before workflow_run.completed, still lands on the CI span.",
+    "The deploy run is correlated to the PR purely by SHA. It must not need the PR number, which the push-triggered run doesn't carry.",
+    "None of the media.* vocabulary is needed. The definition for this source uses generic keys only."
+  ],
+  "allowed_variations": [
+    "A single trace, with the deploy run as a child of the PR root and the root extended to deploy-completed. This is acceptable if the generic model can't express links, but say so.",
+    "The CI and deploy spans can use CICD semconv names (`cicd.pipeline.run` / task spans) instead of the workflow name."
+  ]
+}

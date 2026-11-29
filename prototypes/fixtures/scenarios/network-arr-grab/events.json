@@ -1,0 +1,310 @@
+[
+  {
+    "id": "ov-lookup",
+    "at": "2026-11-22T19:40:02Z",
+    "source": "net-tap",
+    "kind": "network",
+    "headers": {},
+    "body": {
+      "conn": {
+        "src_app": "overseerr",
+        "src": "172.20.0.10:41872",
+        "dst_app": "sonarr",
+        "dst": "172.20.0.11:8989",
+        "tls": false
+      },
+      "request": {
+        "method": "GET",
+        "url": "/api/v3/series/lookup?term=tvdb:393189",
+        "proto": "HTTP/1.1",
+        "headers": {
+          "Accept": "application/json, text/plain, */*",
+          "X-Api-Key": "50a7700a1b2c3d4e5f60718293a4b5c6",
+          "User-Agent": "axios/1.7.7",
+          "Host": "sonarr:8989",
+          "Connection": "keep-alive"
+        },
+        "body": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "body": "[{\"title\":\"Andor\",\"sortTitle\":\"andor\",\"status\":\"ended\",\"ended\":true,\"overview\":\"The tale of the burgeoning rebellion against the Empire.\",\"network\":\"Disney+\",\"images\":[],\"originalLanguage\":{\"id\":1,\"name\":\"English\"},\"seasons\":[{\"seasonNumber\":1,\"monitored\":false},{\"seasonNumber\":2,\"monitored\":false}],\"year\":2022,\"path\":\"\",\"qualityProfileId\":0,\"seasonFolder\":false,\"monitored\":false,\"monitorNewItems\":\"all\",\"useSceneNumbering\":false,\"runtime\":45,\"tvdbId\":393189,\"tvRageId\":0,\"tvMazeId\":50771,\"tmdbId\":83867,\"firstAired\":\"2022-09-21T00:00:00Z\",\"seriesType\":\"standard\",\"cleanTitle\":\"andor\",\"imdbId\":\"tt9253284\",\"titleSlug\":\"andor\",\"folder\":\"Andor\",\"genres\":[\"Action\",\"Adventure\",\"Drama\",\"Science Fiction\"],\"tags\":[],\"added\":\"0001-01-01T00:00:00Z\",\"ratings\":{\"votes\":0,\"value\":0},\"languageProfileId\":1}]",
+        "at": "2026-11-22T19:40:02Z"
+      },
+      "duration_ms": 412
+    },
+    "note": "Overseerr approves request 106 (Andor S2) and asks Sonarr about the series."
+  },
+  {
+    "id": "ov-add-series",
+    "at": "2026-11-22T19:40:02Z",
+    "source": "net-tap",
+    "kind": "network",
+    "headers": {},
+    "body": {
+      "conn": {
+        "src_app": "overseerr",
+        "src": "172.20.0.10:41872",
+        "dst_app": "sonarr",
+        "dst": "172.20.0.11:8989",
+        "tls": false
+      },
+      "request": {
+        "method": "POST",
+        "url": "/api/v3/series",
+        "proto": "HTTP/1.1",
+        "headers": {
+          "Accept": "application/json, text/plain, */*",
+          "X-Api-Key": "50a7700a1b2c3d4e5f60718293a4b5c6",
+          "User-Agent": "axios/1.7.7",
+          "Host": "sonarr:8989",
+          "Connection": "keep-alive",
+          "Content-Type": "application/json"
+        },
+        "body": "{\"tvdbId\":393189,\"title\":\"Andor\",\"qualityProfileId\":6,\"languageProfileId\":1,\"seasons\":[{\"seasonNumber\":1,\"monitored\":false},{\"seasonNumber\":2,\"monitored\":true}],\"tags\":[],\"seasonFolder\":true,\"monitored\":true,\"rootFolderPath\":\"/tv\",\"seriesType\":\"standard\",\"addOptions\":{\"ignoreEpisodesWithFiles\":true,\"searchForMissingEpisodes\":true}}"
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "Location": "http://sonarr:8989/api/v3/series/27"
+        },
+        "body": "{\"title\":\"Andor\",\"sortTitle\":\"andor\",\"status\":\"ended\",\"ended\":true,\"overview\":\"The tale of the burgeoning rebellion against the Empire.\",\"network\":\"Disney+\",\"images\":[],\"originalLanguage\":{\"id\":1,\"name\":\"English\"},\"seasons\":[{\"seasonNumber\":1,\"monitored\":false},{\"seasonNumber\":2,\"monitored\":true}],\"year\":2022,\"path\":\"/tv/Andor (2022)\",\"qualityProfileId\":6,\"seasonFolder\":true,\"monitored\":true,\"monitorNewItems\":\"all\",\"useSceneNumbering\":false,\"runtime\":45,\"tvdbId\":393189,\"tvRageId\":0,\"tvMazeId\":50771,\"tmdbId\":83867,\"firstAired\":\"2022-09-21T00:00:00Z\",\"seriesType\":\"standard\",\"cleanTitle\":\"andor\",\"imdbId\":\"tt9253284\",\"titleSlug\":\"andor\",\"folder\":\"Andor\",\"genres\":[\"Action\",\"Adventure\",\"Drama\",\"Science Fiction\"],\"tags\":[],\"added\":\"2026-11-22T19:40:02Z\",\"ratings\":{\"votes\":0,\"value\":0},\"languageProfileId\":1,\"id\":27,\"rootFolderPath\":\"/tv\"}",
+        "at": "2026-11-22T19:40:02Z"
+      },
+      "duration_ms": 233
+    },
+    "note": "The response assigns Sonarr series id 27. That is the only place the tvdbId -> seriesId binding appears on the wire."
+  },
+  {
+    "id": "sab-queue-poll-idle",
+    "at": "2026-11-22T19:40:30Z",
+    "source": "net-tap",
+    "kind": "network",
+    "headers": {},
+    "body": {
+      "conn": {
+        "src_app": "sonarr",
+        "src": "172.20.0.11:50322",
+        "dst_app": "sabnzbd",
+        "dst": "172.20.0.7:8080",
+        "tls": false
+      },
+      "request": {
+        "method": "GET",
+        "url": "/api?mode=queue&apikey=5ab0f1c2d3e4f5a6b7c8d9e0f1a2b3c4&output=json&start=0&limit=0",
+        "proto": "HTTP/1.1",
+        "headers": {
+          "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)",
+          "Accept": "application/json",
+          "Host": "sabnzbd:8080",
+          "Accept-Encoding": "gzip, deflate, br"
+        },
+        "body": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "body": "{\"queue\":{\"version\":\"4.4.1\",\"paused\":false,\"status\":\"Idle\",\"speedlimit\":\"100\",\"speed\":\"0  \",\"kbpersec\":\"0.00\",\"noofslots\":0,\"noofslots_total\":0,\"start\":0,\"limit\":0,\"slots\":[]}}",
+        "at": "2026-11-22T19:40:30Z"
+      },
+      "duration_ms": 9
+    },
+    "note": "Background noise: Sonarr polls SAB's queue about every 60 s. Drop it, or use it only as progress."
+  },
+  {
+    "id": "sab-addfile",
+    "at": "2026-11-22T19:40:50Z",
+    "source": "net-tap",
+    "kind": "network",
+    "headers": {},
+    "body": {
+      "conn": {
+        "src_app": "sonarr",
+        "src": "172.20.0.11:50322",
+        "dst_app": "sabnzbd",
+        "dst": "172.20.0.7:8080",
+        "tls": false
+      },
+      "request": {
+        "method": "POST",
+        "url": "/api?mode=addfile&apikey=5ab0f1c2d3e4f5a6b7c8d9e0f1a2b3c4&output=json&cat=tv&priority=-100",
+        "proto": "HTTP/1.1",
+        "headers": {
+          "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)",
+          "Accept": "application/json",
+          "Host": "sabnzbd:8080",
+          "Accept-Encoding": "gzip, deflate, br",
+          "Content-Type": "multipart/form-data; boundary=----------------------------8dd0a3c5e9f1b27"
+        },
+        "body": "------------------------------8dd0a3c5e9f1b27\r\nContent-Disposition: form-data; name=\"name\"; filename=\"Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX.nzb\"\r\nContent-Type: application/x-nzb\r\n\r\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE nzb PUBLIC \"-//newzBin//DTD NZB 1.1//EN\" \"http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd\">\n<nzb xmlns=\"http://www.newzbin.com/DTD/2003/nzb\">\n <head><meta type=\"name\">Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX</meta></head>\n <file poster=\"FLUX &lt;flux@example.invalid&gt;\" date=\"1763830000\" subject=\"[01/94] - &quot;Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX.part01.rar&quot; yEnc (1/2087)\">\n  <groups><group>alt.binaries.example</group></groups>\n  <segments><segment bytes=\"739821\" number=\"1\">fixture-part1of2087@example.invalid</segment></segments>\n </file>\n <!-- truncated: 93 more files -->\n</nzb>\n\r\n------------------------------8dd0a3c5e9f1b27--\r\n"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "body": "{\"status\":true,\"nzo_ids\":[\"SABnzbd_nzo_k2m4p6r8\"]}",
+        "at": "2026-11-22T19:40:50Z"
+      },
+      "duration_ms": 187
+    },
+    "note": "The grab. The API key is in the QUERY STRING and must be redacted from every exported attribute. The release name comes from the multipart filename. The download id comes only from the RESPONSE (nzo_ids). Sonarr's SabnzbdProxy uses addfile (it fetches the NZB itself), and the URL parameter order follows its BuildRequest."
+  },
+  {
+    "id": "sab-addurl-unrelated",
+    "at": "2026-11-22T19:40:52Z",
+    "source": "net-tap",
+    "kind": "network",
+    "headers": {},
+    "body": {
+      "conn": {
+        "src_app": "prowlarr",
+        "src": "172.20.0.12:39114",
+        "dst_app": "sabnzbd",
+        "dst": "172.20.0.7:8080",
+        "tls": false
+      },
+      "request": {
+        "method": "GET",
+        "url": "/api?mode=addurl&name=https%3A%2F%2Fapi.nzbgeek.info%2Fapi%3Ft%3Dget%26id%3Dabc123%26apikey%3DREDACTED&nzbname=Some.Other.Release.2024.1080p.WEB-DL-GRP&cat=prowlarr&priority=-100&apikey=5ab0f1c2d3e4f5a6b7c8d9e0f1a2b3c4&output=json",
+        "proto": "HTTP/1.1",
+        "headers": {
+          "User-Agent": "Prowlarr/1.27.0.4852 (alpine 3.20.3)",
+          "Host": "sabnzbd:8080"
+        },
+        "body": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "body": "{\"status\":true,\"nzo_ids\":[\"SABnzbd_nzo_z9y8x7w6\"]}",
+        "at": "2026-11-22T19:40:52Z"
+      },
+      "duration_ms": 344
+    },
+    "note": "An UNRELATED manual grab from Prowlarr's UI, using the addurl form of the SAB API. It must not join the Andor trace. Which *arr uses addurl vs addfile varies by app and version; the shape follows the SAB API docs."
+  },
+  {
+    "id": "sab-queue-poll",
+    "at": "2026-11-22T19:46:53Z",
+    "source": "net-tap",
+    "kind": "network",
+    "headers": {},
+    "body": {
+      "conn": {
+        "src_app": "sonarr",
+        "src": "172.20.0.11:50322",
+        "dst_app": "sabnzbd",
+        "dst": "172.20.0.7:8080",
+        "tls": false
+      },
+      "request": {
+        "method": "GET",
+        "url": "/api?mode=queue&apikey=5ab0f1c2d3e4f5a6b7c8d9e0f1a2b3c4&output=json&start=0&limit=0",
+        "proto": "HTTP/1.1",
+        "headers": {
+          "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)",
+          "Accept": "application/json",
+          "Host": "sabnzbd:8080",
+          "Accept-Encoding": "gzip, deflate, br"
+        },
+        "body": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "body": "{\"queue\":{\"version\":\"4.4.1\",\"paused\":false,\"status\":\"Downloading\",\"speedlimit\":\"100\",\"speed\":\"61.2 M\",\"kbpersec\":\"62668.80\",\"noofslots\":1,\"noofslots_total\":1,\"start\":0,\"limit\":0,\"slots\":[{\"status\":\"Downloading\",\"index\":0,\"password\":\"\",\"avg_age\":\"3d\",\"script\":\"None\",\"has_rating\":false,\"mb\":\"33182.41\",\"mbleft\":\"20905.02\",\"mbmissing\":\"0.0\",\"size\":\"32.4 GB\",\"sizeleft\":\"20.4 GB\",\"filename\":\"Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX\",\"labels\":[],\"priority\":\"Normal\",\"cat\":\"tv\",\"timeleft\":\"0:05:41\",\"percentage\":\"37\",\"nzo_id\":\"SABnzbd_nzo_k2m4p6r8\",\"unpackopts\":\"3\"}]}}",
+        "at": "2026-11-22T19:46:53Z"
+      },
+      "duration_ms": 11
+    },
+    "note": "Progress (37%). This can become a span event or attribute on the download span."
+  },
+  {
+    "id": "ov-sonarr-queue",
+    "at": "2026-11-22T19:47:05Z",
+    "source": "net-tap",
+    "kind": "network",
+    "headers": {},
+    "body": {
+      "conn": {
+        "src_app": "overseerr",
+        "src": "172.20.0.10:41880",
+        "dst_app": "sonarr",
+        "dst": "172.20.0.11:8989",
+        "tls": false
+      },
+      "request": {
+        "method": "GET",
+        "url": "/api/v3/queue?includeEpisode=true&page=1&pageSize=100",
+        "proto": "HTTP/1.1",
+        "headers": {
+          "Accept": "application/json, text/plain, */*",
+          "X-Api-Key": "50a7700a1b2c3d4e5f60718293a4b5c6",
+          "User-Agent": "axios/1.7.7",
+          "Host": "sonarr:8989",
+          "Connection": "keep-alive"
+        },
+        "body": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "body": "{\"page\":1,\"pageSize\":100,\"sortKey\":\"timeleft\",\"sortDirection\":\"ascending\",\"totalRecords\":2,\"records\":[{\"seriesId\":27,\"episodeId\":51000,\"seasonNumber\":2,\"title\":\"Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX\",\"status\":\"downloading\",\"trackedDownloadStatus\":\"ok\",\"trackedDownloadState\":\"downloading\",\"statusMessages\":[],\"downloadId\":\"SABnzbd_nzo_k2m4p6r8\",\"protocol\":\"usenet\",\"downloadClient\":\"SABnzbd\",\"size\":34794170777,\"sizeleft\":21920718479,\"timeleft\":\"00:05:41\",\"indexer\":\"DrunkenSlug (Prowlarr)\",\"episodeHasFile\":false,\"id\":1903882211},{\"seriesId\":27,\"episodeId\":51001,\"seasonNumber\":2,\"title\":\"Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX\",\"status\":\"downloading\",\"trackedDownloadStatus\":\"ok\",\"trackedDownloadState\":\"downloading\",\"statusMessages\":[],\"downloadId\":\"SABnzbd_nzo_k2m4p6r8\",\"protocol\":\"usenet\",\"downloadClient\":\"SABnzbd\",\"size\":34794170777,\"sizeleft\":21920718479,\"timeleft\":\"00:05:41\",\"indexer\":\"DrunkenSlug (Prowlarr)\",\"episodeHasFile\":false,\"id\":1903882212}]}",
+        "at": "2026-11-22T19:47:05Z"
+      },
+      "duration_ms": 58
+    },
+    "note": "Overseerr's download-sync job polls Sonarr. The response binds seriesId 27 to downloadId (nzo), the cross-app join visible on the wire. Records are truncated to 2 of the 12 episodes."
+  },
+  {
+    "id": "sab-history",
+    "at": "2026-11-22T19:53:38Z",
+    "source": "net-tap",
+    "kind": "network",
+    "headers": {},
+    "body": {
+      "conn": {
+        "src_app": "sonarr",
+        "src": "172.20.0.11:50322",
+        "dst_app": "sabnzbd",
+        "dst": "172.20.0.7:8080",
+        "tls": false
+      },
+      "request": {
+        "method": "GET",
+        "url": "/api?mode=history&apikey=5ab0f1c2d3e4f5a6b7c8d9e0f1a2b3c4&output=json&start=0&limit=60&category=tv",
+        "proto": "HTTP/1.1",
+        "headers": {
+          "User-Agent": "Sonarr/4.0.11.2680 (alpine 3.20.3)",
+          "Accept": "application/json",
+          "Host": "sabnzbd:8080",
+          "Accept-Encoding": "gzip, deflate, br"
+        },
+        "body": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "body": "{\"history\":{\"noofslots\":1,\"ppslots\":0,\"day_size\":\"32.4 G\",\"week_size\":\"32.4 G\",\"month_size\":\"32.4 G\",\"total_size\":\"8.1 T\",\"last_history_update\":1795377218,\"slots\":[{\"id\":9182,\"completed\":1795377214,\"name\":\"Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX\",\"nzb_name\":\"Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX.nzb\",\"category\":\"tv\",\"pp\":\"D\",\"script\":\"None\",\"report\":\"\",\"url\":\"\",\"status\":\"Completed\",\"nzo_id\":\"SABnzbd_nzo_k2m4p6r8\",\"storage\":\"/downloads/complete/tv/Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX\",\"path\":\"/downloads/incomplete/Andor.S02.1080p.DSNP.WEB-DL.DDP5.1.Atmos.H.264-FLUX\",\"script_log\":\"\",\"script_line\":\"\",\"download_time\":749,\"postproc_time\":61,\"stage_log\":[],\"downloaded\":34794170777,\"completeness\":null,\"fail_message\":\"\",\"url_info\":\"\",\"bytes\":34794170777,\"meta\":null,\"series\":\"\",\"md5sum\":\"\",\"password\":\"\",\"duplicate_key\":\"andor/2\",\"archive\":false,\"time_added\":1795376404,\"size\":\"32.4 GB\",\"loaded\":false,\"retry\":0}]}}",
+        "at": "2026-11-22T19:53:38Z"
+      },
+      "duration_ms": 23
+    },
+    "note": "The download completed. The completion time is history.slots[].completed (unix), which predates this request."
+  }
+]

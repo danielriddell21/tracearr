@@ -1,0 +1,109 @@
+{
+  "scenario": "arr-out-of-order-dup",
+  "letter": "e",
+  "title": "Download-client callback delivered before the Radarr Grab, plus duplicated deliveries and a Test event",
+  "traces": [
+    {
+      "id": "T1",
+      "notes": "identical shape to (a) despite the delivery order",
+      "spans": [
+        {
+          "id": "request",
+          "name": "media.request",
+          "kind": "SERVER",
+          "parent": null,
+          "start_event": "req-auto",
+          "end_event": "req-available",
+          "status": "OK",
+          "attrs": {
+            "media.type": "movie",
+            "media.tmdb_id": 1184918,
+            "media.attempt": 1,
+            "media.request_id": "104",
+            "media.requested_by": "carol"
+          },
+          "attr_keys": [
+            "media.type",
+            "media.title",
+            "media.attempt",
+            "media.request_id",
+            "media.requested_by",
+            "media.source"
+          ]
+        },
+        {
+          "id": "grab",
+          "name": "radarr.grab",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "grab",
+          "end_event": "import",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "SABnzbd_nzo_w1u5ty7z"
+          },
+          "attr_keys": [
+            "media.indexer",
+            "media.release_title",
+            "media.release_group",
+            "media.quality",
+            "media.size_bytes",
+            "media.download_client",
+            "media.download_client_id",
+            "media.protocol"
+          ]
+        },
+        {
+          "id": "download",
+          "name": "download.transfer",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "dl-queued",
+          "end_event": "dl-done",
+          "status": "OK",
+          "attr_keys": [
+            "media.download_client_id",
+            "media.category",
+            "download.bytes_downloaded"
+          ],
+          "parent_alternatives": [
+            "grab"
+          ],
+          "notes": "Must be correlated. The download arrived before any event carrying its nzo_id had bound it to the movie."
+        },
+        {
+          "id": "import",
+          "name": "radarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import",
+          "status": "OK",
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ],
+          "parent_alternatives": [
+            "grab"
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "dropped_events": [
+    "radarr-test",
+    "grab-dup",
+    "dl-done-dup"
+  ],
+  "invariants": [
+    "Exactly 4 spans (5 if an optional inferred wait span is emitted). The duplicates produce no extra spans, span events or attribute changes.",
+    "The grab span starts at grab.at (16:00:41Z), which is earlier than dl-queued.at, even though grab was delivered later.",
+    "The download span is a correctly parented member of T1. It is not an orphan, and not a separate trace.",
+    "The Test event produces nothing (no trace, no orphan span)."
+  ],
+  "allowed_variations": [
+    "Buffering early events (pending look-back) or deterministic IDs that make the order irrelevant are both fine. Say which one you used and how long the buffer lasts."
+  ]
+}

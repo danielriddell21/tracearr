@@ -1,0 +1,289 @@
+{
+  "scenario": "arr-series-season-pack",
+  "letter": "b",
+  "title": "Overseerr TV season request -> Sonarr season-pack grab -> NZBGet -> 10 per-episode imports",
+  "traces": [
+    {
+      "id": "T1",
+      "notes": "one trace per (series request, attempt); a single season-pack grab and download fan out to 10 episode imports",
+      "spans": [
+        {
+          "id": "request",
+          "name": "media.request",
+          "kind": "SERVER",
+          "parent": null,
+          "start_event": "req-pending",
+          "end_event": "req-available",
+          "status": "OK",
+          "attrs": {
+            "media.type": "tv",
+            "media.tvdb_id": 371980,
+            "media.attempt": 1,
+            "media.request_id": "102",
+            "media.requested_by": "bob",
+            "media.source": "overseerr",
+            "media.seasons": "2"
+          },
+          "attr_keys": [
+            "media.type",
+            "media.title",
+            "media.attempt",
+            "media.request_id",
+            "media.requested_by",
+            "media.source"
+          ],
+          "events": [
+            {
+              "name": "request.approved",
+              "at_event": "req-approved"
+            }
+          ]
+        },
+        {
+          "id": "grab",
+          "name": "sonarr.grab",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "grab",
+          "end_event": "import-e10",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "8f14e45fceea167a5a36dedd4bea2543",
+            "media.protocol": "usenet"
+          },
+          "attr_keys": [
+            "media.indexer",
+            "media.release_title",
+            "media.release_group",
+            "media.quality",
+            "media.size_bytes",
+            "media.download_client",
+            "media.download_client_id",
+            "media.protocol",
+            "media.episodes"
+          ],
+          "notes": "ONE grab span for the pack. media.episodes lists S02E01..S02E10."
+        },
+        {
+          "id": "download",
+          "name": "download.transfer",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "dl-queued",
+          "end_event": "dl-done",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "8f14e45fceea167a5a36dedd4bea2543",
+            "media.category": "tv"
+          },
+          "attr_keys": [
+            "media.download_client_id",
+            "media.category",
+            "download.bytes_downloaded"
+          ],
+          "parent_alternatives": [
+            "grab"
+          ]
+        },
+        {
+          "id": "import-e01",
+          "name": "sonarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import-e01",
+          "status": "OK",
+          "attrs": {
+            "media.season_number": 2,
+            "media.episode_number": 1
+          },
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ]
+        },
+        {
+          "id": "import-e02",
+          "name": "sonarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import-e02",
+          "status": "OK",
+          "attrs": {
+            "media.season_number": 2,
+            "media.episode_number": 2
+          },
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ]
+        },
+        {
+          "id": "import-e03",
+          "name": "sonarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import-e03",
+          "status": "OK",
+          "attrs": {
+            "media.season_number": 2,
+            "media.episode_number": 3
+          },
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ]
+        },
+        {
+          "id": "import-e04",
+          "name": "sonarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import-e04",
+          "status": "OK",
+          "attrs": {
+            "media.season_number": 2,
+            "media.episode_number": 4
+          },
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ]
+        },
+        {
+          "id": "import-e05",
+          "name": "sonarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import-e05",
+          "status": "OK",
+          "attrs": {
+            "media.season_number": 2,
+            "media.episode_number": 5
+          },
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ]
+        },
+        {
+          "id": "import-e06",
+          "name": "sonarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import-e06",
+          "status": "OK",
+          "attrs": {
+            "media.season_number": 2,
+            "media.episode_number": 6
+          },
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ]
+        },
+        {
+          "id": "import-e07",
+          "name": "sonarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import-e07",
+          "status": "OK",
+          "attrs": {
+            "media.season_number": 2,
+            "media.episode_number": 7
+          },
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ]
+        },
+        {
+          "id": "import-e08",
+          "name": "sonarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import-e08",
+          "status": "OK",
+          "attrs": {
+            "media.season_number": 2,
+            "media.episode_number": 8
+          },
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ]
+        },
+        {
+          "id": "import-e09",
+          "name": "sonarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import-e09",
+          "status": "OK",
+          "attrs": {
+            "media.season_number": 2,
+            "media.episode_number": 9
+          },
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ]
+        },
+        {
+          "id": "import-e10",
+          "name": "sonarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import-e10",
+          "status": "OK",
+          "attrs": {
+            "media.season_number": 2,
+            "media.episode_number": 10
+          },
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "dropped_events": [],
+  "invariants": [
+    "Exactly 1 grab span and exactly 1 download span. The pack is one download and must not produce 10.",
+    "Exactly 10 import spans (or 10 episode item spans, see the variations). Each carries season and episode attributes.",
+    "No span ends with error, and none is marked superseded. Today's engine closes grab N-1 as superseded, which is bug D8#3.",
+    "The root ends at req-available. It does not end at the first or last import.",
+    "media.episodes on the grab lists all 10 episodes."
+  ],
+  "allowed_variations": [
+    "Per-episode item spans (`media.episode` S02E01..E10) under the root. Each has its own import child and links to the shared grab and download spans (fan-in through links). This is the Model B / object-centric shape.",
+    "Import spans can be children of grab or of the per-episode item spans.",
+    "The grab span can end at dl-done or at the last import."
+  ],
+  "proposed_attr_keys": [
+    "media.season_number",
+    "media.episode_number"
+  ]
+}

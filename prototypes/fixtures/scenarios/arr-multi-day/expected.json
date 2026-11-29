@@ -1,0 +1,162 @@
+{
+  "scenario": "arr-multi-day",
+  "letter": "f",
+  "title": "Request pending for a day, a failed first download, a re-grab two days later, AVAILABLE on day 4",
+  "traces": [
+    {
+      "id": "T1",
+      "notes": "a single logical workflow spanning ~93 h (the long-span strategy decides the physical shape)",
+      "spans": [
+        {
+          "id": "request",
+          "name": "media.request",
+          "kind": "SERVER",
+          "parent": null,
+          "start_event": "req-pending",
+          "end_event": "req-available",
+          "status": "OK",
+          "attrs": {
+            "media.type": "movie",
+            "media.tmdb_id": 696506,
+            "media.attempt": 1
+          },
+          "attr_keys": [
+            "media.type",
+            "media.title",
+            "media.attempt",
+            "media.request_id",
+            "media.requested_by",
+            "media.source"
+          ],
+          "events": [
+            {
+              "name": "request.approved",
+              "at_event": "req-approved"
+            }
+          ]
+        },
+        {
+          "id": "grab-1",
+          "name": "radarr.grab",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "grab-1",
+          "end_event": "dl-failed-1",
+          "status": "ERROR",
+          "attrs": {
+            "media.download_client_id": "SABnzbd_nzo_a0b1c2d3"
+          },
+          "attr_keys": [
+            "media.indexer",
+            "media.release_title",
+            "media.release_group",
+            "media.quality",
+            "media.size_bytes",
+            "media.download_client",
+            "media.download_client_id",
+            "media.protocol"
+          ],
+          "error_type": "download.failed",
+          "notes": "It can end at dl-failed-1 (download.failed) or at grab-2 (arr.grab_superseded). Either way the status is ERROR.",
+          "events": [
+            {
+              "name": "queue.issue",
+              "at_event": "queue-poll",
+              "attrs": {
+                "queue.status": "failed",
+                "queue.tracked_state": "importBlocked"
+              }
+            }
+          ]
+        },
+        {
+          "id": "download-1",
+          "name": "download.transfer",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "dl-queued-1",
+          "end_event": "dl-failed-1",
+          "status": "ERROR",
+          "attr_keys": [
+            "media.download_client_id",
+            "media.category",
+            "download.bytes_downloaded"
+          ],
+          "error_type": "download.failed",
+          "parent_alternatives": [
+            "grab-1"
+          ]
+        },
+        {
+          "id": "grab-2",
+          "name": "radarr.grab",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "grab-2",
+          "end_event": "import",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "SABnzbd_nzo_e4f5g6h7"
+          },
+          "attr_keys": [
+            "media.indexer",
+            "media.release_title",
+            "media.release_group",
+            "media.quality",
+            "media.size_bytes",
+            "media.download_client",
+            "media.download_client_id",
+            "media.protocol"
+          ]
+        },
+        {
+          "id": "download-2",
+          "name": "download.transfer",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "dl-queued-2",
+          "end_event": "dl-done-2",
+          "status": "OK",
+          "attr_keys": [
+            "media.download_client_id",
+            "media.category",
+            "download.bytes_downloaded"
+          ],
+          "parent_alternatives": [
+            "grab-2"
+          ]
+        },
+        {
+          "id": "import",
+          "name": "radarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done-2",
+          "end_event": "import",
+          "status": "OK",
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ],
+          "parent_alternatives": [
+            "grab-2"
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "dropped_events": [],
+  "invariants": [
+    "The two grabs are siblings in the same attempt (media.attempt=1). The failure is not a new attempt or trace, unless your strategy segments by phase, in which case link the segments.",
+    "The root's start is req-pending (day 0) and its end is req-available (day 4). Record the duration each backend reports.",
+    "Whatever the long-span strategy, one query from the root trace ID must reach every span, either directly or by following links.",
+    "The queue-poll failure reason appears on grab-1 or download-1 as a span event or an attribute."
+  ],
+  "allowed_variations": [
+    "Segmented traces, one per phase or per day, linked to a root or anchor span. State the segmentation rule.",
+    "A root placeholder or 'heartbeat' emitted early, with the final root emitted at the end.",
+    "grab-1 can end with arr.grab_superseded at grab-2 instead of download.failed at dl-failed-1."
+  ]
+}

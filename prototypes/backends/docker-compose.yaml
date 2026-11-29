@@ -1,0 +1,27 @@
+# Shared trace backends for prototype render checks.
+#   docker compose -f prototypes/backends/docker-compose.yaml up -d
+#   docker compose -f prototypes/backends/docker-compose.yaml down -v
+# See QUERY.md for ports and query recipes.
+name: tracearr-proto-backends
+
+services:
+  tempo:
+    image: grafana/tempo:latest          # v3.0.0 at time of writing
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./tempo.yaml:/etc/tempo.yaml:ro
+      - tempo-data:/var/tempo
+    ports:
+      - "3200:3200"    # Tempo HTTP query API (/api/traces, /api/search, /api/v2/...)
+      - "4317:4317"    # OTLP gRPC  -> Tempo
+      - "4318:4318"    # OTLP HTTP  -> Tempo
+
+  jaeger:
+    image: jaegertracing/jaeger:latest   # Jaeger v2 all-in-one, in-memory storage
+    ports:
+      - "16686:16686"  # Jaeger UI + HTTP query API (/api/traces/...)
+      - "14317:4317"   # OTLP gRPC  -> Jaeger (host port shifted to avoid Tempo clash)
+      - "14318:4318"   # OTLP HTTP  -> Jaeger
+
+volumes:
+  tempo-data:

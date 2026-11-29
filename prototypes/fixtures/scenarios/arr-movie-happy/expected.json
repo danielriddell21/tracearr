@@ -1,0 +1,134 @@
+{
+  "scenario": "arr-movie-happy",
+  "letter": "a",
+  "title": "Overseerr movie request -> Radarr -> SABnzbd -> import",
+  "traces": [
+    {
+      "id": "T1",
+      "notes": "one trace per (movie, attempt)",
+      "spans": [
+        {
+          "id": "request",
+          "name": "media.request",
+          "kind": "SERVER",
+          "parent": null,
+          "start_event": "req-pending",
+          "end_event": "req-available",
+          "status": "OK",
+          "attrs": {
+            "media.type": "movie",
+            "media.tmdb_id": 693134,
+            "media.attempt": 1,
+            "media.request_id": "101",
+            "media.requested_by": "alice",
+            "media.source": "overseerr"
+          },
+          "attr_keys": [
+            "media.type",
+            "media.title",
+            "media.attempt",
+            "media.request_id",
+            "media.requested_by",
+            "media.source",
+            "media.imdb_id"
+          ],
+          "events": [
+            {
+              "name": "request.approved",
+              "at_event": "req-approved"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "name": "prowlarr.search",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "req-approved",
+          "end_event": "grab",
+          "status": "UNSET",
+          "optional": true,
+          "inferred": true,
+          "notes": "Today's engine synthesises approval->grab as prowlarr.search. It is mostly queue and wait time. If you emit it, mark it inferred (attr tracearr.inferred=true)."
+        },
+        {
+          "id": "grab",
+          "name": "radarr.grab",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "grab",
+          "end_event": "import",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "SABnzbd_nzo_x3k9q2vd",
+            "media.protocol": "usenet",
+            "media.indexer": "NZBgeek (Prowlarr)",
+            "media.quality": "WEBDL-1080p"
+          },
+          "attr_keys": [
+            "media.indexer",
+            "media.release_title",
+            "media.release_group",
+            "media.quality",
+            "media.size_bytes",
+            "media.download_client",
+            "media.download_client_id",
+            "media.protocol",
+            "media.custom_format_score"
+          ]
+        },
+        {
+          "id": "download",
+          "name": "download.transfer",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "dl-queued",
+          "end_event": "dl-done",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "SABnzbd_nzo_x3k9q2vd",
+            "media.category": "movies"
+          },
+          "attr_keys": [
+            "media.download_client_id",
+            "media.category",
+            "download.bytes_downloaded"
+          ],
+          "parent_alternatives": [
+            "grab"
+          ]
+        },
+        {
+          "id": "import",
+          "name": "radarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done",
+          "end_event": "import",
+          "status": "OK",
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ],
+          "parent_alternatives": [
+            "grab"
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "dropped_events": [],
+  "invariants": [
+    "Exactly one trace. Every span shares its trace ID and has its expected parent, with no orphans.",
+    "Span start and end timestamps come from the events' `at` (source time), not from wall-clock time during replay.",
+    "The root has status OK and closes on req-available, not on import.",
+    "The download span is correlated by download id (SABnzbd nzo_id) and not by title."
+  ],
+  "allowed_variations": [
+    "The grab span can end at dl-done or import. Alternatively, it can be a short span (grab->grab) followed by the download and import spans.",
+    "download and import can be children of grab instead of request.",
+    "Long-span strategies can emit the root early, as a placeholder or segment, and add a final or closing span later. Describe the strategy in RESULTS.md."
+  ]
+}

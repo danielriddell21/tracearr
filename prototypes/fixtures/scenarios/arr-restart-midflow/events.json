@@ -1,0 +1,319 @@
+[
+  {
+    "id": "req-pending",
+    "at": "2026-11-09T21:12:44Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_PENDING",
+      "event": "New Movie Request",
+      "subject": "Furiosa: A Mad Max Saga (2024)",
+      "message": "As the world fell, young Furiosa is snatched from the Green Place of Many Mothers.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/iADOJ8Zymht2JPMoy3R7xceZprc.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "786892",
+        "tvdbId": "",
+        "status": "PENDING",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "103",
+        "requestedBy_email": "alice@example.com",
+        "requestedBy_username": "alice",
+        "requestedBy_avatar": "/avatarproxy/alice",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    }
+  },
+  {
+    "id": "req-approved",
+    "at": "2026-11-09T21:19:47Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_APPROVED",
+      "event": "Movie Request Approved",
+      "subject": "Furiosa: A Mad Max Saga (2024)",
+      "message": "As the world fell, young Furiosa is snatched from the Green Place of Many Mothers.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/iADOJ8Zymht2JPMoy3R7xceZprc.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "786892",
+        "tvdbId": "",
+        "status": "PROCESSING",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "103",
+        "requestedBy_email": "alice@example.com",
+        "requestedBy_username": "alice",
+        "requestedBy_avatar": "/avatarproxy/alice",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    }
+  },
+  {
+    "id": "grab",
+    "at": "2026-11-09T21:20:25Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 455,
+        "title": "Furiosa: A Mad Max Saga",
+        "year": 2024,
+        "releaseDate": "2024-06-11",
+        "folderPath": "/movies/Furiosa A Mad Max Saga (2024)",
+        "tmdbId": 786892,
+        "imdbId": "tt12037194",
+        "overview": "As the world fell, young Furiosa is snatched from the Green Place of Many Mothers.",
+        "genres": [
+          "Action",
+          "Adventure",
+          "Science Fiction"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 786892,
+        "imdbId": "tt12037194",
+        "title": "Furiosa: A Mad Max Saga",
+        "year": 2024
+      },
+      "release": {
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "releaseTitle": "Furiosa.A.Mad.Max.Saga.2024.1080p.MA.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexer": "NZBgeek (Prowlarr)",
+        "size": 10522669056,
+        "customFormatScore": 1750,
+        "customFormats": [],
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "indexerFlags": []
+      },
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_r8c2fh0e",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "eventType": "Grab",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "dl-queued",
+    "at": "2026-11-09T21:20:27Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "queue_added",
+      "download_id": "SABnzbd_nzo_r8c2fh0e",
+      "name": "Furiosa.A.Mad.Max.Saga.2024.1080p.MA.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+      "category": "movies",
+      "status": "",
+      "size_bytes": 10522669056,
+      "ts": "2026-11-09T21:20:27.412000+00:00"
+    }
+  },
+  {
+    "id": "restart",
+    "at": "2026-11-09T21:23:27Z",
+    "source": "harness",
+    "kind": "control",
+    "headers": {},
+    "body": {
+      "action": "restart"
+    },
+    "note": "Stop the prototype process here and start a new one on the same state dir. The download is in flight; the grab span (if held open) is in flight."
+  },
+  {
+    "id": "dl-done",
+    "at": "2026-11-09T21:34:48Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "post_processed",
+      "download_id": "SABnzbd_nzo_r8c2fh0e",
+      "name": "Furiosa.A.Mad.Max.Saga.2024.1080p.MA.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+      "category": "movies",
+      "status": "Completed",
+      "size_bytes": 10522669056,
+      "ts": "2026-11-09T21:34:48.087000+00:00"
+    }
+  },
+  {
+    "id": "import",
+    "at": "2026-11-09T21:36:08Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 455,
+        "title": "Furiosa: A Mad Max Saga",
+        "year": 2024,
+        "releaseDate": "2024-06-11",
+        "folderPath": "/movies/Furiosa A Mad Max Saga (2024)",
+        "tmdbId": 786892,
+        "imdbId": "tt12037194",
+        "overview": "As the world fell, young Furiosa is snatched from the Green Place of Many Mothers.",
+        "genres": [
+          "Action",
+          "Adventure",
+          "Science Fiction"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 786892,
+        "imdbId": "tt12037194",
+        "title": "Furiosa: A Mad Max Saga",
+        "year": 2024
+      },
+      "movieFile": {
+        "id": 3302,
+        "relativePath": "Furiosa A Mad Max Saga (2024) {imdb-tt12037194} [WEBDL-1080p][EAC3 Atmos 5.1][h264]-FLUX.mkv",
+        "path": "/movies/Furiosa A Mad Max Saga (2024)/Furiosa A Mad Max Saga (2024) {imdb-tt12037194} [WEBDL-1080p][EAC3 Atmos 5.1][h264]-FLUX.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "sceneName": "Furiosa.A.Mad.Max.Saga.2024.1080p.MA.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexerFlags": "0",
+        "size": 10519920123,
+        "dateAdded": "2026-11-09T21:36:08Z",
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3 Atmos",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 804,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "isUpgrade": false,
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_r8c2fh0e",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "release": {
+        "releaseTitle": "Furiosa.A.Mad.Max.Saga.2024.1080p.MA.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexer": "NZBgeek (Prowlarr)",
+        "size": 10522669056
+      },
+      "eventType": "Download",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "req-available",
+    "at": "2026-11-09T21:40:10Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_AVAILABLE",
+      "event": "Movie Now Available",
+      "subject": "Furiosa: A Mad Max Saga (2024)",
+      "message": "As the world fell, young Furiosa is snatched from the Green Place of Many Mothers.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/iADOJ8Zymht2JPMoy3R7xceZprc.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "786892",
+        "tvdbId": "",
+        "status": "AVAILABLE",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "103",
+        "requestedBy_email": "alice@example.com",
+        "requestedBy_username": "alice",
+        "requestedBy_avatar": "/avatarproxy/alice",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    },
+    "note": "Overseerr sends AVAILABLE after its own media-server scan, i.e. minutes after the import."
+  }
+]

@@ -1,0 +1,378 @@
+[
+  {
+    "id": "grab-1",
+    "at": "2026-11-08T09:15:00Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 377,
+        "title": "Oppenheimer",
+        "year": 2023,
+        "releaseDate": "2023-11-21",
+        "folderPath": "/movies/Oppenheimer (2023)",
+        "tmdbId": 872585,
+        "imdbId": "tt15398776",
+        "overview": "The story of J. Robert Oppenheimer's role in the development of the atomic bomb during World War II.",
+        "genres": [
+          "Drama",
+          "History"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 872585,
+        "imdbId": "tt15398776",
+        "title": "Oppenheimer",
+        "year": 2023
+      },
+      "release": {
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "releaseTitle": "Oppenheimer.2023.1080p.WEB-DL.DDP5.1.H.264-FLUX",
+        "indexer": "NZBgeek (Prowlarr)",
+        "size": 9126805504,
+        "customFormatScore": 1750,
+        "customFormats": [],
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "indexerFlags": []
+      },
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_p7w2m4ta",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "eventType": "Grab",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    },
+    "note": "Movie added straight to Radarr (import list), so there is no Overseerr request. The trace root is opened by Radarr."
+  },
+  {
+    "id": "dl-queued-1",
+    "at": "2026-11-08T09:15:03Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "queue_added",
+      "download_id": "SABnzbd_nzo_p7w2m4ta",
+      "name": "Oppenheimer.2023.1080p.WEB-DL.DDP5.1.H.264-FLUX",
+      "category": "movies",
+      "status": "",
+      "size_bytes": 9126805504,
+      "ts": "2026-11-08T09:15:03+00:00"
+    }
+  },
+  {
+    "id": "dl-done-1",
+    "at": "2026-11-08T09:26:43Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "post_processed",
+      "download_id": "SABnzbd_nzo_p7w2m4ta",
+      "name": "Oppenheimer.2023.1080p.WEB-DL.DDP5.1.H.264-FLUX",
+      "category": "movies",
+      "status": "Completed",
+      "size_bytes": 9126805504,
+      "ts": "2026-11-08T09:26:43+00:00"
+    }
+  },
+  {
+    "id": "import-1",
+    "at": "2026-11-08T09:27:45Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 377,
+        "title": "Oppenheimer",
+        "year": 2023,
+        "releaseDate": "2023-11-21",
+        "folderPath": "/movies/Oppenheimer (2023)",
+        "tmdbId": 872585,
+        "imdbId": "tt15398776",
+        "overview": "The story of J. Robert Oppenheimer's role in the development of the atomic bomb during World War II.",
+        "genres": [
+          "Drama",
+          "History"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 872585,
+        "imdbId": "tt15398776",
+        "title": "Oppenheimer",
+        "year": 2023
+      },
+      "movieFile": {
+        "id": 2950,
+        "relativePath": "Oppenheimer (2023) {imdb-tt15398776} [WEBDL-1080p][EAC3 5.1][h264]-FLUX.mkv",
+        "path": "/movies/Oppenheimer (2023)/Oppenheimer (2023) {imdb-tt15398776} [WEBDL-1080p][EAC3 5.1][h264]-FLUX.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "sceneName": "Oppenheimer.2023.1080p.WEB-DL.DDP5.1.H.264-FLUX",
+        "indexerFlags": "0",
+        "size": 9120044032,
+        "dateAdded": "2026-11-08T09:27:45Z",
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1080,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "isUpgrade": false,
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_p7w2m4ta",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "release": {
+        "releaseTitle": "Oppenheimer.2023.1080p.WEB-DL.DDP5.1.H.264-FLUX",
+        "indexer": "NZBgeek (Prowlarr)",
+        "size": 9126805504
+      },
+      "eventType": "Download",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "grab-2",
+    "at": "2026-11-13T16:00:54Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 377,
+        "title": "Oppenheimer",
+        "year": 2023,
+        "releaseDate": "2023-11-21",
+        "folderPath": "/movies/Oppenheimer (2023)",
+        "tmdbId": 872585,
+        "imdbId": "tt15398776",
+        "overview": "The story of J. Robert Oppenheimer's role in the development of the atomic bomb during World War II.",
+        "genres": [
+          "Drama",
+          "History"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 872585,
+        "imdbId": "tt15398776",
+        "title": "Oppenheimer",
+        "year": 2023
+      },
+      "release": {
+        "quality": "Remux-2160p",
+        "qualityVersion": 1,
+        "releaseGroup": "FGT",
+        "releaseTitle": "Oppenheimer.2023.2160p.UHD.BluRay.REMUX.DV.HDR.HEVC.TrueHD.Atmos.7.1-FGT",
+        "indexer": "BeyondHD (Prowlarr)",
+        "size": 87943208960,
+        "customFormatScore": 3100,
+        "customFormats": [],
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "indexerFlags": [
+          "G_Internal"
+        ]
+      },
+      "downloadClient": "qBittorrent",
+      "downloadClientType": "QBittorrent",
+      "downloadId": "3B1D3F8C2E7A4C6E9F0A1B2C3D4E5F60718293A4",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 3100
+      },
+      "eventType": "Grab",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    },
+    "note": "Upgrade grab from an RSS sync. Radarr's Grab payload has NO isUpgrade field (only Download has it), so an upgrade must be inferred from prior state (the movie was already imported). internal/source/radarr.go reads isUpgrade on Grab, which is likely always false. downloadId is the torrent info-hash (uppercase). No download-client events, because there is no qBittorrent helper script."
+  },
+  {
+    "id": "import-2",
+    "at": "2026-11-13T18:48:25Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 377,
+        "title": "Oppenheimer",
+        "year": 2023,
+        "releaseDate": "2023-11-21",
+        "folderPath": "/movies/Oppenheimer (2023)",
+        "tmdbId": 872585,
+        "imdbId": "tt15398776",
+        "overview": "The story of J. Robert Oppenheimer's role in the development of the atomic bomb during World War II.",
+        "genres": [
+          "Drama",
+          "History"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 872585,
+        "imdbId": "tt15398776",
+        "title": "Oppenheimer",
+        "year": 2023
+      },
+      "movieFile": {
+        "id": 3417,
+        "relativePath": "Oppenheimer (2023) {imdb-tt15398776} [Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-FGT.mkv",
+        "path": "/movies/Oppenheimer (2023)/Oppenheimer (2023) {imdb-tt15398776} [Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-FGT.mkv",
+        "quality": "Remux-2160p",
+        "qualityVersion": 1,
+        "releaseGroup": "FGT",
+        "sceneName": "Oppenheimer.2023.2160p.UHD.BluRay.REMUX.DV.HDR.HEVC.TrueHD.Atmos.7.1-FGT",
+        "indexerFlags": "0",
+        "size": 87911034880,
+        "dateAdded": "2026-11-13T18:48:25Z",
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "TrueHD Atmos",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 2160,
+          "width": 3840,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "HEVC",
+          "videoDynamicRange": "HDR",
+          "videoDynamicRangeType": "DV HDR10"
+        }
+      },
+      "isUpgrade": true,
+      "downloadClient": "qBittorrent",
+      "downloadClientType": "QBittorrent",
+      "downloadId": "3B1D3F8C2E7A4C6E9F0A1B2C3D4E5F60718293A4",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 3100
+      },
+      "release": {
+        "releaseTitle": "Oppenheimer.2023.2160p.UHD.BluRay.REMUX.DV.HDR.HEVC.TrueHD.Atmos.7.1-FGT",
+        "indexer": "BeyondHD (Prowlarr)",
+        "size": 87943208960
+      },
+      "eventType": "Download",
+      "instanceName": "Radarr",
+      "applicationUrl": "",
+      "deletedFiles": [
+        {
+          "id": 2950,
+          "relativePath": "Oppenheimer (2023) {imdb-tt15398776} [WEBDL-1080p][EAC3 5.1][h264]-FLUX.mkv",
+          "path": "/movies/Oppenheimer (2023)/Oppenheimer (2023) {imdb-tt15398776} [WEBDL-1080p][EAC3 5.1][h264]-FLUX.mkv",
+          "quality": "WEBDL-1080p",
+          "qualityVersion": 1,
+          "releaseGroup": "FLUX",
+          "sceneName": "Oppenheimer.2023.1080p.WEB-DL.DDP5.1.H.264-FLUX",
+          "indexerFlags": "0",
+          "size": 9120044032,
+          "dateAdded": "2026-11-08T09:27:45Z",
+          "mediaInfo": {
+            "audioChannels": 5.1,
+            "audioCodec": "EAC3",
+            "audioLanguages": [
+              "eng"
+            ],
+            "height": 1080,
+            "width": 1920,
+            "subtitles": [
+              "eng"
+            ],
+            "videoCodec": "h264",
+            "videoDynamicRange": "",
+            "videoDynamicRangeType": ""
+          }
+        }
+      ]
+    },
+    "note": "isUpgrade=true and deletedFiles lists the replaced 1080p file."
+  }
+]

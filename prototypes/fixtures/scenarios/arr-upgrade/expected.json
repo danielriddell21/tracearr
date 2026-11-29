@@ -1,0 +1,193 @@
+{
+  "scenario": "arr-upgrade",
+  "letter": "c",
+  "title": "Radarr-only movie import (no Overseerr), then a quality-upgrade grab and import 5 days later over torrent",
+  "traces": [
+    {
+      "id": "T1",
+      "notes": "attempt 1 (orphan: opened by Radarr, no Overseerr request)",
+      "spans": [
+        {
+          "id": "request",
+          "name": "media.request",
+          "kind": "SERVER",
+          "parent": null,
+          "start_event": "grab-1",
+          "end_event": "import-1",
+          "status": "OK",
+          "attrs": {
+            "media.type": "movie",
+            "media.tmdb_id": 872585,
+            "media.attempt": 1,
+            "media.source": "radarr"
+          },
+          "attr_keys": [
+            "media.type",
+            "media.title",
+            "media.attempt"
+          ]
+        },
+        {
+          "id": "grab",
+          "name": "radarr.grab",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "grab-1",
+          "end_event": "import-1",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "SABnzbd_nzo_p7w2m4ta",
+            "media.protocol": "usenet"
+          },
+          "attr_keys": [
+            "media.indexer",
+            "media.release_title",
+            "media.release_group",
+            "media.quality",
+            "media.size_bytes",
+            "media.download_client",
+            "media.download_client_id",
+            "media.protocol"
+          ]
+        },
+        {
+          "id": "download",
+          "name": "download.transfer",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "dl-queued-1",
+          "end_event": "dl-done-1",
+          "status": "OK",
+          "attr_keys": [
+            "media.download_client_id",
+            "media.category",
+            "download.bytes_downloaded"
+          ],
+          "parent_alternatives": [
+            "grab"
+          ]
+        },
+        {
+          "id": "import",
+          "name": "radarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "dl-done-1",
+          "end_event": "import-1",
+          "status": "OK",
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ],
+          "parent_alternatives": [
+            "grab"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "notes": "attempt 2: a separate trace that links to T1",
+      "spans": [
+        {
+          "id": "request",
+          "name": "media.request",
+          "kind": "SERVER",
+          "parent": null,
+          "start_event": "grab-2",
+          "end_event": "import-2",
+          "status": "OK",
+          "attrs": {
+            "media.type": "movie",
+            "media.tmdb_id": 872585,
+            "media.attempt": 2,
+            "media.source": "radarr",
+            "media.upgrade_reason": "quality_upgrade"
+          },
+          "attr_keys": [
+            "media.type",
+            "media.title",
+            "media.attempt",
+            "media.upgrade_reason"
+          ]
+        },
+        {
+          "id": "grab",
+          "name": "radarr.grab",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "grab-2",
+          "end_event": "import-2",
+          "status": "OK",
+          "attrs": {
+            "media.download_client_id": "3B1D3F8C2E7A4C6E9F0A1B2C3D4E5F60718293A4",
+            "media.protocol": "torrent",
+            "media.quality": "Remux-2160p"
+          },
+          "attr_keys": [
+            "media.indexer",
+            "media.release_title",
+            "media.release_group",
+            "media.quality",
+            "media.size_bytes",
+            "media.download_client",
+            "media.download_client_id",
+            "media.protocol"
+          ]
+        },
+        {
+          "id": "download",
+          "name": "download.transfer",
+          "kind": "CLIENT",
+          "parent": "request",
+          "start_event": "grab-2",
+          "end_event": "import-2",
+          "status": "UNSET",
+          "optional": true,
+          "inferred": true,
+          "notes": "No client events exist. If you emit a gap-fill span, mark it inferred."
+        },
+        {
+          "id": "import",
+          "name": "radarr.import",
+          "kind": "INTERNAL",
+          "parent": "request",
+          "start_event": "grab-2",
+          "end_event": "import-2",
+          "status": "OK",
+          "attr_keys": [
+            "media.import_path",
+            "media.file_size_bytes",
+            "media.codec"
+          ],
+          "parent_alternatives": [
+            "grab"
+          ],
+          "notes": "The start of this span is unknown without client events. Whatever you choose, document it."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "T2.request",
+      "to": "T1.request",
+      "attrs": {
+        "media.upgrade_reason": "quality_upgrade"
+      },
+      "notes": "The link must carry T1's REAL root span ID, not all zeros (bug D8#7). It must work after a restart between the two attempts."
+    }
+  ],
+  "dropped_events": [],
+  "invariants": [
+    "Two traces with different trace IDs. T2's root links to T1's root.",
+    "Upgrade detection does not depend on isUpgrade in the Grab payload, because that field is absent.",
+    "If IDs are deterministic, attempt 2 must not collide with attempt 1. The attempt or download id is part of the hash input.",
+    "Within T2, the torrent protocol is detected from downloadClientType=QBittorrent."
+  ],
+  "allowed_variations": [
+    "The link can be added to the T2 root, or to a T2 'upgrade' span event plus a link. The link must be present in both backends' API output.",
+    "T1 may stay 'open' until T2 starts if your model treats an attempt as ending only at the next one. Explain this."
+  ]
+}

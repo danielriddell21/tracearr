@@ -1,0 +1,410 @@
+[
+  {
+    "id": "radarr-test",
+    "at": "2026-11-12T15:30:00Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 1,
+        "title": "Test Title",
+        "year": 1970,
+        "releaseDate": "1970-01-01",
+        "folderPath": "C:\\testpath",
+        "tmdbId": 0,
+        "imdbId": "",
+        "overview": "",
+        "genres": [],
+        "images": [],
+        "tags": []
+      },
+      "remoteMovie": {
+        "tmdbId": 1234,
+        "imdbId": "5678",
+        "title": "Test title",
+        "year": 1970
+      },
+      "release": {
+        "quality": "Test Quality",
+        "qualityVersion": 1,
+        "releaseGroup": "Test Group",
+        "releaseTitle": "Test Title",
+        "indexer": "Test Indexer",
+        "size": 9999999,
+        "customFormatScore": 0
+      },
+      "eventType": "Test",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    },
+    "note": "The 'Test' button in Radarr's Connect settings. It must be dropped."
+  },
+  {
+    "id": "req-auto",
+    "at": "2026-11-12T16:00:00Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_AUTO_APPROVED",
+      "event": "Movie Request Automatically Approved",
+      "subject": "The Wild Robot (2024)",
+      "message": "After a shipwreck, an intelligent robot called Roz is stranded on an uninhabited island.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/wTnV3PCVW5O92JMrFvvrRcV39RU.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "1184918",
+        "tvdbId": "",
+        "status": "PROCESSING",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "104",
+        "requestedBy_email": "carol@example.com",
+        "requestedBy_username": "carol",
+        "requestedBy_avatar": "/avatarproxy/carol",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    },
+    "note": "carol has auto-approve, so Overseerr sends no PENDING or APPROVED, only AUTO_APPROVED."
+  },
+  {
+    "id": "dl-queued",
+    "at": "2026-11-12T16:00:42Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "queue_added",
+      "download_id": "SABnzbd_nzo_w1u5ty7z",
+      "name": "The.Wild.Robot.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+      "category": "movies",
+      "status": "",
+      "size_bytes": 6979321856,
+      "ts": "2026-11-12T16:00:42.180000+00:00"
+    },
+    "note": "Delivered BEFORE the Radarr Grab although it happened ~1 s AFTER it (source time). Radarr's webhook was delayed by a slow notification connection ahead of it in Radarr's queue."
+  },
+  {
+    "id": "grab",
+    "at": "2026-11-12T16:00:41Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 501,
+        "title": "The Wild Robot",
+        "year": 2024,
+        "releaseDate": "2024-12-24",
+        "folderPath": "/movies/The Wild Robot (2024)",
+        "tmdbId": 1184918,
+        "imdbId": "tt29623480",
+        "overview": "After a shipwreck, an intelligent robot called Roz is stranded on an uninhabited island.",
+        "genres": [
+          "Animation",
+          "Science Fiction",
+          "Family"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 1184918,
+        "imdbId": "tt29623480",
+        "title": "The Wild Robot",
+        "year": 2024
+      },
+      "release": {
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "releaseTitle": "The.Wild.Robot.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexer": "NZBgeek (Prowlarr)",
+        "size": 6979321856,
+        "customFormatScore": 1750,
+        "customFormats": [],
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "indexerFlags": []
+      },
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_w1u5ty7z",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "eventType": "Grab",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    },
+    "note": "`at` is earlier than the previous event. Delivery order is file order."
+  },
+  {
+    "id": "grab-dup",
+    "at": "2026-11-12T16:00:41Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 501,
+        "title": "The Wild Robot",
+        "year": 2024,
+        "releaseDate": "2024-12-24",
+        "folderPath": "/movies/The Wild Robot (2024)",
+        "tmdbId": 1184918,
+        "imdbId": "tt29623480",
+        "overview": "After a shipwreck, an intelligent robot called Roz is stranded on an uninhabited island.",
+        "genres": [
+          "Animation",
+          "Science Fiction",
+          "Family"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 1184918,
+        "imdbId": "tt29623480",
+        "title": "The Wild Robot",
+        "year": 2024
+      },
+      "release": {
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "releaseTitle": "The.Wild.Robot.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexer": "NZBgeek (Prowlarr)",
+        "size": 6979321856,
+        "customFormatScore": 1750,
+        "customFormats": [],
+        "languages": [
+          {
+            "id": 1,
+            "name": "English"
+          }
+        ],
+        "indexerFlags": []
+      },
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_w1u5ty7z",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "eventType": "Grab",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    },
+    "note": "Byte-identical redelivery. Possible causes: two Connect entries pointing at tracearr, or a reverse proxy retrying after a timeout. Radarr sends no delivery ID, so dedup must use content or semantic keys."
+  },
+  {
+    "id": "dl-done",
+    "at": "2026-11-12T16:09:53Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "post_processed",
+      "download_id": "SABnzbd_nzo_w1u5ty7z",
+      "name": "The.Wild.Robot.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+      "category": "movies",
+      "status": "Completed",
+      "size_bytes": 6979321856,
+      "ts": "2026-11-12T16:09:53+00:00"
+    }
+  },
+  {
+    "id": "dl-done-dup",
+    "at": "2026-11-12T16:09:53Z",
+    "source": "sabnzbd",
+    "kind": "script",
+    "path": "/script/sabnzbd",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer script-fixture-token",
+      "User-Agent": "Python-urllib/3.12"
+    },
+    "body": {
+      "event": "post_processed",
+      "download_id": "SABnzbd_nzo_w1u5ty7z",
+      "name": "The.Wild.Robot.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+      "category": "movies",
+      "status": "Completed",
+      "size_bytes": 6979321856,
+      "ts": "2026-11-12T16:09:53+00:00"
+    },
+    "note": "The script was retried by hand. Same body, same `ts`."
+  },
+  {
+    "id": "import",
+    "at": "2026-11-12T16:10:51Z",
+    "source": "radarr",
+    "kind": "webhook",
+    "path": "/webhook/radarr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Basic dHJhY2VhcnI6YXJyLWZpeHR1cmUtcGFzcw==",
+      "User-Agent": "Radarr/5.14.0.9383 (ubuntu 22.04)"
+    },
+    "body": {
+      "movie": {
+        "id": 501,
+        "title": "The Wild Robot",
+        "year": 2024,
+        "releaseDate": "2024-12-24",
+        "folderPath": "/movies/The Wild Robot (2024)",
+        "tmdbId": 1184918,
+        "imdbId": "tt29623480",
+        "overview": "After a shipwreck, an intelligent robot called Roz is stranded on an uninhabited island.",
+        "genres": [
+          "Animation",
+          "Science Fiction",
+          "Family"
+        ],
+        "images": [],
+        "tags": [],
+        "originalLanguage": {
+          "id": 1,
+          "name": "English"
+        }
+      },
+      "remoteMovie": {
+        "tmdbId": 1184918,
+        "imdbId": "tt29623480",
+        "title": "The Wild Robot",
+        "year": 2024
+      },
+      "movieFile": {
+        "id": 3360,
+        "relativePath": "The Wild Robot (2024) {imdb-tt29623480} [WEBDL-1080p][EAC3 Atmos 5.1][h264]-FLUX.mkv",
+        "path": "/movies/The Wild Robot (2024)/The Wild Robot (2024) {imdb-tt29623480} [WEBDL-1080p][EAC3 Atmos 5.1][h264]-FLUX.mkv",
+        "quality": "WEBDL-1080p",
+        "qualityVersion": 1,
+        "releaseGroup": "FLUX",
+        "sceneName": "The.Wild.Robot.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexerFlags": "0",
+        "size": 6975112704,
+        "dateAdded": "2026-11-12T16:10:51Z",
+        "mediaInfo": {
+          "audioChannels": 5.1,
+          "audioCodec": "EAC3 Atmos",
+          "audioLanguages": [
+            "eng"
+          ],
+          "height": 1038,
+          "width": 1920,
+          "subtitles": [
+            "eng"
+          ],
+          "videoCodec": "h264",
+          "videoDynamicRange": "",
+          "videoDynamicRangeType": ""
+        }
+      },
+      "isUpgrade": false,
+      "downloadClient": "SABnzbd",
+      "downloadClientType": "SABnzbd",
+      "downloadId": "SABnzbd_nzo_w1u5ty7z",
+      "customFormatInfo": {
+        "customFormats": [],
+        "customFormatScore": 1750
+      },
+      "release": {
+        "releaseTitle": "The.Wild.Robot.2024.1080p.AMZN.WEB-DL.DDP5.1.Atmos.H.264-FLUX",
+        "indexer": "NZBgeek (Prowlarr)",
+        "size": 6979321856
+      },
+      "eventType": "Download",
+      "instanceName": "Radarr",
+      "applicationUrl": ""
+    }
+  },
+  {
+    "id": "req-available",
+    "at": "2026-11-12T16:13:21Z",
+    "source": "overseerr",
+    "kind": "webhook",
+    "path": "/webhook/overseerr",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer overseerr-fixture-token",
+      "User-Agent": "axios/1.7.7"
+    },
+    "body": {
+      "notification_type": "MEDIA_AVAILABLE",
+      "event": "Movie Now Available",
+      "subject": "The Wild Robot (2024)",
+      "message": "After a shipwreck, an intelligent robot called Roz is stranded on an uninhabited island.",
+      "image": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/wTnV3PCVW5O92JMrFvvrRcV39RU.jpg",
+      "media": {
+        "media_type": "movie",
+        "tmdbId": "1184918",
+        "tvdbId": "",
+        "status": "AVAILABLE",
+        "status4k": "UNKNOWN"
+      },
+      "request": {
+        "request_id": "104",
+        "requestedBy_email": "carol@example.com",
+        "requestedBy_username": "carol",
+        "requestedBy_avatar": "/avatarproxy/carol",
+        "requestedBy_settings_discordId": "",
+        "requestedBy_settings_telegramChatId": ""
+      },
+      "issue": null,
+      "comment": null,
+      "extra": []
+    }
+  }
+]
