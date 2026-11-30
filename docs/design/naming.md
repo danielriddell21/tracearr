@@ -334,3 +334,78 @@ Every pick has `.dev` free. No observability product or vendor by these names tu
 8. **cyclograph**: a tracing instrument for arcs. Everything free. Key conflict: cyclograph.com is live, and the meaning ties only loosely to tracing.
 
 Honorable mention: `occultation` has the best concept but is the longest; `ichnograph` would be strong except for a brand-new Go "trace-driven dependency graph" repo of the same name.
+
+---
+
+# Round 7
+
+New direction from the owner: blended names (portmanteau or compound) built from real words or word-parts, where the whole is not itself a dictionary word. Meaning should relate, literally or loosely, to tracing, trails, stitching events into a story, causality or signals. No "graph". 32 candidates, none of which appear in rounds 1-6.
+
+## Method and caveats
+
+- `.dev`: Google Registry RDAP (`pubapi.registry.google/rdap/domain/<n>.dev`), 404 = free. `.io`: Identity Digital RDAP, 404 = free. Both are registry lookups, so "Free" here is stronger than the "no response" in earlier rounds, but a name can still be a premium or reserved name at the registrar.
+- npm, PyPI, crates.io: HTTP 404 = free. Docker Hub: `hub.docker.com/v2/users/<n>/` 404 = free.
+- GitHub: `gh api search/users?q=<n>+in:login` for an exact login (user or org), and `search/repositories?q=<n>+in:name` for the repo-name hit count. Search is fuzzy, so the repo count includes near matches.
+- Web search was shallow (two queries over the likely picks): no observability product found under any of them. Closest hits were `traceweave`, `TraceWeave` and `traceweaver` (separate tracing tools), which matter for `weavetrace` and any "trace"+"weave" name. This is not a trademark search; run USPTO/EUIPO class 9/42 before adopting.
+- Nothing was committed or registered. Domain and registry availability can change between this check and registration.
+
+## Candidates
+
+| Name | Blend / meaning | Letters | `.dev` | `.io` | npm / PyPI / crates | Docker | GitHub login | Repo hits |
+|---|---|---|---|---|---|---|---|---|
+| `trailtale` | trail + tale: the followed path as a story | 9 | Free | Free | Free / Free / Free | Free | user | 57 |
+| `spansaga` | span + saga: a long multi-step story (also the saga workflow pattern) | 8 | Free | Free | Free / Free / Free | Free | none | 0 |
+| `wakeweave` | wake + weave: weave the wakes (trails) events leave behind | 9 | Free | Free | Free / Free / Free | Free | none | 0 |
+| `tracetale` | trace + tale | 9 | Free | Free | Free / Free / Free | Free | none | 4 |
+| `threadtale` | thread + tale: one thread through scattered events as a story | 10 | Free | Free | Free / Free / Free | Free | none | 14 |
+| `causeweave` | cause + weave: weaving causes into a fabric | 10 | Free | Free | Free / Free / Free | Free | none | 1 |
+| `hookweave` | hook + weave: webhooks woven together | 9 | Free | Free | Free / Free / Free | Free | none | 1 |
+| `spanyarn` | span + yarn: a long tale spun from spans | 8 | Free | Free | Free / Free / Free | Free | none | 0 |
+| `yarnspan` | yarn + span | 8 | Free | Free | Free / Free / Free | Free | none | 0 |
+| `weavetrace` | weave + trace | 10 | Free | Free | Free / Free / Free | Free | none | 1 |
+| `wayweave` | way + weave | 8 | Free | Taken | Free / Free / Free | Free | none | 4 |
+| `spanweave` | span + weave | 9 | Free | Free | Free / Taken / Free | Free | none | 5 |
+| `sagaspan` | saga + span | 8 | Free | Free | Free / Free / Free | Free | none | 0 |
+| `pathtale` | path + tale | 8 | Free | Free | Free / Free / Free | Free | none | 3 |
+| `talewake` | tale + wake | 8 | Free | Free | Free / Free / Free | Free | none | 0 |
+| `causeline` | cause + line | 9 | Taken | Free | Free / Taken / Free | Free | org | 3 |
+| `tracecraft` | trace + craft | 10 | Taken | Taken | Free / Taken / Free | Taken | user | 40 |
+| `telltrail` | tell(tale) + trail: a trail that tells | 9 | Free | Free | Free / Free / Free | Free | org | 2 |
+| `trailogue` | trail + dialogue/epilogue | 9 | Free | Free | Free / Free / Free | Free | user | 4 |
+| `spanlore` | span + lore: the accumulated story of spans | 8 | Free | Free | Free / Free / Free | Free | none | 0 |
+| `tracelore` | trace + lore | 9 | Free | Free | Free / Free / Free | Free | org | 5 |
+| `trailore` | trail + lore | 8 | Free | Free | Free / Free / Free | Free | none | 0 |
+| `echotrail` | echo + trail | 9 | Free | Taken | Free / Taken / Free | Free | org | 24 |
+| `beaconweave` | beacon + weave | 11 | Free | Free | Free / Free / Free | Free | none | 1 |
+| `trailstitch` | trail + stitch | 11 | Free | Free | Free / Free / Free | Free | none | 1 |
+| `stitchtale` | stitch + tale: stitching events into a tale | 10 | Free | Free | Free / Free / Free | Free | none | 3 |
+| `spoortale` | spoor + tale | 9 | Free | Free | Free / Free / Free | Free | none | 0 |
+| `wefttrace` | weft + trace | 9 | Free | Free | Free / Free / Free | Free | none | 0 |
+| `eventale` | event + tale | 8 | Free | Free | Free / Free / Free | Free | org | 31 |
+| `sigtrail` | signal + trail | 8 | Taken | Free | Free / Free / Free | Free | user | 2 |
+| `warpspan` | warp + span | 8 | Free | Free | Free / Free / Free | Free | none | 2 |
+| `leadtrail` | lead + trail | 9 | Free | Taken | Free / Free / Free | Free | none | 4 |
+
+Notes on specific rows:
+
+- `trailtale`: GitHub user `TrailTale` and org `TrailTales` exist; repo hits are small travel-journal apps (1-3 stars).
+- `tracelore`: GitHub org `tracelore` exists with a repo `wherefore`, an "AI-powered causal analysis layer for data diffing". Same space, so avoid.
+- `telltrail`: GitHub org `TellTrail` exists (manifesto/docs repo, 0 stars).
+- `weavetrace`: free everywhere, but `traceweave`/`TraceWeave`/`traceweaver` (replayable tracing, an MCP debugger, a trace correlator) are one transposition away. Avoid.
+- `causeline`, `tracecraft`, `sigtrail`, `echotrail`, `wayweave`, `leadtrail`, `spanweave`: at least one of `.dev`, `.io` or PyPI is taken.
+- `trailogue`: a GitHub user and a small iOS app of that name exist.
+
+## Round 7 picks (best 8)
+
+All eight have `.dev`, `.io`, npm, PyPI, crates and Docker free, and no exact GitHub login unless noted.
+
+1. **spansaga** (8): span + saga, a long story told in spans; "saga" is also the long-running-workflow pattern. Zero repo hits. Key conflict: none found; "saga" is generic distributed-systems vocabulary.
+2. **wakeweave** (9): wake + weave, weaving the wakes (trails) events leave behind into one fabric. Zero repo hits. Key conflict: none found; the "weave" family of tracing tools (W&B Weave, traceweave) is adjacent.
+3. **spanlore** (8): span + lore, the accumulated story of spans. Zero repo hits. Key conflict: none found; reads less obviously as "tracing" than the others.
+4. **trailtale** (9): trail + tale, the followed path as a story; reads easily. Key conflict: GitHub user `TrailTale` and org `TrailTales` exist, and several travel-journal apps use the name.
+5. **causeweave** (10): cause + weave, causality stitched into a fabric. One unrelated bio repo ("causeweaver"). Key conflict: none found; longest of the eight.
+6. **trailore** (8): trail + lore. Zero repo hits. Key conflict: could be misread as "trail ore".
+7. **stitchtale** (10): stitch + tale, stitching scattered events into a story. 3 tiny repos (0 stars). Key conflict: sounds like a sewing or craft product.
+8. **threadtale** (10): thread + tale, one thread through scattered events as a story. 14 tiny repo hits (1 star at most). Key conflict: close to a Round 1 rejected `threadline`; sounds like a social or e-commerce app.
+
+Runners-up: `sagaspan`, `talewake`, `spoortale`, `trailstitch` (all free everywhere, zero or near-zero repos, but clunkier). Still worth doing before adopting any pick: register the `.dev`, create the GitHub org, and run a trademark search.
