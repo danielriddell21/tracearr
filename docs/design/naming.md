@@ -487,3 +487,100 @@ Failed a hard filter (examples): `shadow`, `hansel`, `bloodhound`, `gumshoe`, `w
 8. **dominotrail**: one event tips the next; causal chain. All free, zero repos. Longest of the eight and least playful.
 
 Before adopting any of these, register the `.dev`, check the GitHub org name, and run a trademark search (USPTO/EUIPO classes 9 and 42).
+
+---
+
+# Round 9 (themes: Hansel & Gretel, snail, dominoes)
+
+Criteria and method exactly as Round 8: hard = `<name>.dev` free (Google RDAP 404) + Docker Hub user and org free (404) + no devtools/observability product clash; soft = GitHub repo-name hits (`gh api search/repositories`, name match, by stars), npm. About 370 candidates were probed (single real words first, then blends); every row below passed both hard filters. Names from rounds 1-8 (e.g. `crumbtrace`, `crumbtale`, `snailspan`, `dominotrail`, `pebblepath`) are excluded. Two shallow web searches on the finalists found no devtools/observability product under any of them (not a trademark search). Checked 2026-11-30.
+
+Single real words in these themes almost all fail again (`.dev` registered and/or Docker taken): breadcrumb, pebble, gingerbread, woodcutter, theseus, ariadne, snail, slug, slime, shell, spiral, nautilus, escargot, domino, tumble, topple, cascade, ripple, knock-on. Real-word survivors are noted per theme. Note for the domino theme: Domino Data Lab is an ML/data platform and HCL Domino is an app server, so `domino*` names carry a mild product-adjacency risk that `tumble*`/`topple*` do not.
+
+## Theme 1: Hansel & Gretel (breadcrumbs, pebbles, thread home)
+
+Story angle: breadcrumbs were eaten by birds (unreliable trail); the white pebbles survived and led the children home (a trail you can replay). Ariadne's clew/thread and Tom Thumb's pebbles are cousins.
+
+| Name | Story | npm | Repos | Notes |
+|---|---|---|---|---|
+| `pebbletrace` | White pebbles that led them home, plus trace | Free | 0 | Cleanest; reliability story |
+| `whitepebbles` | Same, plural: the stones that did not get eaten | Free | 0 | Less tool-like, two words glued |
+| `crumbwake` | Crumb trail plus wake (what a moving thing leaves behind) | Free | 0 | Playful, slight "wake" ambiguity |
+| `pebbletrail` | Pebbles plus trail | Free | 2 (3 stars) | Near-clash with Pebble watch vibe |
+| `pebbleway` | Pebbles plus way | Free | 0 | Bland |
+| `pebbleline` | Pebbles plus line | Free | 0 | Bland |
+| `pebblewise` | Pebble plus -wise (path-wise) | Free | 1 (0) | Reads oddly |
+| `crumbway` | Crumb plus way | Free | 0 | Weak |
+| `crumbspan` | Crumb plus OTel span | Free | 0 | Clunky |
+| `crumbhome` | The trail home | Free | 0 | Soft |
+| `breadtrail` | Bread trail | Free | 2 (2) | Sounds like a bakery |
+| `clewline` | Ariadne's clew (ball of thread) plus line | Free | 2 (0, Clewline org) | Obscure word |
+| `clewspan` | Clew plus span | Free | 0 | Obscure |
+| `waythread` | Ariadne's thread, way to get out | Free | 1 (0) | Clean |
+| `hearthward` | Real word-ish: toward the hearth, i.e. home | Free | 17 (1 star) | Pretty, but doesn't say tracing |
+| `homestones` | Pebbles that lead home | Free | 1 (0) | Reads like a real-estate term |
+| `oventrail` | The witch's oven at the end of the trail | Free | 0 | Dark joke |
+| `threadhome` | Thread leads home | Free | 40 (0) | Noisy |
+| `gingertrace` | Gingerbread plus trace | Free | 1 (0) | Reads as the spice |
+
+## Theme 2: Snail (slow journeys that leave a trail)
+
+| Name | Story | npm | Repos | Notes |
+|---|---|---|---|---|
+| `slimetrace` | The slime trail a snail leaves behind plus trace | Free | 0 | Punchy, playful, no namesakes |
+| `snailtracks` | Snail plus tracks; plural | Free | 0 | Clear; plural slightly awkward as a CLI |
+| `dawdletrace` | To dawdle (take hours or days) plus trace | Free | 0 | Playful, 11 letters |
+| `slugtrace` | Slug trail plus trace | Free | 0 | Short, slightly unpleasant |
+| `slowtrace` | Slow plus trace | Free | 7 (0) | Obvious; tiny namesakes |
+| `slowtrail` | Slow plus trail | Free | 2 (0) | Clean |
+| `slowspan` | Slow plus span | Free | 2 (0) | Clean |
+| `slowwake` | Slow plus wake | Free | 2 (0) | Soft |
+| `snailwake` | Snail plus wake | Free | 0 | Soft |
+| `snailpath` | Snail plus path | Free | 5 (3) | Fine |
+| `slimespan` | Slime plus span | Free | 3 (0, SlimeSpan org) | Minor org namesake |
+| `shellspan` | Shell plus span | Free | 2 (1) | Reads as "shell script" |
+| `spiraltrail` | Nautilus spiral plus trail | Free | 2 (0) | Bland |
+| `crawltrace` | Crawl plus trace | Free | 0 | Suggests web crawling |
+| `whorled` | Real word: spiral-shaped, as a snail shell | Free | 3 (0) | Doesn't say tracing; sounds like "world" |
+| `dawdling` | Real word: moving slowly | Free | 9 (1) | Doesn't say tracing |
+| `operculum` | Real word: the door a snail closes on its shell | Taken | 2 (0) | Obscure |
+
+## Theme 3: Dominoes (causal chains)
+
+| Name | Story | npm | Repos | Notes |
+|---|---|---|---|---|
+| `tumbletrace` | One thing tumbles into the next, plus trace | Free | 0 | Clean, playful |
+| `toppletrace` | Topple plus trace | Free | 0 | Clean |
+| `toppling` | Real word: the act of falling over in sequence | Free | 1361 (15 stars, robotics toys) | Single word, but noisy search |
+| `tumbletrail` | Tumble plus trail | Free | 0 | Clean |
+| `tumblethread` | Tumble plus thread | Free | 0 | Long |
+| `tumblespan` | Tumble plus span | Free | 0 | Clean |
+| `knockontrace` | Knock-on effect plus trace | Free | 0 | Awkward to say |
+| `cascadetrace` | Cascade plus trace | Free | 2 (0) | Generic |
+| `rippletrace` | Ripple plus trace | Free | 8 (1) | Generic |
+| `dominotrace` | Domino plus trace | Free | 13 (0, DominoTrace org) | Domino Data Lab adjacency |
+| `dominospan` | Domino plus span | Free | 0 | Domino Data Lab adjacency |
+| `dominowake` | Domino plus wake | Free | 0 | Domino Data Lab adjacency |
+| `firstdomino` | The first domino to fall | Free | 2 (3) | Domino Data Lab adjacency |
+| `rubetrace` | Rube Goldberg plus trace | Free | 0 | Cryptic |
+| `clacktrace` | The clack of falling tiles plus trace | Free | 0 | Cute, odd |
+| `tiptrace` | Tipping point plus trace | Free | 7 (1) | Reads as "tip" |
+| `slowripple` | Slow ripple | Free | 1 (43 stars) | Prominent repo, avoid |
+
+## Round 9 best 9
+
+Hansel & Gretel
+1. **pebbletrace**: white pebbles that led the children home, plus trace. All hard filters pass, npm free, 0 repos.
+2. **whitepebbles**: same story, plural. All pass, npm free, 0 repos; less tool-like.
+3. **crumbwake**: breadcrumb trail plus wake. All pass, npm free, 0 repos; "wake" slightly ambiguous.
+
+Snail
+1. **slimetrace**: the slime trail left by a slow traveller. All pass, npm free, 0 repos.
+2. **snailtracks**: snail tracks; all pass, npm free, 0 repos; plural.
+3. **dawdletrace**: dawdling (hours to days) plus trace. All pass, npm free, 0 repos; longer.
+
+Dominoes
+1. **tumbletrace**: each event tumbles into the next. All pass, npm free, 0 repos.
+2. **toppletrace**: same idea. All pass, npm free, 0 repos.
+3. **toppling**: single real word. All pass, npm free; noisy repo search (1361 hits, top 15 stars, unrelated).
+
+Before adopting any of these, register the `.dev`, check the GitHub org name, and run a trademark search (USPTO/EUIPO classes 9 and 42).
