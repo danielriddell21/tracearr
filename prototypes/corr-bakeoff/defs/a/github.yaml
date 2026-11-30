@@ -1,0 +1,78 @@
+# Generic GitHub flow: no media vocabulary. PR trace (keyed by repo#PR, and by every SHA it learns),
+# deploy trace (keyed by run id / sha), linked to the PR by merge-commit SHA.
+workflows:
+  - name: pull_request
+    instance_keys: [vcs.change, vcs.sha]
+    root:
+      name: "pull_request #{vcs.change.id}"
+      kind: SERVER
+      attrs: [vcs.repository.url.full, vcs.provider.name, vcs.change.id, vcs.change.state, vcs.change.title, vcs.ref.head.name, vcs.ref.head.revision, vcs.ref.base.name]
+    spans:
+      ci:
+        name: "{cicd.pipeline.name}"
+        kind: INTERNAL
+        by: [cicd.check_suite]        # check_suite and workflow_run events share it
+        attrs: [cicd.pipeline.name, cicd.pipeline.run.id, cicd.pipeline.run.url.full, cicd.pipeline.result, vcs.ref.head.revision]
+    states: [open, merged]
+    transitions:
+      - {on: [github.pull_request.opened, github.pull_request.reopened], start: true, to: open}
+      - {on: [github.pull_request.synchronize, github.pull_request.edited, github.pull_request.ready_for_review], to: open}  # learn new SHAs
+      - on: github.pull_request.closed
+        when: {vcs.change.state: merged}
+        do: [{close_root: true, set: [vcs.change.state]}]
+      - on: github.pull_request.closed
+        when: {vcs.change.state: "!merged"}
+        do: [{close_root: true, status: unset, set: [vcs.change.state]}]
+      - on: github.workflow_run.requested
+        when: {github.workflow_run.event: pull_request}
+        early: park
+        do: [{open: ci}]
+      - on: github.workflow_run.in_progress
+        when: {github.workflow_run.event: pull_request}
+        do: [{event: {role: ci, name: run.in_progress}}]
+      - on: github.check_suite.completed
+        early: park
+        do: [{event: {role: ci, name: check_suite.completed, attrs: [github.check_suite.conclusion]}}]
+      - on: github.workflow_run.completed
+        when: {github.workflow_run.event: pull_request}
+        do:
+          - {close: ci, status: ok, if: {attrs: {cicd.pipeline.result: success}}}
+          - {close: ci, status: error, error_type: ci.failed, if: {attrs: {cicd.pipeline.result: "!success"}}}
+
+  - name: deploy
+    instance_keys: [cicd.run, vcs.sha]
+    link_on_start:
+      - {workflow: pull_request, key: vcs.sha, attrs_from: [vcs.ref.head.revision]}
+    root:
+      name: "{cicd.pipeline.name}"
+      kind: SERVER
+      attrs: [cicd.pipeline.name, cicd.pipeline.run.id, cicd.pipeline.run.url.full, vcs.ref.head.revision, cicd.pipeline.result]
+    spans:
+      deployment:
+        name: "deploy {deployment.environment.name}"
+        kind: INTERNAL
+        by: [deployment.id]
+        attrs: [deployment.environment.name, deployment.id, deployment.status]
+    states: [running]
+    transitions:
+      - on: github.workflow_run.requested
+        when: {github.workflow_run.event: "!pull_request"}
+        start: true
+        to: running
+      - on: github.deployment.created
+        early: park
+        do: [{open: deployment}]
+      - on: github.deployment_status.created
+        when: {deployment.status: in_progress}
+        do: [{event: {role: deployment, name: deployment_status.in_progress}}]
+      - on: github.deployment_status.created
+        when: {deployment.status: succeeded}
+        do: [{close: deployment, status: ok}]
+      - on: github.deployment_status.created
+        when: {deployment.status: failed}
+        do: [{close: deployment, status: error, error_type: deployment.failed}]
+      - on: github.workflow_run.completed
+        when: {github.workflow_run.event: "!pull_request"}
+        do:
+          - {close_root: true, status: ok, set: [cicd.pipeline.result], if: {attrs: {cicd.pipeline.result: success}}}
+          - {close_root: true, status: error, error_type: pipeline.failed, set: [cicd.pipeline.result], if: {attrs: {cicd.pipeline.result: "!success"}}}

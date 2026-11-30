@@ -1,0 +1,84 @@
+# *arr correlation model: Overseerr request -> Radarr/Sonarr grab -> SAB/NZBGet download -> import -> available.
+# One instance = one trace = one (media, attempt).
+# Author-chosen execution-unique keys (D20): one trace per (series, season), not per series.
+derive:
+  - {key: media.season, from_key: media.episode, regex: '^S(\d+)E', trim_left: "0"}
+  - {key: media.season, from_attr: media.seasons, split: ",", trim_left: "0"}
+workflows:
+  - name: media
+    # Any one of these finds the instance; every value an event carries is learned (bound) to it.
+    instance_keys: [download.id, request.id, "media.type+media.tmdb", "media.type+media.tvdb+media.season"]
+    alias_keys: [media.imdb]
+    attempt:                      # a new grab for a CLOSED instance of the same media = next attempt, linked
+      keys: ["media.type+media.tmdb", "media.type+media.tvdb+media.season"]
+      attr: media.attempt
+      link_attrs: {media.attempt_reason: new_attempt}        # D19: neutral until an import confirms the upgrade
+      root_attrs: {media.attempt_reason: new_attempt}
+      retry_attrs: {media.attempt_reason: previous_attempt_failed}
+    idle_timeout: 14d
+    park_ttl: 1h
+    closed_retention: 90d
+    root:
+      name: media.request
+      kind: SERVER
+      attrs: [media.type, media.title, media.tmdb_id, media.tvdb_id, media.imdb_id, media.request_id, media.requested_by, media.source, media.seasons]
+    spans:
+      grab:
+        name: "{source}.grab"
+        kind: CLIENT
+        by: [download.id]
+        children: media.episode       # season-pack fan-out: closes only when every listed episode is imported
+        settle: 10m                   # keep open for late evidence (queue poll) before export
+        attrs: [media.indexer, media.release_title, media.release_group, media.quality, media.size_bytes, media.download_client, media.download_client_id, media.protocol, media.custom_format_score, media.episodes]
+      download:
+        name: download.transfer
+        kind: CLIENT
+        by: [download.id]
+        attrs: [media.download_client_id, media.category, download.bytes_downloaded, nzbget.nzbid]
+        settle: 10m
+      import:
+        name: "{source}.import"
+        kind: INTERNAL
+        by: [media.episode]
+        attrs: [media.import_path, media.file_size_bytes, media.codec, media.resolution, media.import_quality, media.is_upgrade, media.season_number, media.episode_number]
+    states: [requested, approved, grabbed, downloading, downloaded, imported]
+    transitions:
+      - {on: overseerr.media.pending, start: true, to: requested}
+      - on: overseerr.media.approved
+        start: true
+        to: approved
+        do: [{event: {role: root, name: request.approved}}]
+      - {on: overseerr.media.auto_approved, start: true, to: approved}   # no root event (expected.json: none); original corr-a added request.auto_approved
+      - on: [radarr.grab, sonarr.grab]
+        start: true
+        to: grabbed
+        do: [{open: grab}]
+      - on: ["*.download.queued"]
+        early: park                   # SAB callback can beat the Grab webhook
+        to: downloading
+        do: [{open: download}]
+      - on: ["*.download.done"]
+        early: park
+        when: {download.status: completed}
+        to: downloaded
+        do: [{close: download, status: ok}]
+      - on: ["*.download.done"]
+        early: park
+        when: {download.status: failed}
+        do:
+          - {close: download, status: error, error_type: download.failed}
+          - {close: grab, status: error, error_type: download.failed}
+      - on: [radarr.download, sonarr.download]
+        to: imported
+        do:
+          - {span: import, status: ok, start_from: [download.end, grab.start]}
+          - if: {attrs: {media.is_upgrade: "true"}}
+            confirm_attempt:
+              root_attrs: {media.upgrade_reason: quality_upgrade, media.attempt_reason: quality_upgrade}
+              link_attrs: {media.upgrade_reason: quality_upgrade, media.attempt_reason: quality_upgrade}
+          - {close: grab, status: ok}
+          - if: {started_by: [radarr.*, sonarr.*], role_closed: grab}   # no Overseerr request: import ends the root
+            close_root: true
+      - {on: overseerr.media.available, do: [{close_root: true}]}
+      - on: ["*.queue.issue"]
+        do: [{event: {role: grab, name: queue.issue, attrs: [queue.status, queue.tracked_state, queue.message]}}]

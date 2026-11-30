@@ -1,0 +1,21 @@
+# D13 authoring probe: a non-media pack written from scratch (order -> payment -> shipment -> delivered).
+rules:
+  - on: shop.order.created
+    workflow: &order ["order:{order.id}"]
+    ops:
+      - {do: root.open, name: "order {attr:order.id}", kind: server, attrs: [order.id, order.total]}
+      - {do: alias, key: order.id}
+      - {do: phase.open, role: payment, key: order.id, name: payment, kind: internal}
+  - on: shop.order.paid
+    workflow: *order
+    ops: [{do: phase.close, role: payment, key: order.id, name: payment, kind: internal, attrs: [payment.method]}]
+  - on: shop.shipment.created              # carries order.id and shipment.id: teach the alias
+    workflow: *order
+    ops:
+      - {do: alias, key: shipment.id}
+      - {do: phase.open, role: shipment, key: shipment.id, name: shipment, kind: internal, attrs: [carrier]}
+  - on: shop.shipment.delivered            # carries only shipment.id
+    via: shipment.id
+    ops:
+      - {do: phase.close, role: shipment, key: shipment.id, name: shipment, kind: internal}
+      - {do: root.close, name: "order {attr:order.id}", kind: server, require_closed: shipment, key: shipment.id}

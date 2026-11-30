@@ -1,0 +1,47 @@
+# GitHub pack (no media vocabulary). PR trace keyed repo+PR with a sha alias; push-triggered
+# deploy run is a stateless root keyed (repo, run, attempt) linked to the PR by merge sha.
+rules:
+  - on: github.pull_request.opened
+    workflow: &pr ["pr:{vcs.repo}:{vcs.change}"]
+    ops:
+      - {do: root.open, origin: github, attrs: [vcs.provider.name, vcs.repository.url.full, vcs.change.id, vcs.change.title, vcs.ref.head.name, vcs.ref.head.revision, vcs.ref.base.name]}
+      - {do: alias, key: vcs.sha}
+  - on: github.pull_request.merged
+    workflow: *pr
+    ops:
+      - {do: alias, key: vcs.merge_sha, as: vcs.sha}
+      - {do: root.close, name: "pull_request #{vcs.change}", kind: server, attrs: [vcs.change.state]}
+  - on: github.workflow_run.requested
+    has: [vcs.change]
+    workflow: *pr
+    ops:
+      - &ci {do: phase.open, role: ci, key: cicd.check_suite, name: "{attr:cicd.pipeline.name}", kind: internal, attrs: &ci_attrs [cicd.pipeline.name, cicd.pipeline.run.id, cicd.pipeline.run.url.full, vcs.ref.head.revision]}
+  - on: github.workflow_run.in_progress
+    has: [vcs.change]
+    workflow: *pr
+    ops: [{do: phase.event, role: ci, key: cicd.check_suite, event: run.in_progress}]
+  - on: github.check_suite.completed        # carries only repo + head sha + suite id: the sha alias finds the PR trace
+    via: vcs.sha
+    ops: [{do: phase.event, role: ci, key: cicd.check_suite, event: check_suite.completed}]
+  - on: github.workflow_run.completed
+    has: [vcs.change]
+    workflow: *pr
+    ops: [{do: phase.close, role: ci, key: cicd.check_suite, name: "{attr:cicd.pipeline.name}", kind: internal, attrs: [cicd.pipeline.result, cicd.pipeline.name, cicd.pipeline.run.id, cicd.pipeline.run.url.full, vcs.ref.head.revision]}]
+  - on: github.workflow_run.completed
+    lacks: [vcs.change]
+    static_attempt: true
+    workflow: &run ["run:{vcs.repo}:{cicd.run}"]
+    ops:
+      - {do: span.complete, role: root, name: "{attr:cicd.pipeline.name}", kind: server, start_attr: _start, link_via: vcs.sha, link_attrs: [vcs.ref.head.revision], attrs: [cicd.pipeline.result, cicd.pipeline.name, cicd.pipeline.run.id, cicd.pipeline.run.url.full, vcs.ref.head.revision]}
+  - on: github.deployment.created
+    static_attempt: true
+    workflow: *run
+    ops: [{do: phase.open, role: deployment, key: deployment.id, name: "deploy {attr:deployment.environment.name}", kind: internal, attrs: [deployment.environment.name, deployment.id]}]
+  - on: github.deployment_status.in_progress
+    static_attempt: true
+    workflow: *run
+    ops: [{do: phase.event, role: deployment, key: deployment.id, event: deployment_status.in_progress}]
+  - on: github.deployment_status.success
+    static_attempt: true
+    workflow: *run
+    ops: [{do: phase.close, role: deployment, key: deployment.id, name: "deploy {attr:deployment.environment.name}", kind: internal, attrs: [deployment.environment.name, deployment.id, deployment.status]}]

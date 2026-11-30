@@ -1,0 +1,14 @@
+# D13 authoring probe: a non-media pack written from scratch (order -> payment -> shipment -> delivered).
+workflows:
+  - name: order
+    instance_keys: [order.id, shipment.id]       # delivered carries only shipment.id; it is learned when the shipment is created
+    root: {name: "order {order.id}", kind: SERVER, attrs: [order.id, order.total]}
+    spans:
+      payment:  {name: payment,  kind: INTERNAL, attrs: [payment.method]}
+      shipment: {name: shipment, kind: INTERNAL, by: [shipment.id], attrs: [carrier]}
+    states: [created, paid, shipped, delivered]
+    transitions:
+      - {on: shop.order.created,      start: true, to: created,   do: [{open: payment}]}
+      - {on: shop.order.paid,         to: paid,                   do: [{close: payment, status: ok}]}
+      - {on: shop.shipment.created,   to: shipped,                do: [{open: shipment}]}
+      - {on: shop.shipment.delivered, to: delivered, early: park, do: [{close: shipment, status: ok}, {close_root: true}]}

@@ -1,0 +1,78 @@
+# Model C rules, *arr pack. One rule = one event type; ops say which span opens/closes and which
+# alias to write. Workflow identity = the first workflow key template that fully expands.
+# Author-chosen execution-unique keys (D20): one trace per (series, season), not per series.
+derive:
+  - {key: media.season, from_key: media.episode, regex: '^S(\d+)E', trim_left: "0"}
+  - {key: media.season, from_attr: media.seasons, split: ",", trim_left: "0"}
+rules:
+  - on: [overseerr.request.pending, overseerr.request.auto_approved]
+    workflow: &media ["movie:{media.tmdb}", "tv:{media.tvdb}:s{media.season}"]
+    ops:
+      - &root_open {do: root.open, name: media.request, kind: server, new_attempt: {media.attempt_reason: new_attempt}, attrs: &root_attrs [media.type, media.tmdb_id, media.tvdb_id, media.title, media.imdb_id, media.request_id, media.requested_by, media.seasons]}
+  - on: overseerr.request.approved
+    workflow: *media
+    ops: [*root_open, {do: root.event, event: request.approved}]   # approved-first: opens if pending was missed
+  - on: overseerr.request.available
+    workflow: *media
+    ops:
+      - {do: root.close, name: media.request, kind: server, if_origin: [overseerr], attempt_attr: media.attempt, origin_attr: media.source}
+
+  - on: [radarr.grab, sonarr.grab]
+    has: [download.id]
+    workflow: *media
+    ops:
+      - {do: root.open, name: media.request, kind: server, new_attempt: {media.attempt_reason: new_attempt}, attrs: *root_attrs}
+      - {do: alias, key: download.id}
+      - do: phase.open
+        role: grab
+        scope: attempt
+        key: download.id
+        name: "{source}.grab"
+        kind: client
+        items: media.episode
+        attrs: [media.indexer, media.release_title, media.release_group, media.quality, media.size_bytes, media.download_client, media.download_client_id, media.protocol, media.custom_format_score, media.episodes]
+
+  - on: radarr.import
+    has: [download.id]
+    via: download.id
+    workflow: *media
+    ops:
+      - &import
+        do: span.instant
+        role: import
+        scope: attempt
+        key: download.id                     # sonarr uses "download.id,media.episode": one span per episode
+        name: "{source}.import"
+        kind: internal
+        start_key: download.id
+        start_from: [download.end, grab.start]
+        attrs: [media.import_path, media.file_size_bytes, media.codec, media.season_number, media.episode_number, media.is_upgrade]
+      - &item_done {do: phase.item_done, role: grab, scope: attempt, key: download.id, items: media.episode}
+      - &confirm {do: root.confirm, if_attr: media.upgrade_reason, set: {media.upgrade_reason: quality_upgrade, media.attempt_reason: quality_upgrade}, link_set: {media.upgrade_reason: quality_upgrade, media.attempt_reason: quality_upgrade}}
+      - &close_import {do: root.close, name: media.request, kind: server, if_origin: [radarr, sonarr], require_closed: grab, scope: attempt, key: download.id, attempt_attr: media.attempt, origin_attr: media.source}
+
+  - on: sonarr.import
+    has: [download.id]
+    via: download.id
+    workflow: *media
+    ops:
+      - {<<: *import, key: "download.id,media.episode"}
+      - *item_done
+      - *confirm
+      - *close_import
+
+  - on: ["*.download.queued"]
+    has: [download.id]
+    via: download.id
+    ops:
+      - {do: phase.open, role: download, scope: attempt, key: download.id, name: download.transfer, kind: client, attrs: &dl [media.download_client_id, media.category, download.bytes_downloaded]}
+  - on: ["*.download.done"]
+    has: [download.id]
+    via: download.id
+    ops:
+      - {do: phase.close, role: download, scope: attempt, key: download.id, name: download.transfer, kind: client, attrs: *dl}
+      - {do: phase.close, role: grab, scope: attempt, key: download.id, only_if_error: true, name: "{source}.grab", kind: client}
+  - on: ["radarr.queue.issue", "sonarr.queue.issue"]
+    has: [download.id]
+    ops:
+      - {do: phase.event, role: grab, scope: attempt, key: download.id, event: queue.issue, attrs: [queue.status, queue.tracked_state]}
