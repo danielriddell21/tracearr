@@ -40,3 +40,60 @@ Date checked: 2026-11-30. Goal: short, pronounceable, lowercase-binary-safe name
 5. **hooktrace**: kept only as a fallback if the owner insists on "trace" in the name. It has two direct webhook-observability namesakes, so it is the weakest of the five. If the owner dislikes it, the next-best by clearance is `nexil` (coined, but domains are taken).
 
 Note: no candidate cleared Docker Hub, pkg.go.dev or .dev/.io by a positive check. Before choosing, verify the top pick by registering the domain, the GitHub org, and `docker pull <name>`.
+
+---
+
+# Round 2
+
+Round 1's shortlist (hookspan, longspan, threadline, orrery, hooktrace) was rejected by the owner. These 20 candidates are all new. Same method and caveats as above. Additionally, Docker Hub `library/<name>` returned 404 for every candidate (no official image of that name); that says nothing about user namespaces. "No response" on a domain means the sandbox could not connect, so it is probably unregistered but unconfirmed. Two web searches (one for the compounds, one for the metaphor words) found no observability product under any of these names.
+
+## Style 1: coined/invented words
+
+| Name | Meaning | Conflicts found | Verdict |
+|---|---|---|---|
+| `orvyn` | Invented, two syllables | [halsten-dev/orvyn](https://github.com/halsten-dev/orvyn) (Go, BubbleTea component toolkit, 3 stars), OrvynAI (21 stars). npm taken, PyPI free. orvyn.com live; .dev/.io no response | Acceptable, but a Go namesake exists |
+| `kuvia` | Invented | kuvia/drive_rss (15 stars), jpallari/kuvia. npm taken, PyPI free. kuvia.dev and .com live, .io redirects | Poor, domains gone ("kuvia" is also Finnish for "pictures") |
+| `tessaro` | Invented, from tessera (tile) | Only tiny repos (tessaro-os, a Rust kiosk OS, 1 star; surname repos). npm and PyPI free. tessaro.com live; .dev returns 525 (host exists), .io no response | Good, but .dev is held and it is a surname |
+| `brivo` | Invented | Brivo is an established access-control company (brivo.com, with SDK repos). npm and PyPI free; .dev/.io/.com all live | Avoid, existing trademark |
+| `nuvex` | Invented | nuvexport, nuvex-ui (small). npm taken, PyPI free. nuvex.io and .com live | Poor |
+| `vyrne` | Invented, from "wyrd"/"vyrn" | Only 0-1 star lookalikes (vyrnexa, vyrnex). npm and PyPI free. .dev/.io no response; vyrne.com live | Good, cleanest coined name |
+| `spoolr` | Spool (thread) + -r | Small unrelated repos (spoolr, a Raspberry Pi vending framework, 1 star). npm and PyPI free. spoolr.dev live, .io returns 503; .com no response | Acceptable, but "spooler" misreads |
+
+## Style 2: real-word metaphors
+
+| Name | Metaphor | Conflicts found | Verdict |
+|---|---|---|---|
+| `astrolabe` | Astronomy/navigation instrument for locating position in time | [dcf21/astrolabe](https://github.com/dcf21/astrolabe) (73 stars), stuplum/astrolabe, ML repo (157 stars). npm and PyPI taken. .dev/.io no response; .com live | Acceptable, long to type |
+| `tideline` | Nautical: the line events leave behind as the tide moves | [tidepool-org/tideline](https://github.com/tidepool-org/tideline) (41 stars, data viz), Qua-Drant/Tideline, an AI-memory repo (42 stars). npm and PyPI taken. .dev/.io no response; .com live | Acceptable |
+| `bobbin` | Weaving: spool holding the thread | [bobbin-rs/bobbin-cli](https://github.com/bobbin-rs/bobbin-cli) (115 stars), radiatoryang/bobbin (194 stars). npm and PyPI taken. .dev/.io/.com no response | Poor, taken on registries and dev-tool namesakes |
+| `sleuth` | Detective | Crowded: sleuthkit (3.2k stars, forensics), tpope/vim-sleuth (2k stars), and Spring Cloud Sleuth, a distributed-tracing library, which is a direct clash in this space. npm and PyPI taken | Avoid |
+| `ostinato` | Music: a phrase repeated persistently across a piece | [pstavirs/ostinato](https://github.com/pstavirs/ostinato) (773 stars, packet/traffic generator; a network tool, so adjacent). Others tiny. npm and PyPI free. .dev/.io no response; .com live | Good, but the packet generator is a notable namesake |
+| `wayfinder` | Cartography/navigation | [laravel/wayfinder](https://github.com/laravel/wayfinder) (1.9k stars), others. npm and PyPI taken. wayfinder.io and .com live | Avoid |
+| `cadence` | Music: rhythm of events | [cadence-workflow/cadence](https://github.com/cadence-workflow/cadence) (9.6k stars, Uber's workflow engine, same space), onflow/cadence. npm taken | Avoid, direct workflow-engine clash |
+
+## Style 3: short compound/descriptive
+
+| Name | Meaning | Conflicts found | Verdict |
+|---|---|---|---|
+| `causeway` | A raised road of causal links across a gap | [apache/causeway](https://github.com/apache/causeway) (910 stars, Java framework). npm and PyPI taken. causeway.com live; .dev/.io no response | Poor, Apache project namesake |
+| `spanloom` | A loom that weaves spans | Zero GitHub results. npm and PyPI free. .dev/.io/.com all no response | Good, cleanest overall |
+| `tracewright` | One who builds traces | [TenKeyLabs/tracewright](https://github.com/TenKeyLabs/tracewright) (Playwright test agent, 32 stars), smigolsmigol/tracewright. PyPI taken. .io and .com live | Poor, tracing-adjacent namesakes |
+| `hookloom` | Weaves hooks into traces | Mearman/hookloom (Claude Code/Codex hook registry, 0 stars). npm and PyPI free. All three domains no response | Acceptable, "hook" also collides with Claude Code hooks vocabulary |
+| `stitchspan` | Stitches events into spans | One repo, a knitting planner (0 stars). npm and PyPI free. All three domains no response | Good |
+| `eventspan` | Event to span | Only tiny unrelated repos ("eventsPanel"). npm and PyPI free. .com live; .dev/.io no response | Acceptable, generic and easily misread as "events panel" |
+
+## Round 2 shortlist (2 per style)
+
+Coined:
+1. **vyrne**: no notable namesakes (0-1 star lookalikes), npm and PyPI free, .dev/.io unresolved; only .com is in use. Short, five letters, pronounceable ("vurn"), and says nothing about *arr or webhooks.
+2. **tessaro**: npm and PyPI free and only tiny GitHub namesakes. Reads as a nod to tessera (many pieces forming a picture). Weakness: tessaro.dev returns 525 so it is held, and it is also a surname.
+
+Metaphor:
+3. **ostinato**: a persistently repeated phrase maps neatly to long-running recurring workflows; npm and PyPI free, .dev/.io unresolved. Key conflict: pstavirs/ostinato (773 stars) is a network packet generator, adjacent to the proxy-tap use case.
+4. **tideline**: nautical, with the trace as the line left as the tide of events moves. Only small namesakes, and .dev/.io unresolved. Key conflict: npm and PyPI are both taken, and tidepool-org/tideline (41 stars) is a data-viz library.
+
+Compound:
+5. **spanloom**: weaves spans from events. Zero collisions on every check: no GitHub results, npm and PyPI free, all three domains unresolved. 
+6. **stitchspan**: explicit about correlation (stitching) and spans. Only a 0-star knitting planner as a namesake; npm and PyPI free; all domains unresolved. Weakness: longer and a bit literal.
+
+Before choosing, register the domain and GitHub org and run `docker pull <name>`, then do a trademark search; none of these has had a positive availability check.
