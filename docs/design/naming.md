@@ -763,3 +763,94 @@ Failed a hard filter: `spellwright`, `tidewright` (.dev registered; tidewright a
 Runners-up: `wayspell`, `lastwright`, `threadwend`, `tidefare`, `slodspell`. No finalist has any repo hit with stars; none has an npm package.
 
 Before adopting any, register the `.dev`, check the GitHub org name, and run a trademark search (USPTO/EUIPO classes 9 and 42).
+
+---
+
+# Round 12 (modern Latinate & English)
+
+Owner direction: modern-feeling names. No archaic Old English/Norse, no obscure Greek compounds, no "-trace" mashups, no "graph". Four styles, 12 candidates each. Method as Round 8: hard = `<name>.dev` free (Google RDAP 404) + Docker Hub user and org free (404) + no devtools/observability product clash; soft = GitHub repo-name hits (`gh api search/repositories`, name match; count, top hit, stars) and npm. Checked 2026-11-30. About 540 names were probed (about 400 failed the hard filters, mostly `.dev` registered or Docker taken: nexus, iter, cause, consequence, cascade, lineage, provenance, trajectory, sequence, annal, follower, pervade, sequela, seriatim, cascadia, domino-style words, etc.). Names from rounds 1-11 are excluded. Web searches (one per finalist group) found no devtools/observability product under any finalist name (results were generic observability listicles or unrelated near-names); not a trademark search. Every row passes both hard filters. npm is free unless marked.
+
+Style note: real-word survivors are rare, so styles 1 and 3 lean on inflected or rarely-used forms (`ensues`, `lineally`, `causeways`) and are weaker brands than styles 2 and 4. Meaning guide: sequor = follow, causa = cause, via/pervius = way/passable, cursus = course, gradus = step, tractus = drawing out, peregrinus = traveller, ambulare = walk, postea = afterwards.
+
+## Style 1: Latin word used as English
+
+| Name | Meaning | Repos |
+|---|---|---|
+| `ensues` | English verb from Latin sequi: "follows as a result"; the product's job in one word | 40 (Ensues.Security, 2 stars) |
+| `ambulant` | Walking about, moving from place to place (medical/legal English) | 208 (cwi-dis/ambulant 4 stars; mostly Spanish-language "ambulante") |
+| `peregrinus` | Pilgrim, wanderer: a long journey over days | 69 (0 to 2 stars) |
+| `postea` | "Afterwards": what happened next | 169 (Postea/CppRaytracer 2 stars; postease noise) |
+| `viatic` | Of the road/journey (cf. viaticum, provisions for the road) | 509 (Spanish "viaticos" noise, 2 stars) |
+| `exinde` | "From there, thence": cause to effect | not probed, low |
+| `subinde` | "Repeatedly, one after another" | not probed, low |
+| `consequens` | "Following, consequent" | not probed, low |
+| `secutus` | "Having followed" (cf. sequitur) | not probed, low |
+| `trahere` | "To draw, drag along" (root of trace/tract) | not probed, low |
+| `indagator` | "Tracker, one who hunts a trail" (cf. indagate) | not probed, low |
+| `currens` | "Running, flowing" | not probed, low |
+
+## Style 2: Modern Latinate brand coinage
+
+| Name | Roots / meaning | Repos |
+|---|---|---|
+| `causera` | causa + -era: the cause-er, maker of causal chains | 17 (railskipl/causera 1 star) |
+| `pervia` | pervius, "passable, open way through" | 8 (PerViamInvenire 15 stars, a Minecraft mod, different spelling) |
+| `sequo` | sequor, "I follow" | 1,539 but all "Sequoia" prefix hits (Sequoia-X 8.9k stars); the exact name is clear, though confusable with Sequoia |
+| `causent` | causa + -ent (cf. sequent, agent) | 13 (causent 1 star; causentra 3 stars) |
+| `cursera` | cursus + -era: course-er | 630, but "Coursera"/curseradio noise (curseradio 203 stars); near-clash with Coursera, avoid |
+| `gradera` | gradus + -era: step by step | not probed |
+| `tractio` | tractio, "drawing along" | not probed |
+| `causio` | causa + -io | not probed |
+| `chronera` | chronos + -era: time-er (Greek root, familiar) | not probed |
+| `semitera` | semita, "footpath" + -era | not probed |
+| `causara` | causa + -ara, variant of causera | not probed |
+| `viatis` | via, "road" + -is | not probed |
+
+## Style 3: Modern English word with Latin root (or light variant)
+
+Plain words (consequence, trajectory, provenance, lineage, cascade, sequence, succession, nexus, aftermath) all fail: `.dev` registered and/or Docker taken. Only variants survive.
+
+| Name | Meaning | npm | Repos |
+|---|---|---|---|
+| `itinerate` | Verb form of itinerary: to travel a route | Free | 25 (Itinerate 2 stars) |
+| `causeways` | Raised paths across wet ground: connecting causes to effects | Free | 11 (nestauk/mapping-career-causeways 27 stars) |
+| `lineally` | In direct line of descent (lineage, adverb) | Free | 1 (0 stars) |
+| `throughlines` | The one narrative line through a story | Free | 11 (0 stars) |
+| `procession` | Things following in order | Taken | 187 (4 stars, noise) |
+| `successions` | One event after another | Free | 28 (1 star) |
+| `journeyed` | A journey completed | Free | not probed |
+| `sequels` | Each event a sequel to the last | Free | not probed |
+| `trajectoria` | Trajectory with a brand ending | Free | not probed |
+| `provenancer` | One who tracks provenance | Free | not probed |
+| `thenceforward` | From that point onward | Free | not probed; 13 letters |
+| `throughway` | Way through | Free | not probed |
+
+## Style 4: Fused modern English words
+
+| Name | Idea | npm | Repos |
+|---|---|---|---|
+| `pathfold` | A path folded into one view; stitched story | Free | 9 (kiharalab/PathFold 13 stars, protein folding) |
+| `storythread` | One story threaded through events | Free | 10 (StorythreadStudio 9 stars) |
+| `crumbfold` | Breadcrumbs gathered into one fold | Free | 0 |
+| `causefold` | Cause chains folded into a single story | Free | 0 |
+| `cluefold` | Clues folded together (cf. cluestring) | Free | 0 |
+| `pathweave` | Paths woven together | Free | 133 (PathWeaver 127 and 63 stars, FRC/SillyTavern tools); avoid |
+| `chainfold` | A causal chain folded into one record | Free | not probed |
+| `threadfold` | Thread folded (hard filters also clear) | Free | not probed |
+| `stitchpath` | Stitching events along a path | Free | not probed |
+| `hopchain` | Hop by hop chain | Free | not probed |
+| `beadchain` | Beads on a string (cf. Hansel and Gretel pebbles) | Free | not probed |
+| `slowfold` | Slow plus fold: long-running | Free | not probed |
+
+## Round 12 best 8 (2 per style)
+
+1. Style 1, **ensues**: Latin sequi through English: "what follows". `.dev`, Docker user and org free, npm free. Soft: 40 repos, top hit 2 stars. Reads as a verb, so sentences like "ensues run" are awkward; minor.
+2. Style 1, **peregrinus**: the wanderer/pilgrim, a long journey. All free, npm free. Soft: 69 repos, 0 to 2 stars. Long (10) and a bit formal. (`ambulant` is the runner-up: all free, 208 repos, 4 stars; less ownable.)
+3. Style 2, **causera**: Latin causa with -era; meaning guessable. All free, npm free. Soft: 17 repos, top 1 star. Web search: nothing under this name (only Causr/Causia/Causaly near-names, which are different products).
+4. Style 2, **pervia**: Latin "passable, a way through". All free, npm free. Soft: 8 repos; PerViamInvenire (15 stars, a mod, different name). Web search: nothing.
+5. Style 3, **itinerate**: modern English word with Latin root (iter = journey), verb "to travel a route". All free, npm free. Soft: 25 repos, 2 stars. Web search: only generic itinerary software.
+6. Style 3, **causeways**: causes linked to effects by raised paths. All free, npm free. Soft: 11 repos, top 27 stars (nestauk research mapping, unrelated). Web search: CausewayOne traffic software (different spelling, unrelated sector). Plural is awkward as a CLI.
+7. Style 4, **crumbfold**: Hansel and Gretel crumbs folded into one story. All free, npm free, zero repos. Web search: nothing.
+8. Style 4, **causefold** (or **pathfold**): causes folded into one record. All free, npm free, zero repos; web search found nothing. `pathfold` is the plainer alternative (9 repos, top 13 stars, protein folding, unrelated). Foldkit devtools exists but is a different name.
+
+Overall view: `causera` and `crumbfold` are the best mix of modern feel, meaning, and clean soft checks; `ensues` is the most distinctive single word. Before adopting any, register the `.dev`, check the GitHub org name, and run a trademark search (USPTO/EUIPO classes 9 and 42).
