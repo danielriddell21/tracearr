@@ -854,3 +854,260 @@ Plain words (consequence, trajectory, provenance, lineage, cascade, sequence, su
 8. Style 4, **causefold** (or **pathfold**): causes folded into one record. All free, npm free, zero repos; web search found nothing. `pathfold` is the plainer alternative (9 repos, top 13 stars, protein folding, unrelated). Foldkit devtools exists but is a different name.
 
 Overall view: `causera` and `crumbfold` are the best mix of modern feel, meaning, and clean soft checks; `ensues` is the most distinctive single word. Before adopting any, register the `.dev`, check the GitHub org name, and run a trademark search (USPTO/EUIPO classes 9 and 42).
+
+---
+
+# Round 13 (journey)
+
+Owner direction: explore the theme of JOURNEY (voyage, odyssey, passage, pilgrimage, trek, expedition, itinerary, waypoints, milestones, route, transit, travelogue, logbook, passport stamps, journal, wayfinding, departures/arrivals, layover, relay/baton, caravan, nomad, compass, map pins, footsteps, road trip, odometer, ticket stubs, postcards, souvenir, there and back again, homeward, hero's journey, plus Hansel and Gretel, snail and domino flavours). Modern feel; no archaic Old English/Norse, no obscure Greek compounds, no "-trace", no "graph". Styles: Latin as English, modern Latinate coinage, modern English words, fused everyday words.
+
+## Method
+
+Two phases. (1) A brainstorm of 209 names across the sub-themes, probed without pre-filtering (names already in rounds 1-12 were dropped first: hearthward, itinera, logbook, odometer, trailbook, trailtale, wayfinder, wayledger, waypoint, and others). (2) Hard filters as Round 8: `<name>.dev` free (Google Registry RDAP 404), Docker Hub user AND org free (both 404; a 200 or 308 on either counts as taken), no devtools/observability product clash (web search on finalists). Soft: GitHub repo-name hits via `gh api search/repositories` (count, top hit, stars; run on every name that passed the hard filters and on the five Docker/.dev-only near-misses) and npm (registry 404 = free). Checked 2026-11-30. Web searches (4 grouped queries over the finalists) found no observability or devtools product under any of the finalist names; the only same-name items were consumer travel apps (TripStamp iOS app, Transita expat workspace, Odysya/Odys/Odessia travel or startup products). Not a trademark search.
+
+Note: many single real words (voyage, odyssey, milestone, journal, souvenir, passport, postcard, wander, roundtrip, layover and more) are taken on `.dev` and/or Docker. Survivors are mostly fused or lightly coined forms. Repo counts are noisy for short or common-substring names (journa matches GitJournal, departa matches Spanish repos).
+
+## Full brainstorm with filter status
+
+| Name | Sub-theme | Status | .dev | Docker | npm | GitHub repos (soft) |
+|---|---|---|---|---|---|---|
+| `caminar` | walk (Spanish/Latin camino) | PASS | free | free | free | 207 (XxpichoclesxX/caminar-herido, 2 stars) |
+| `caravanly` | caravan | PASS | free | free | free | 0 |
+| `cardpost` | postcards | PASS | free | free | free | 18 (Luminousail/CardPoster, 2 stars) |
+| `compasa` | compass | PASS | free | free | free | 29 (CompaSat/CompaSat, 1 stars) |
+| `departa` | departures | PASS | free | free | free | 3006 (mgaitan/departamentos_argentina, 64 stars) |
+| `farebook` | ticket stubs | PASS | free | free | free | 16 (roglau/faREbook, 0 stars) |
+| `farestub` | ticket stubs | PASS | free | free | free | 0 |
+| `footlog` | footsteps+log | PASS | free | free | free | 23 (Daron976/Footlog, 2 stars) |
+| `footsteps` | footsteps | PASS | free | free | free | 461 (Wattenberger/footsteps-vscode, 301 stars) |
+| `heroway` | hero's journey | PASS | free | free | free | 119 (herowaybrasil/heroway-js4gamers, 11 stars) |
+| `homewards` | homeward | PASS | free | free | free | 11 (homewards/homewards.github.io, 0 stars) |
+| `hopbook` | hops | PASS | free | free | free | 4 (e-luck/hopbook-chapter7-sample, 1 stars) |
+| `hopmark` | hops | PASS | free | free | free | 5 (Renaaa189/Hopmark, 1 stars) |
+| `journa` | journal | PASS | free | free | free | 123269 (GitJournal/GitJournal, 4253 stars) |
+| `journeo` | journey | PASS | free | free | free | 56 (PetrVorlos35/Journeo, 2 stars) |
+| `journeyline` | journey | PASS | free | free | free | 7 (collins100/journeyline, 0 stars) |
+| `journeywise` | journey | PASS | free | free | free | 18 (cherryontech/JourneyWise, 1 stars) |
+| `lapbook` | journey words | PASS | free | free | free | 72 (MorningAppLabs/LapBook, 2 stars) |
+| `laybook` | layover | PASS | free | free | free | 1 (Harshiniinturii-u/Ansible-pLaybooks, 0 stars) |
+| `layby` | layover | PASS | free | free | free | 38 (gonnabeafreeman/Layby, 75 stars) |
+| `laymark` | layover | PASS | free | free | free | 3 (lucent-mc/laymark, 0 stars) |
+| `legline` | footsteps | PASS | free | free | free | 0 |
+| `leglog` | footsteps+log | PASS | free | free | free | 3 (legnoh/leglog, 1 stars) |
+| `logleaf` | journey words | PASS | free | free | free | 5 (txoxu/LogLeaf, 0 stars) |
+| `logtrek` | trek | PASS | free | free | taken | 1 (TenforwardAB/logtrek, 1 stars) |
+| `milemark` | milestones | PASS | free | free | free | 66 (anon-public/MileMark, 1 stars) |
+| `mileposts` | milestones | PASS | free | free | free | 5 (taoeffect/mileposts, 11 stars) |
+| `milestamp` | milestones+stamp | PASS | free | free | free | 3 (vramprasad/milestamp, 0 stars) |
+| `odomo` | odometer | PASS | free | free | free | 71 (enzo-mourany/Odomo, 2 stars) |
+| `odyssa` | odyssey (coinage) | PASS | free | free | free | 25 (Jyok1m/odyssai-core, 1 stars) |
+| `odyssy` | odyssey | PASS | free | free | free | 61 (odyssy-automaton/pocket-moloch, 22 stars) |
+| `passagen` | passage | PASS | free | free | free | 1032 (GabrielRF/PromoPassagens, 5 stars) |
+| `passagio` | passage (Italian) | PASS | free | free | free | 5 (silviaarnoldi/passagio, 0 stars) |
+| `passtamp` | passport stamps | PASS | free | free | free | 0 |
+| `pathbook` | path+book | PASS | free | free | free | 20 (ha0924/PathBook, 3 stars) |
+| `pathlog` | path+log | PASS | free | free | free | 54 (eugenpirogoff/pathlogger, 59 stars) |
+| `pathstamp` | passport stamps | PASS | free | free | free | 0 |
+| `paxtrip` | road trip | PASS | free | free | free | 3 (paxtrip/financial_advisor, 0 stars) |
+| `pinpath` | map pins | PASS | free | free | free | 17 (SyNUM-lab/PinPath, 9 stars) |
+| `postcarda` | postcards | PASS | free | free | free | 149 (thaliproject/postcardapp, 22 stars) |
+| `postmarks` | postcards | PASS | free | free | free | 18 (ckolderup/postmarks, 547 stars) |
+| `slowpost` | snail | PASS | free | free | taken | 21 (robennals/slowpost, 3 stars) |
+| `sojourna` | sojourn | PASS | free | free | free | 9 (sojournalists/sojournal, 0 stars) |
+| `stampbook` | passport stamps | PASS | free | free | free | 32 (ducdat0507/stampbook-ext, 5 stars) |
+| `stampcard` | passport stamps | PASS | free | free | free | 62 (AbmMultimedia/BA-StampCard, 1 stars) |
+| `stampline` | passport stamps | PASS | free | free | free | 1 (Technaturally/stamplines, 0 stars) |
+| `stopby` | layover | PASS | free | free | free | 19 (rmredder/StopBy, 2 stars) |
+| `stubbook` | ticket stubs | PASS | free | free | free | 2 (brandon-lai/stubbook, 0 stars) |
+| `stubtrail` | ticket stubs | PASS | free | free | free | 0 |
+| `thereback` | there and back | PASS | free | free | free | 0 |
+| `ticketstub` | ticket stubs | PASS | free | free | free | 6 (drkwjhnsn/TicketStub, 0 stars) |
+| `trailog` | journey words | PASS | free | free | free | 19 (YingCeci/Trailogy, 3 stars) |
+| `transita` | transit | PASS | free | free | free | 463 (Katalyst6/CSL.TransitAddonMod, 41 stars) |
+| `transitly` | transit | PASS | free | free | free | 15 (neels22/Transitly, 1 stars) |
+| `trekfile` | trek | PASS | free | free | free | 1 (johnoneill-tech/TrekFiles, 0 stars) |
+| `trekr` | trek | PASS | free | free | free | 208 (twostraws/Trekr, 58 stars) |
+| `trekthread` | trek | PASS | free | free | free | 0 |
+| `trekway` | trek | PASS | free | free | free | 5 (ghorela3ishan/trekway, 0 stars) |
+| `tripcard` | road trip | PASS | free | free | free | 42 (Sijie-Yang/TripCard, 72 stars) |
+| `tripkeep` | road trip | PASS | free | free | free | 15 (zgfpeter/tripkeep, 1 stars) |
+| `tripledger` | road trip | PASS | free | free | free | 77 (sahilwaradkar/tripledger, 1 stars) |
+| `tripmeter` | odometer | PASS | free | free | free | 31 (WouterDX/TripMeter, 1 stars) |
+| `tripnote` | road trip | PASS | free | free | free | 83 (chirag412vijayvergiya/TRIPNOTE, 4 stars) |
+| `tripsheet` | road trip | PASS | free | free | free | 47 (ranjithstar256/Tripsheet, 1 stars) |
+| `tripstamp` | passport stamps | PASS | free | free | free | 5 (96-chu/tripstamp, 0 stars) |
+| `tripthread` | road trip | PASS | free | free | free | 10 (matthewkada/TripThread, 0 stars) |
+| `tripwell` | road trip | PASS | free | free | free | 20 (OzodbekShodiboyev/TripWell, 2 stars) |
+| `tripwork` | road trip | PASS | free | free | free | 15 (helping-ai-workflow/tripwork, 4 stars) |
+| `viatik` | Latin traveller | PASS | free | free | free | 41 (JoseaSosa24/viatikgu, 1 stars) |
+| `viatora` | Latin traveller | PASS | free | free | free | 16 (axtrough/Viatora, 1 stars) |
+| `voyagelog` | voyage+log | PASS | free | free | free | 15 (ronitbhatia/voyagelog, 0 stars) |
+| `vyaj` | voyage (coinage) | PASS | free | free | free | 23 (anima-regem/Vyajan, 4 stars) |
+| `wayly` | wayfinding | PASS | free | free | free | 34 (waylyrics/waylyrics, 274 stars) |
+| `waynote` | wayfinding | PASS | free | free | free | 16 (mryll/waynote, 20 stars) |
+| `wayposts` | waypoints | PASS | free | free | free | 1 (marcioecom/wayposts, 0 stars) |
+| `waystamp` | passport stamps | PASS | free | free | free |  |
+| `wayticket` | tickets | PASS | free | free | free | 1 (tatanaerko927-commits/WayTicket, 0 stars) |
+| `batonpass` | relay | FAIL .dev only | taken | free | free | 15 (wuest/batonpass, 4 stars) |
+| `footfall` | footsteps | FAIL .dev only | taken | free | taken |  |
+| `journo` | journal | FAIL .dev only | taken | free | taken |  |
+| `milepost` | milestones | FAIL .dev only | taken | free | taken |  |
+| `odysse` | odyssey | FAIL .dev only | taken | free | free |  |
+| `passmark` | passport stamps | FAIL .dev only | taken | free | taken |  |
+| `pinroute` | map pins | FAIL .dev only | taken | free | taken |  |
+| `polaris` | compass | FAIL .dev only | taken | free | taken |  |
+| `postmark` | postcards | FAIL .dev only | taken | free | taken |  |
+| `questbook` | hero's journey | FAIL .dev only | taken | free | taken |  |
+| `relaya` | relay | FAIL .dev only | taken | free | free |  |
+| `snailpost` | snail | FAIL .dev only | taken | free | free | 2 (cyzeng29/snailpost, 0 stars) |
+| `stepbook` | journey words | FAIL .dev only | taken | free | free |  |
+| `stopover` | layover | FAIL .dev only | taken | free | free |  |
+| `tollgate` | journey words | FAIL .dev only | taken | free | taken |  |
+| `trailmark` | journey words | FAIL .dev only | taken | free | taken |  |
+| `tramp` | wander | FAIL .dev only | taken | free | taken |  |
+| `travelog` | travelogue | FAIL .dev only | taken | free | taken |  |
+| `traversa` | route | FAIL .dev only | taken | free | free |  |
+| `trekly` | trek | FAIL .dev only | taken | free | free |  |
+| `voyage` | voyage | FAIL .dev only | taken | free | taken |  |
+| `voyagr` | voyage | FAIL .dev only | taken | free | free |  |
+| `voyara` | voyage (coinage) | FAIL .dev only | taken | free | free |  |
+| `wayfile` | wayfinding | FAIL .dev only | taken | free | taken |  |
+| `wayfold` | wayfinding | FAIL .dev only | taken | free | free |  |
+| `ambula` | wander (Latin) | FAIL Docker only | free | taken | taken |  |
+| `backhome` | homeward | FAIL Docker only | free | taken | free |  |
+| `caravan` | caravan | FAIL Docker only | free | taken | taken |  |
+| `expedita` | expedition | FAIL Docker only | free | taken | free |  |
+| `footpath` | footsteps | FAIL Docker only | free | taken | free |  |
+| `footprints` | footsteps | FAIL Docker only | free | taken | taken |  |
+| `homebound` | homeward | FAIL Docker only | free | taken | free |  |
+| `iteris` | itinerary (Latin iter) | FAIL Docker only | free | taken | free |  |
+| `journeyer` | journey | FAIL Docker only | free | taken | free |  |
+| `mappin` | map pins | FAIL Docker only | free | taken | free |  |
+| `mileage` | odometer | FAIL Docker only | free | taken | taken |  |
+| `passagier` | passage | FAIL Docker only | free | taken | free |  |
+| `passaje` | passage | FAIL Docker only | free | taken | free |  |
+| `peregra` | pilgrimage | FAIL Docker only | free | taken | free |  |
+| `pilgrima` | pilgrimage | FAIL Docker only | free | taken | free |  |
+| `redita` | return | FAIL Docker only | free | taken | free |  |
+| `reditus` | return (Latin) | FAIL Docker only | free | taken | free |  |
+| `souvenir` | souvenir | FAIL Docker only | free | taken | taken | 1777 (GuerillaStudio/souvenir, 21 stars) |
+| `tourist` | travel | FAIL Docker only | free | taken | taken |  |
+| `transito` | transit | FAIL Docker only | free | taken | taken |  |
+| `trekka` | trek | FAIL Docker only | free | taken | free |  |
+| `trekmark` | trek | FAIL Docker only | free | taken | free |  |
+| `tripwise` | road trip | FAIL Docker only | free | taken | free |  |
+| `vyage` | voyage (coinage) | FAIL Docker only | free | taken | free | 6 (Quantumben/vyage, 0 stars) |
+| `wayhome` | homeward | FAIL Docker only | free | taken | free | 133 (wayhome25 site, 55 stars) |
+| `ambit` | wander | FAIL both | taken | taken | taken |  |
+| `arrival` | arrivals | FAIL both | taken | taken | taken |  |
+| `arrivo` | arrivals | FAIL both | taken | taken | free |  |
+| `baton` | relay | FAIL both | taken | taken | taken |  |
+| `batona` | relay | FAIL both | taken | taken | free |  |
+| `camino` | pilgrimage | FAIL both | taken | taken | taken |  |
+| `caravana` | caravan | FAIL both | taken | taken | free |  |
+| `caravela` | caravan | FAIL both | taken | taken | free |  |
+| `compas` | compass | FAIL both | taken | taken | taken |  |
+| `compasso` | compass | FAIL both | taken | taken | taken |  |
+| `epos` | journey words | FAIL both | taken | taken | taken |  |
+| `expedia` | expedition | FAIL both | taken | taken | taken |  |
+| `gadabout` | wander | FAIL both | taken | taken | free |  |
+| `handoff` | relay | FAIL both | taken | taken | taken |  |
+| `handover` | relay | FAIL both | taken | taken | taken |  |
+| `homeward` | homeward | FAIL both | taken | taken | taken |  |
+| `homeway` | homeward | FAIL both | taken | taken | free |  |
+| `itera` | itinerary | FAIL both | taken | taken | taken |  |
+| `itero` | itinerary | FAIL both | taken | taken | taken |  |
+| `iterum` | itinerary (Latin) | FAIL both | taken | taken | taken |  |
+| `itinerant` | itinerary | FAIL both | taken | taken | taken |  |
+| `journal` | journal | FAIL both | taken | taken | taken |  |
+| `journeyman` | journey | FAIL both | taken | taken | taken |  |
+| `journi` | journey | FAIL both | taken | taken | taken |  |
+| `lading` | journey words | FAIL both | taken | taken | taken |  |
+| `layover` | layover | FAIL both | taken | taken | taken |  |
+| `longhaul` | journey words | FAIL both | taken | taken | free |  |
+| `manifesto` | journey words | FAIL both | taken | taken | taken |  |
+| `meander` | wander | FAIL both | taken | taken | taken |  |
+| `milestone` | milestones | FAIL both | taken | taken | taken |  |
+| `monomyth` | hero's journey | FAIL both | taken | taken | free |  |
+| `nomada` | nomad | FAIL both | taken | taken | taken |  |
+| `nomadic` | nomad | FAIL both | taken | taken | taken |  |
+| `nostos` | journey words | FAIL both | taken | taken | taken |  |
+| `passport` | passport stamps | FAIL both | taken | taken | taken |  |
+| `pathfinder` | wayfinding | FAIL both | taken | taken | taken |  |
+| `peregrin` | journey words | FAIL both | taken | taken | free |  |
+| `peregrine` | pilgrimage | FAIL both | taken | taken | taken |  |
+| `postcard` | postcards | FAIL both | taken | taken | taken |  |
+| `questline` | hero's journey | FAIL both | taken | taken | taken |  |
+| `questlog` | hero's journey | FAIL both | taken | taken | free |  |
+| `ramble` | wander | FAIL both | taken | taken | taken |  |
+| `rambler` | wander | FAIL both | taken | taken | taken |  |
+| `redux` | journey words | FAIL both | taken | taken | taken |  |
+| `roadtrip` | road trip | FAIL both | taken | taken | taken |  |
+| `roamer` | wander | FAIL both | taken | taken | taken |  |
+| `roamly` | wander | FAIL both | taken | taken | taken |  |
+| `roundtrip` | road trip | FAIL both | taken | taken | taken |  |
+| `routa` | route | FAIL both | taken | taken | taken |  |
+| `routine` | route | FAIL both | taken | taken | taken |  |
+| `safar` | journey (Arabic) | FAIL both | taken | taken | free |  |
+| `safara` | journey (Arabic) | FAIL both | taken | taken | free |  |
+| `saunter` | wander | FAIL both | taken | taken | taken |  |
+| `sherpa` | trek | FAIL both | taken | taken | taken |  |
+| `snailmail` | snail | FAIL both | taken | taken | taken |  |
+| `sojourn` | sojourn | FAIL both | taken | taken | taken |  |
+| `stepwise` | journey words | FAIL both | taken | taken | taken |  |
+| `trailhead` | journey words | FAIL both | taken | taken | taken |  |
+| `travelogue` | travelogue | FAIL both | taken | taken | taken |  |
+| `traverse` | route | FAIL both | taken | taken | taken |  |
+| `tripa` | road trip | FAIL both | taken | taken | taken |  |
+| `tripline` | road trip | FAIL both | taken | taken | taken |  |
+| `tripster` | road trip | FAIL both | taken | taken | free |  |
+| `vagabond` | wander | FAIL both | taken | taken | taken |  |
+| `viae` | Latin way | FAIL both | taken | taken | taken |  |
+| `viator` | Latin traveller | FAIL both | taken | taken | taken |  |
+| `voyager` | voyage | FAIL both | taken | taken | taken |  |
+| `voyant` | voyage | FAIL both | taken | taken | taken |  |
+| `voyo` | journey words | FAIL both | taken | taken | taken |  |
+| `wander` | wander | FAIL both | taken | taken | taken |  |
+| `wanderly` | wander | FAIL both | taken | taken | free |  |
+| `wayfare` | wayfinding | FAIL both | taken | taken | taken |  |
+| `wayfarer` | wayfinding | FAIL both | taken | taken | taken |  |
+| `wayline` | wayfinding | FAIL both | taken | taken | taken |  |
+| `waylog` | journey words | FAIL both | taken | taken | free |  |
+| `waymark` | waypoints | FAIL both | taken | taken | taken |  |
+| `wayo` | wayfinding | FAIL both | taken | taken | taken |  |
+| `wayra` | wayfinding | FAIL both | taken | taken | free |  |
+| `waystation` | layover | FAIL both | taken | taken | free |  |
+| `waystone` | waypoints | FAIL both | taken | taken | taken |  |
+| `wayward` | wayfinding | FAIL both | taken | taken | taken |  |
+| `yatra` | journey (Sanskrit) | FAIL both | taken | taken | taken |  |
+
+Status key: PASS = `.dev` free and Docker user and org free. "FAIL .dev only" = Docker free but `.dev` registered. "FAIL Docker only" = `.dev` free but a Docker user or org exists. GitHub column is blank for names that failed a hard filter unless shown in the near-miss list below, and for `waystamp` (passed late, not searched; npm free).
+
+## Round 13 best 8 (all pass both hard filters; npm free for all)
+
+1. **odyssa**: coined from odyssey (Vercel/Prisma shape, 6 letters): the long way home, every run an odyssey. Soft: 25 repos, top 1 star (odyssai-core). Web search: nothing under this name (Odysya, Odys, Odessia are different products).
+2. **passagio**: Italian "passage" used as a brand: a request passing through many places. 8 letters, easy to say. Soft: 5 repos, top 0 stars. Web search: no software product found.
+3. **caminar**: Spanish "to walk" (Latin camino/caminus): the walk, the Camino pilgrimage. 7 letters. Soft: 207 repos but all Spanish-language noise, top 2 stars. Web search: nothing.
+4. **tripmeter**: the resettable trip counter on a dashboard (odometer family); each trace starts, counts, ends. Fused everyday words, 9 letters. Soft: 31 repos, top 1 star (TripMeter). Web search: nothing.
+5. **pathstamp**: the passport stamp at every waypoint along one request's path. 9 letters. Soft: zero repos. Web search: nothing under this name (TripStamp, a travel iOS app, is a near-name; `tripstamp` itself also passes hard filters).
+6. **hopmark**: a mark at each hop of the journey. 7 letters, short and punchy. Soft: 5 repos, top 1 star. Web search: nothing.
+7. **layby**: the road-side pull-in where a long journey pauses, which is what a workflow waiting days does. 5 letters, real English word. Soft: 38 repos, top 75 stars (gonnabeafreeman/Layby, unrelated); "layby" is also a UK/AU retail term for layaway. Web search: nothing devtools-related.
+8. **stampbook**: the passport you collect stamps in; a trace is the stamped book of one journey. 9 letters. Soft: 32 repos, top 5 stars (ducdat0507/stampbook-ext). Web search: travel and stamp-collecting apps only.
+
+Runners-up that also pass: `transita` (transit, 7; 463 repos, top 41 stars, a mod), `compasa`, `viatora` (Latin traveller), `sojourna`, `farestub`, `ticketstub`, `tripnote`, `waynote` (top 20 stars), `pinpath` (9 stars), `homewards`, `journeo`, `milestamp` (0 repos), `stubtrail` (0 repos), `trekthread` (0 repos).
+
+Weak despite passing: `journa` (GitJournal, 4k stars, noise), `footsteps` (a 301-star VS Code extension), `postmarks` (547-star Glitch app), `wayly` (waylyrics, 274 stars).
+
+## Best 5 that fail only `.dev` or Docker (worth a variant?)
+
+| Name | Story | Fails | Soft |
+|---|---|---|---|
+| `snailpost` | Snail mail: the slow letter that arrives days later, the long-running workflow | `.dev` taken (Docker free, npm free) | 2 repos, 0 stars; nicest story, playful |
+| `batonpass` | Relay baton handed from system to system | `.dev` taken (Docker free, npm free) | 15 repos, top 4 stars |
+| `vyage` | Voyage, Vercel-style respelling (5 letters) | Docker taken (`.dev` free, npm free) | 6 repos, 0 stars; a variant like `vyage.app` or a Docker org `getvyage` would be needed |
+| `souvenir` | The keepsake of a journey: the trace you take home | Docker user and org taken (`.dev` free; npm taken) | 1,777 repos, top 21 stars; real word, may be a dormant Docker account worth checking |
+| `wayhome` | Hansel and Gretel's way home | Docker taken (`.dev` free, npm free) | 133 repos, top 55 stars (a personal site) |
+
+Other near-misses: Docker free but `.dev` taken: `voyage` (also Voyage AI is a real devtools-adjacent company, so avoid), `voyara`, `voyagr`, `relaya`, `stopover`, `travelog`, `polaris` (Shopify Polaris clash), `postmark` (email API clash), `questbook`, `tollgate`, `wayfold`, `stepbook`. `.dev` free but Docker taken: `mileage`, `footpath`, `journeyer`, `iteris`, `passaje`, `tripwise`, `trekmark`, `expedita`, `tourist`.
+
+Before adopting any, register the `.dev`, check the GitHub org name, and run a trademark search (USPTO/EUIPO classes 9 and 42).
