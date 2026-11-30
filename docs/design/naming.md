@@ -97,3 +97,67 @@ Compound:
 6. **stitchspan**: explicit about correlation (stitching) and spans. Only a 0-star knitting planner as a namesake; npm and PyPI free; all domains unresolved. Weakness: longer and a bit literal.
 
 Before choosing, register the domain and GitHub org and run `docker pull <name>`, then do a trademark search; none of these has had a positive availability check.
+
+---
+
+# Round 3
+
+Owner feedback: vyrne and tessaro are contenders, and a `.dev` primary domain is acceptable. This round (1) deep-checks those two and (2) proposes 16 new soft, pronounceable coined words (5-8 letters).
+
+## Extra methods
+
+- `.dev` status: queried the Google Registry RDAP service (`pubapi.registry.google/rdap/domain/<name>.dev`). HTTP 404 means not registered; 200 means registered (and gives registrar and dates). This is much stronger evidence than the HTTP checks in earlier rounds, though a registered-but-held name is still possible only if the registry shows it, and RDAP says 200 for those too. `.io` was checked the same way via Identity Digital RDAP (less reliable).
+- GitHub: `gh api search/users` (exact-login match) and `search/repositories`. Direct profile pages and `users/<name>` are blocked here; a user/org found in search could have zero public repos.
+- Docker Hub: `hub.docker.com/v2/users/<name>/` and `/orgs/<name>/`. A 200 on either (308 on the other) means the namespace exists; 404 on both means free.
+- npm, PyPI and crates.io existence by registry API (404 = free).
+- Web search for companies and trademarks is shallow (Justia and general search); it is not a legal clearance search.
+
+## Deep check: vyrne and tessaro
+
+| Check | vyrne | tessaro |
+|---|---|---|
+| `.dev` | **Not registered** (RDAP 404), no DNS, no HTTP response | **Registered 2026-10-24** via Porkbun, expires 2031, behind Cloudflare, serving HTTP 525 (origin not working). Recent 5-year registration; either someone building something or a speculator. Not available |
+| `.io` | Not registered (RDAP 404) | Registered |
+| `.com` | Registered; redirects to a `/lander` parking page (domain-for-sale style) | Registered and serving a real site (Google Analytics present) |
+| GitHub | An Organization named `vyrne` already exists (found by login search; no public repos visible to search, so it is probably empty/squatted). Other repos are lookalikes: Vyrnexa (AI assistant, 1 star), vyrnex, vyrnexis user | A user `tessaro` exists, plus tessaroto. Repos are surname-based (PedroTessaro profile, AspNetCoreStore, 1-2 stars) and [alhafoudh/tessaro-os](https://github.com/alhafoudh/tessaro-os) (Rust kiosk OS, 1 star) |
+| Docker Hub | Free (user and org 404) | Namespace taken (a user `tessaro` exists) |
+| npm / PyPI / crates.io | All free | All free |
+| Companies/trademarks | Web search found no company or product called exactly "Vyrne". Near misses only: VARYN (Varyn Inc, online games), VYVYRSE (game software), WYRN (itch.io RPG), Myrne (RPG developer). Games-sector marks, no observability overlap seen | No company found by exact name in this search; nearest marks are TESORA (Tesora, Inc., database software, a different spelling, but software class and similar sound), TESSELLA, TESSERON. Tessaro is an Italian (Veneto) surname with real people and small businesses |
+| Pronunciation/meaning | "VURN" or "VEER-nay"; ambiguous. No meaning in English. Looks like "Vyrnwy" (Welsh lake) and resembles Old English/Norse-flavoured words ("wyrn", "vyrn"). Not known to be rude or negative in other major languages, but unverified by a native speaker | "tess-AH-ro"; very close to Italian/Spanish/Portuguese "tesoro" (treasure), so it sounds like "treasure" to Romance-language speakers (positive, but a loose association with hoarding, not tracing). Italian surname, so personal-name collisions are certain |
+| CLI ergonomics | `vyrne`: 5 letters, no shell-special characters, unambiguous. Unusual `y` makes typing from memory slightly error-prone | `tessaro`: 7 letters, easy to type, but easy to misspell as "tesaro"/"tessero" |
+
+Verdicts:
+- **vyrne**: the stronger of the two. The only real blockers are the existing (apparently empty) `vyrne` GitHub organization and the parked .com; .dev, .io, Docker, npm, PyPI and crates are all free. The GitHub org would have to be contacted or an alternative org name used (e.g. `vyrne-dev`).
+- **tessaro**: weaker. Its `.dev` was registered a month ago by someone else, the Docker namespace and the GitHub user are taken, and the sound-alike TESORA software trademark is a risk in the same class. Only worth pursuing if the owner is willing to use another TLD or buy the domain.
+
+## New coined candidates
+
+"Free" in the .dev column means RDAP reported not registered. "Docker" is whether the namespace is free.
+
+| Name | .dev | Docker | npm/PyPI/crates | GitHub and other conflicts | Verdict |
+|---|---|---|---|---|---|
+| `merivo` | Free | Free | Free/free/free | No exact user; only lookalikes (Merivoin, "Merivo landing" repos, 0 stars). 11 repo-name hits. .io registered | Best overall: all primary handles free |
+| `caldra` | Free | Free | Free/free/free | User `caldra` exists (small account); 2 public repos found. Repos are 0-2 stars (caldracor, caldrazgames). .io also free. Close to "caldera" (volcano crater, and Caldera Linux vendor) | Good |
+| `nolvia` | Free | Taken (user exists) | Free/free/free | User `nolvia` exists, 1 repo, 1 star. Only 3 repo-name hits, so very low noise. .io also free | Good, but Docker and GitHub names need a variant |
+| `esvane` | Free | Taken (user exists) | Free/free/free | User `esvane` exists. Few hits (esvane-g2, a Binance companion, 0 stars). Resembles Spanish "esvane" (to fade/vanish, from desvanecer), nice meaning but Spanish speakers may read it as a verb form | Acceptable |
+| `taluna` | Free | Taken | Free/free/free | User `taluna` exists; 13 small repos (0 stars). Spanish "talud"/"luna" association | Acceptable |
+| `verlyn` | Free | Taken | Free/free/free | User `Verlyn` exists; 97 repo-name hits, mostly a person's repos. It is also a given name | Poor, personal name |
+| `tavira` | Free | Taken | Free/free/free | Tavira is a town in Portugal and the name of a financial services firm; 63 repo hits | Poor, real place and company |
+| `velune` | Registered, live site | Taken | npm taken | .dev has a live site; 119 repo hits | Avoid |
+| `solvane` | Registered, live site | Free | Free/free/free | .dev is live (AWS-hosted). 45 repo hits | Avoid, .dev gone |
+| `mirelo` | Registered | Free | Free/free/free | .dev registered (no HTTP). 47 repo hits | Poor |
+| `kelvane` | Registered | Free | npm taken | .dev registered. Only 6 repo hits | Poor, .dev gone |
+| `aurevo` | Registered | Taken | Free/free/free | 219 repo hits (and a bank/brand name feel) | Avoid |
+| `lumora` | Registered | Taken | npm and crates taken | 2.9k repo hits | Avoid |
+| `ondrel` | Registered, live site | Free | Free/free/free | .dev live (Cloudflare). 9 repo hits | Poor, .dev gone |
+| `aldryn` | Registered | Taken (org) | Free/free/free | Aldryn is an existing Django CMS hosting product (Divio); 160 repo hits | Avoid |
+| `oriven` | Registered, live site | Taken | Free/free/free | .dev live. 18 repo hits | Poor |
+
+## Round 3 picks (best 4 new)
+
+1. **merivo**: the only name with .dev, Docker, npm, PyPI, crates and an exact GitHub login all free. Soft, four sounds, easy to say. .io is already registered, and the meaning is neutral.
+2. **caldra**: .dev, Docker, npm, PyPI, crates and .io all free. The `caldra` GitHub user exists but is minor. It echoes "caldera"/"cauldron", which gives a brewing/melding image. Slight risk of reading as a misspelling of "caldera".
+3. **nolvia**: .dev, .io, npm, PyPI, crates free and almost no repo noise (3 hits). The Docker namespace and the `nolvia` GitHub user are taken, so it would need a variant org name.
+4. **esvane**: .dev and registries free, and the "fade/vanish" meaning is poetic for traces that accumulate then disappear. Docker and GitHub names are taken, and the Spanish verb link may confuse.
+
+Next step before choosing: register the .dev domain and a GitHub org for the front-runners, then do a proper trademark search (USPTO/EUIPO classes 9 and 42).
