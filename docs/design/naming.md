@@ -584,3 +584,93 @@ Dominoes
 3. **toppling**: single real word. All pass, npm free; noisy repo search (1361 hits, top 15 stars, unrelated).
 
 Before adopting any of these, register the `.dev`, check the GitHub org name, and run a trademark search (USPTO/EUIPO classes 9 and 42).
+
+---
+
+# Round 10 (classical compounds)
+
+Owner direction: no "-trace" suffix and no English mashups. The name should be a Latin/Greek-style compound: two classical roots fused with a linking vowel (-o-/-i-), like tele+metron = telemetry. It should read like a real word and its etymology should describe the job: following a trail or thread of causes over time. `graph*` is banned. Hansel and Gretel, snail trail and dominoes are flavour only.
+
+Method as Round 8: hard = `<name>.dev` free (Google RDAP 404) + Docker Hub user and org free (404) + no devtools/observability product clash; soft = GitHub repo-name hits (`gh api search/repositories`, name match; count, top hit, stars) and npm. Checked 2026-11-30. About 75 compounds were probed; 53 are listed. Not a trademark search; product-clash judgement rests on zero or trivial repo hits plus the names being unused coinages (no web search run on each). All rows below are free on `.dev`, Docker user and Docker org, and npm unless marked. Roots: ichnos = track, hodos = way, nema = thread, aitia = cause, chronos = time, dromos = course/running, mitos = warp thread, stibos = trodden path, poros = passage, phoros = bearer, vestigium = footprint, iter = journey, causa = cause, filum = thread, nexus = binding, -fer = bearer, -duct = leading.
+
+## Candidates passing the hard filters
+
+| Name | Etymology (literal meaning) | Real word? | Repos |
+|---|---|---|---|
+| `ichnonema` | ichnos + nema = track-thread | no, but plausible (cf. nematode) | 0 |
+| `hodonema` | hodos + nema = way-thread | no | 0 |
+| `aitionema` | aitia + nema = cause-thread | no | 0 |
+| `mitonema` | mitos + nema = thread-thread (Ariadne's mitos) | no (mitonema is near "mitoneme") | 0 |
+| `stibonema` | stibos + nema = trodden-path thread | no | 0 |
+| `poronema` | poros + nema = passage-thread | no | 0 |
+| `ichnodrome` | ichnos + dromos = track-course (cf. hippodrome) | no | 0 |
+| `aitiodrome` | aitia + dromos = course of causes | no | 0 |
+| `mitodrome` | mitos + dromos = the thread's course (labyrinth) | no | 0 |
+| `chronodrome` | chronos + dromos = time-course | no | 3 (0 stars) |
+| `hododuct` | hodos + duct = way-leading | no | 0 |
+| `ichnoduct` | ichnos + duct = track-leading | no | 0 |
+| `nexiduct` | nexus + duct = binding-leader | no | 0 |
+| `causiduct` | causa + duct = cause-conduit | no | 0 |
+| `tempoduct` | tempus + duct = time-conduit | no | 0 |
+| `iterduct` | iter + duct = journey-conduit | no | 0 |
+| `causiter` | causa + iter = journey of causes | no | 0 |
+| `chronoiter` | chronos + iter = time-journey (Greek/Latin hybrid) | no | 0 |
+| `aitiochron` | aitia + chronos = cause-time | no | 0 |
+| `chronohodos` | chronos + hodos = time-way (11 letters) | no | 0 |
+| `chronoichnos` | chronos + ichnos = time-track (12 letters) | no | 0 |
+| `chronomitos` | chronos + mitos = time-thread (11) | no | 0 |
+| `hodochron` | hodos + chronos = way-through-time | near `hodochrone` (seismology term) | 1 (0 stars, seismic) |
+| `chronema` | chronos + nema = time-thread | no | 1 (0) |
+| `causanema` | causa + nema = cause-thread | no | 0 |
+| `aitioplex` | aitia + plex = cause-braid | no | 0 |
+| `filiplex` | filum + plex = thread-braid | no | 0 |
+| `filohodos` | filum + hodos = thread-way | no | 0 |
+| `hodomitos` | hodos + mitos = way-thread | no | 0 |
+| `nexomitos` | nexus + mitos = binding-thread | no | 0 |
+| `ichnophore` | ichnos + phoros = track-bearer | no | 0 |
+| `hodophore` | hodos + phoros = way-bearer | no | 0 |
+| `nemophore` | nema + phoros = thread-bearer | no | 1 (0) |
+| `aitiophore` | aitia + phoros = cause-bearer | no | 0 |
+| `chronophore` | chronos + phoros = time-bearer | no | 0 |
+| `vestigifer` | vestigium + fer = footprint-bearer | no | 0 |
+| `vestigiductor` | vestigium + ductor = footprint-leader (13) | no | 0 |
+| `itinerifer` | iter/itiner- + fer = journey-bearer (10) | no | 0 |
+| `semitifer` | semita + fer = path-bearer | no | 0 |
+| `nexifer` | nexus + fer = binding-bearer | no | 1 (0) |
+| `tempifer` | tempus + fer = time-bearer | no | 0 |
+| `vestigator` | vestigium + -ator = footprint-seeker (cf. investigator) | yes, obscure | 6 (1 star, skin-vestigator) |
+| `ichnometer` | ichnos + metron = track-measurer | no | 0 |
+| `ichnoscope` | ichnos + skopein = track-viewer | no | 1 (0) |
+| `ichnotome` | ichnos + tome = track-cut | no | 0 |
+| `ichnotaxis` | ichnos + taxis = track-ordering | no | 0 |
+| `hodotaxis` | hodos + taxis = way-ordering | no | 0 |
+| `aitiotaxis` | aitia + taxis = cause-ordering | no | 0 |
+| `hodotrope` | hodos + tropos = way-turning | no | 0 |
+| `aitiotrope` | aitia + tropos = cause-turning | no | 0 |
+| `ichnogony` | ichnos + gonia = track-origin | no | 0 |
+| `aitiogeny` | aitia + -geny = cause-origin | no | 0 |
+| `nematropy` | nema + tropos = thread-turning | no | 0 |
+| `hodonomy` / `ichnonomy` / `aitionomy` | hodos/ichnos/aitia + nomos = law/rule of the way/track/cause | no | 0 |
+| `hodonym` | hodos + onyma = way-name (street name) | yes, obscure linguistics term | 0 |
+| `ichnarch` | ichnos + arche = track-origin/ruler | no | 0 |
+| `ichnolith` | ichnos + lithos = track-stone (fossil footprint) | yes-ish, rare | 1 (0) |
+| `ichnotempo` | ichnos + tempus (hybrid) | no | 0 |
+| `semitar` | semita (path) | near-word, noise | 10 repos (0) |
+| `vestigodrome` | vestigium + dromos (hybrid) | no | 0 |
+| `filonexus`, `causinexus` | filum/causa + nexus | no | 0 |
+| `syndromos`, `synhodos`, `synichnos` | syn- + dromos/hodos/ichnos = together-course/way/track (synhodos ~ "synod") | syndromos obscure | 0-1 (0) |
+
+Failed a hard filter: `chronoplex` and `filometer` and `sequiter` (Docker user taken), `hodochrone` (Docker org), `aitia`, `nemos` (also excluded earlier), `itinera` (.dev and Docker taken), `vestigium` (.dev registered).
+
+## Round 10 best 8
+
+1. **ichnonema**: ichnos (track) + nema (thread) = "track-thread": the trail you can follow as a single thread. Reads like a real biological term. All hard filters pass, npm free, 0 repos. 9 letters; slightly heavy "ich-" start.
+2. **hodonema**: hodos (way) + nema (thread) = "way-thread", Ariadne's thread through the labyrinth of a workflow. Shorter and easier to say than ichnonema. All pass, 0 repos.
+3. **aitionema**: aitia (cause) + nema (thread) = "cause-thread": the thread of causes that connects events. Says correlation and causality most precisely; domino flavour. All pass, 0 repos. Slightly harder to pronounce (ay-tee-o-NEE-ma).
+4. **ichnodrome**: ichnos + dromos = "track-course", patterned on hippodrome/aerodrome, so it reads as a real word and sounds good as a CLI. All pass, 0 repos. 10 letters. Less thread/correlation meaning, more "the place where trails run".
+5. **hodochron**: hodos + chronos = "way through time", directly about long-running journeys. All pass. Soft: close to the seismology term `hodochrone` (one 0-star repo) which blocks only its own Docker org, not this name.
+6. **causiter**: causa + iter = "journey of causes" (Latin both sides, 8 letters, easy to type). All pass, 0 repos. Reads somewhat like "caustic/causeway", which is both a risk and a mnemonic.
+7. **vestigifer**: vestigium + fer = "footprint-bearer": the thing that carries the footprints. Latin throughout; Hansel and Gretel trail flavour. All pass, 0 repos. 10 letters.
+8. **aitiodrome**: aitia + dromos = "course of causes", the domino chain as a track. All pass, 0 repos. 10 letters, harder to spell than ichnodrome.
+
+Runners-up: `ichnophore` (track-bearer), `mitodrome` (the thread's course), `stibonema` (trodden-path thread), `aitiochron` (cause-time), `hodonym` (a real, obscure word).
