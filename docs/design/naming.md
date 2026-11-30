@@ -284,3 +284,53 @@ No observability product or company by the names of the top five turned up in we
 3. **clinometer**: everything free, `.dev` included. Key conflict: BasicAirData/Clinometer (Android app, 47 stars); the slope-measuring meaning is weakly tied to tracing.
 4. **inclinometer**: same as clinometer but longer; everything free. Key conflict: none beyond generality; 199 repo hits.
 5. **tachymeter**: measures rate; `.dev`, `.io`, npm and crates free. Key conflict: jamiealquiza/tachymeter (140-star, active Go timing library), PyPI taken, and Docker and GitHub names taken.
+
+---
+
+# Round 6
+
+Owner feedback: none of round 5 (theodolite out too). Brief: real words or real-word compounds that are a lateral, metaphorical crossover with telemetry/tracing (mythology, archives, biology, forensics, film, cartography, signalling, textiles, astronomy, crafts, Latin/Greek), excluding rounds 1-5. Same checks as round 5: Google Registry RDAP for `.dev`, Identity Digital RDAP for `.io`, npm/PyPI/crates.io, Docker Hub users/orgs, `gh api search` for exact GitHub login and repos, and web search for product clashes. "Free" = 404 / not found. `.com` was probed by HTTP only (200/403 = live, so registered).
+
+## Finding
+
+Of ~60 words probed, the great majority (anansi, mnemosyne, huginn, palimpsest, colophon, marginalia, daybook, stigmergy, mycelium, portolan, rhumb, balise, semaphore, selvedge, parallax, scrivener, periplus, anamnesis, tapestry, tally, fermata, cartouche, errata, quipu, khipu, clew, engram, sillage, pharos, auspex, harbinger, vedette, and so on) have a registered `.dev` and taken npm and PyPI names, so they are out regardless of how well they fit. The genuinely rare, obscure real words are the only ones still free.
+
+## Candidates
+
+All rows below have `.dev` free unless noted. Columns: `.io`, npm/PyPI/crates, Docker, GitHub exact login (and repo-name hits), then clashes.
+
+| Name | Domain | Metaphor | `.io` | npm / PyPI / crates | Docker | GitHub | Clashes | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| `ichnite` | Biology/paleontology | A fossil footprint: a track that survives long after the animal passed | Free | Free x3 | Free | No exact org (user exists, personal); 9 repos | [senny/ichnite](https://github.com/senny/ichnite) (Ruby structured-logging library, 1 star, 2022), a 1-star Solana explorer; ichnite.com registered | Good; the Ruby logging gem is a small but same-space namesake |
+| `ichnology` | Biology | The study of tracks and traces | Free | Free x3 | Free | No exact login; 2 repos (academic) | ichnology.com registered | Good on availability; "ik-NOL-uh-jee" is a hard spell for a CLI |
+| `occultation` | Astronomy | One body passing in front of another so you infer what is hidden from what dims; inferring events from gaps | Free | Free x3 | Taken (user) | User exists; 93 repos (astronomy tools) | Occult (astronomy software); occultation.com live | Good meaning, but long (11 letters) |
+| `hodograph` | Physics/meteorology | The curve traced by a moving vector: a path of change over time | Free | npm, PyPI free; crates taken | Taken | User exists; 48 repos (weather plotting) | hodograph.com registered | Good, but a crates.io squat and weather-tool namesakes |
+| `pursuivant` | Heraldry/folklore | A junior herald: a messenger and record-keeper who follows (pursues) a lord | Free | npm taken; PyPI, crates free | Free | User exists (small); 1 repo | pursuivant.com registered | Good, pronounceable ("PUR-swi-vant"); long |
+| `stylograph` | Old crafts | A pen that writes by drawing a trace; an instrument that records by tracing | Free | Free x3 | Free | User exists; 9 repos | stylograph.com live | Good |
+| `cyclograph` | Old instruments | Instrument that traces circular arcs | Free | Free x3 | Free | No exact login; 5 repos | cyclograph.com live | Acceptable, meaning weaker |
+| `oscillograph` | Instruments | Records waveforms over time as a trace | Free | Free x3 | Free | User exists; 64 repos | | Acceptable, long (12 letters) |
+| `phonautograph` | Instruments | The first device to record sound, tracing waves on soot-covered paper: literally a trace recorder | Free | Free x3 | Free | No exact login; 2 repos | | Acceptable on availability but 13 letters |
+| `ichnograph` | Drafting | A ground-plan drawing; also footprint tracing | Free | npm taken; PyPI, crates free | Free | User exists; 8 repos | [longicorn/ichnograph](https://github.com/longicorn/ichnograph) (Go, "Trace-driven Software Dependency Graph", new in Nov 2026, 0 stars), kVadrum/ichnograph | Poor, a tracing-adjacent namesake appeared this month |
+| `loxodrome` | Cartography | A rhumb line: course of constant bearing that spirals toward a pole | Taken | npm, crates free; PyPI taken | Taken | User exists; 16 repos | 0intro/loxodrome (flight planning app); loxodrome.com live | Acceptable, but the `.io` and PyPI are gone |
+| `ostraca` | Archives | Potsherds used for notes, ballots and receipts: durable cheap records | Taken | npm taken; PyPI, crates free | Taken | Org exists; 28 repos | | Poor, plural and registries taken |
+| `geoglyph` | Archaeology | Large figures drawn on the ground, visible only from far away (the Nazca lines): a trace seen only at scale | Taken | npm taken; PyPI, crates free | Taken | User exists; 32 repos | | Poor |
+| `spraint` | Tracking animals | Otter droppings, used by trackers as evidence | Free | Free x3 | Taken | User exists; 26 repos | | Avoid, off-putting meaning |
+| `estafette` | Relays | A mounted relay courier | Taken | npm taken | Taken (org) | Org exists; 117 repos | [estafette](https://github.com/estafette) (Go Kubernetes tooling, 448 stars, CI/CD) in the DevOps space | Avoid |
+| `trackway` | Paleontology | A sequence of fossil footprints | Taken | npm taken | Free | User exists | `.dev` taken | Avoid |
+| `anabasis`, `annals`, `tessitura`, `kinescope`, `petroglyph`, `palinode`, `hypomnema` | Literature/film/music | Various | Mostly taken | Mixed | Mixed | Exist | `.dev` already registered | Avoid, `.dev` gone |
+| Everything in the "Finding" paragraph | Various | | Taken | Taken | Taken | Exist | `.dev` registered | Avoid |
+
+## Round 6 picks (best 8)
+
+Every pick has `.dev` free. No observability product or vendor by these names turned up in a web search (results were astronomy software for "occultation" and nothing for the rest), but that search was shallow; run a real trademark search.
+
+1. **ichnite**: a fossil footprint, a trace that outlives the creature that made it. `.dev`, `.io`, npm, PyPI, crates and Docker all free. Key conflict: senny/ichnite, a 1-star Ruby structured-logging gem from 2022.
+2. **pursuivant**: a herald's messenger and record-keeper, one who follows and reports. `.dev`, `.io`, PyPI, crates and Docker free. Key conflict: npm name taken, pursuivant.com registered, and it is long for a CLI.
+3. **occultation**: inferring a hidden event from what dims in front of it, which is the stitching-from-gaps idea. `.dev`, `.io` and all three registries free. Key conflict: Docker and GitHub user names taken; 11 letters.
+4. **hodograph**: the curve traced by a moving vector, a path of change over time. `.dev`, `.io`, npm and PyPI free. Key conflict: crates.io, Docker and GitHub names taken and weather-plotting repos use the word.
+5. **stylograph**: an instrument that records by tracing a line. Everything free (`.dev`, `.io`, npm, PyPI, crates, Docker). Key conflict: stylograph.com is live, and a GitHub user with the name exists (9 repos).
+6. **ichnology**: the study of tracks and traces. Everything free including Docker and GitHub login. Key conflict: only academic repos use it, but it is hard to spell and say.
+7. **oscillograph**: an instrument that records waveforms as a trace. Everything free. Key conflict: 12 letters and 64 repo hits (electronics).
+8. **cyclograph**: a tracing instrument for arcs. Everything free. Key conflict: cyclograph.com is live, and the meaning ties only loosely to tracing.
+
+Honorable mention: `occultation` has the best concept but is the longest; `ichnograph` would be strong except for a brand-new Go "trace-driven dependency graph" repo of the same name.
