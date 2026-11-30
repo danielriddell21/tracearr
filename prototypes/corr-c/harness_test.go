@@ -48,6 +48,7 @@ type runOpts struct {
 	Reorder   func([]fixtures.FixtureEvent) []fixtures.FixtureEvent
 	NoRestart bool
 	Out       Emitter
+	NS        string
 	WipeState bool // restart = new engine on EMPTY state (what a truly stateless emitter does)
 	Replicas  int  // >1: events dealt round-robin to N engines
 	Shared    bool // replicas share one store (like Redis); else each has its own
@@ -56,6 +57,10 @@ type runOpts struct {
 
 // run replays a scenario through Adapt + Engine. A control:restart event closes the engine and opens a NEW
 // engine on the same on-disk FileStore (the new engine instance shares nothing in memory).
+func runNS(t testing.TB, sc *fixtures.Scenario, ns string) (*Collector, *Engine) {
+	return run(t, sc, runOpts{NS: ns})
+}
+
 func run(t testing.TB, sc *fixtures.Scenario, o runOpts) (*Collector, *Engine) {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "state.json")
@@ -73,7 +78,7 @@ func run(t testing.TB, sc *fixtures.Scenario, o runOpts) (*Collector, *Engine) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		e := NewEngine("tracearr-proto", allRules(), st, out)
+		e := NewEngine(nsOf(o), allRules(), st, out)
 		e.F = o.F
 		return e
 	}
@@ -86,7 +91,7 @@ func run(t testing.TB, sc *fixtures.Scenario, o runOpts) (*Collector, *Engine) {
 			if o.Shared {
 				st = shared
 			}
-			e := NewEngine("tracearr-proto", allRules(), st, out)
+			e := NewEngine(nsOf(o), allRules(), st, out)
 			e.F = o.F
 			reps = append(reps, e)
 		}
@@ -386,4 +391,11 @@ func TestFixtures(t *testing.T) {
 			t.Logf("emissions=%d distinct spans=%d", len(col.All), len(col.Last))
 		})
 	}
+}
+
+func nsOf(o runOpts) string {
+	if o.NS != "" {
+		return o.NS
+	}
+	return "tracearr-proto"
 }

@@ -1,0 +1,42 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: Source
+metadata: { name: nzbget }
+spec:
+  ingress: { kind: script, path: /script/nzbget }
+  auth: { preset: bearer, secret_env: SCRIPT_TOKEN }
+  decode: json
+  events:
+    - name: queued
+      match: "body.event == 'queue_added'"
+      type: nzbget.download.queued
+      id: "nzbget:queued:{{ body.download_id }}"
+      keys: &keys
+        download.id: body.download_id
+      attrs: &common
+        media.download_client_id: body.download_id
+        nzbget.nzbid: body.?nzbget_nzbid
+        media.category: body.?category
+        media.release_title: body.?name
+        media.size_bytes: { expr: "body.?size_bytes", type: int }
+    - name: failed
+      match: "body.event == 'post_processed' && !body.status.startsWith('SUCCESS')"
+      type: nzbget.download.failed
+      id: "nzbget:failed:{{ body.download_id }}"
+      keys: *keys
+      attrs:
+        <<: *common
+        download.status: "'failed'"
+        error.type: "'download.failed'"
+        download.bytes_downloaded: { expr: "body.?size_bytes", type: int }
+    - name: done
+      match: "body.event == 'post_processed'"
+      type: nzbget.download.done
+      id: "nzbget:done:{{ body.download_id }}"
+      keys: *keys
+      attrs:
+        <<: *common
+        download.status: "'completed'"
+        download.bytes_downloaded: { expr: "body.?size_bytes", type: int }
+    - name: other
+      match: "true"
+      drop: true

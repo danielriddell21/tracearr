@@ -132,6 +132,9 @@ func (m *Model) Emit(in []fixtures.Event) (*Emitted, error) {
 				return nil, err
 			}
 		}
+		if !rootConsumed {
+			kind = m.FallbackKind
+		}
 		t.Spans = append(t.Spans, SpanOut{Name: name, Kind: kind, Event: g[0], Root: true})
 		for n, i := range g {
 			if n == 0 && rootConsumed {

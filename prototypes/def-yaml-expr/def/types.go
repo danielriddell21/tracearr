@@ -186,6 +186,7 @@ type ModelSpec struct {
 	Links    []LinkRule `yaml:"links"`     // cross-trace links
 	Fallback struct {
 		Name Template `yaml:"name"`
+		Kind string   `yaml:"kind"`
 	} `yaml:"root_fallback"` // synthetic root name when the first event is not a root rule
 	Spans []SpanRule `yaml:"spans"`
 }

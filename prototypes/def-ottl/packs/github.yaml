@@ -11,7 +11,8 @@ log_statements:
       - set(log.attributes["vcs.provider.name"], "github")
       - set(log.attributes["vcs.repository.url.full"], log.cache["b"]["repository"]["html_url"])
       - set(log.attributes["tracearr.key.vcs.repo"], log.cache["b"]["repository"]["full_name"])
-  - conditions: [log.cache["ev"] == "pull_request"]
+  - conditions:
+      - log.cache["ev"] == "pull_request"
     statements:
       - set(log.cache["pr"], log.cache["b"]["pull_request"])
       - set(log.event_name, Concat(["github.pull_request", log.cache["b"]["action"]], "."))
@@ -27,7 +28,8 @@ log_statements:
       - set(log.attributes["tracearr.key.vcs.change"], String(Int(log.cache["pr"]["number"])))
       - set(log.attributes["tracearr.key.vcs.sha"], [ToLowerCase(log.cache["pr"]["head"]["sha"])])
       - append(log.attributes["tracearr.key.vcs.sha"], ToLowerCase(log.cache["pr"]["merge_commit_sha"])) where log.event_name == "github.pull_request.merged"
-  - conditions: [log.cache["ev"] == "workflow_run"]
+  - conditions:
+      - log.cache["ev"] == "workflow_run"
     statements:
       - set(log.cache["r"], log.cache["b"]["workflow_run"])
       - set(log.event_name, Concat(["github.workflow_run", log.cache["b"]["action"]], "."))
@@ -41,7 +43,8 @@ log_statements:
       - set(log.attributes["tracearr.key.cicd.check_suite"], String(Int(log.cache["r"]["check_suite_id"])))
       - set(log.attributes["tracearr.key.vcs.sha"], ToLowerCase(log.cache["r"]["head_sha"]))
       - set(log.attributes["tracearr.key.vcs.change"], String(Int(log.cache["r"]["pull_requests"][0]["number"]))) where Len(log.cache["r"]["pull_requests"]) > 0
-  - conditions: [log.cache["ev"] == "check_suite"]
+  - conditions:
+      - log.cache["ev"] == "check_suite"
     statements:
       - set(log.cache["c"], log.cache["b"]["check_suite"])
       - set(log.event_name, Concat(["github.check_suite", log.cache["b"]["action"]], "."))
@@ -50,7 +53,8 @@ log_statements:
       - set(log.attributes["tracearr.key.cicd.check_suite"], String(Int(log.cache["c"]["id"])))
       - set(log.attributes["tracearr.key.vcs.sha"], ToLowerCase(log.cache["c"]["head_sha"]))
       - set(log.attributes["tracearr.key.vcs.change"], String(Int(log.cache["c"]["pull_requests"][0]["number"]))) where Len(log.cache["c"]["pull_requests"]) > 0
-  - conditions: [log.cache["ev"] == "deployment"]
+  - conditions:
+      - log.cache["ev"] == "deployment"
     statements:
       - set(log.cache["d"], log.cache["b"]["deployment"])
       - set(log.event_name, Concat(["github.deployment", log.cache["b"]["action"]], "."))
@@ -60,7 +64,8 @@ log_statements:
       - set(log.attributes["tracearr.key.deployment.id"], String(Int(log.cache["d"]["id"])))
       - set(log.attributes["tracearr.key.vcs.sha"], ToLowerCase(log.cache["d"]["sha"]))
       - set(log.attributes["tracearr.key.cicd.run"], String(Int(log.cache["b"]["workflow_run"]["id"]))) where log.cache["b"]["workflow_run"] != nil
-  - conditions: [log.cache["ev"] == "deployment_status"]
+  - conditions:
+      - log.cache["ev"] == "deployment_status"
     statements:
       - set(log.cache["d"], log.cache["b"]["deployment"])
       - set(log.cache["st"], log.cache["b"]["deployment_status"]["state"])

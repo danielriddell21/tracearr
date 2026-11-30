@@ -33,7 +33,7 @@ type Workflow struct {
 	Attempt *AttemptDef `yaml:"attempt"`
 	// LinkOnStart: on instance creation, look up another workflow's
 	// instance (active or closed) by key and link the new root to its root.
-	LinkOnStart []LinkDef `yaml:"link_on_start"`
+	LinkOnStart []LinkDef           `yaml:"link_on_start"`
 	Root        RootDef             `yaml:"root"`
 	Spans       map[string]*SpanDef `yaml:"spans"`
 	States      []string            `yaml:"states"`
@@ -94,11 +94,11 @@ type Transition struct {
 type Action struct {
 	If *Cond `yaml:"if"`
 	// exactly one of:
-	Open      string      `yaml:"open"`
-	Close     string      `yaml:"close"`
-	Span      string      `yaml:"span"` // complete span ending now
-	Event     *EventDef   `yaml:"event"`
-	CloseRoot bool        `yaml:"close_root"`
+	Open      string    `yaml:"open"`
+	Close     string    `yaml:"close"`
+	Span      string    `yaml:"span"` // complete span ending now
+	Event     *EventDef `yaml:"event"`
+	CloseRoot bool      `yaml:"close_root"`
 	// modifiers
 	Status    string   `yaml:"status"` // ok | error | unset
 	ErrorType string   `yaml:"error_type"`

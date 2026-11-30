@@ -13,7 +13,8 @@ log_statements:
       - set(log.attributes["media.type"], "movie")
 
   # ---- webhooks -------------------------------------------------------------
-  - conditions: [log.attributes["tracearr.kind"] == "webhook"]
+  - conditions:
+      - log.attributes["tracearr.kind"] == "webhook"
     statements:
       - set(log.event_name, "radarr.grab") where log.cache["b"]["eventType"] == "Grab"
       - set(log.event_name, "radarr.import") where log.cache["b"]["eventType"] == "Download"
@@ -36,12 +37,14 @@ log_statements:
       - set(log.attributes["media.custom_format_score"], Int(log.cache["b"]["customFormatInfo"]["customFormatScore"])) where log.cache["b"]["customFormatInfo"] != nil
       - set(log.attributes["tracearr.id"], Concat(["radarr", log.event_name, log.cache["b"]["downloadId"]], ":"))
 
-  - conditions: [log.cache["b"]["eventType"] == "Grab"]
+  - conditions:
+      - log.cache["b"]["eventType"] == "Grab"
     statements:
       - set(log.attributes["media.release_group"], log.cache["b"]["release"]["releaseGroup"])
       - set(log.attributes["media.quality"], log.cache["b"]["release"]["quality"])
 
-  - conditions: [log.cache["b"]["eventType"] == "Download"]
+  - conditions:
+      - log.cache["b"]["eventType"] == "Download"
     statements:
       - set(log.cache["f"], log.cache["b"]["movieFile"])
       - set(log.attributes["media.release_group"], log.cache["f"]["releaseGroup"])
@@ -54,10 +57,12 @@ log_statements:
       - set(log.attributes["tracearr.id"], Concat(["radarr:radarr.import", log.cache["b"]["downloadId"], String(Int(log.cache["f"]["id"]))], ":"))
 
   # ---- queue poll: one response, N records -> N events (needs Explode) --------
-  - conditions: [log.attributes["tracearr.kind"] == "poll" and log.attributes["tracearr.item"] == nil]
+  - conditions:
+      - log.attributes["tracearr.kind"] == "poll" and log.attributes["tracearr.item"] == nil
     statements:
-      - Explode(log.cache["b"]["records"], "tracearr.item")
-  - conditions: [log.attributes["tracearr.kind"] == "poll" and log.attributes["tracearr.item"] != nil]
+      - explode(log.cache["b"]["records"], "tracearr.item")
+  - conditions:
+      - log.attributes["tracearr.kind"] == "poll" and log.attributes["tracearr.item"] != nil
     statements:
       - set(log.cache["q"], log.attributes["tracearr.item"])
       - set(log.event_name, "radarr.queue.issue") where log.cache["q"]["status"] == "failed" or log.cache["q"]["trackedDownloadStatus"] != "ok"

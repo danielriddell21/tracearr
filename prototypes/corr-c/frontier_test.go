@@ -116,11 +116,19 @@ func TestFrontierOrdering(t *testing.T) {
 		return res
 	}
 	importBeforeDone := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent { return moveAfter(e, "import", "dl-queued") }
-	availBeforeImport := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent { return moveAfter(e, "req-available", "dl-done") }
+	availBeforeImport := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent {
+		return moveAfter(e, "req-available", "dl-done")
+	}
 	grab2BeforeImport1 := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent { return moveAfter(e, "import-1", "grab-2") }
-	dupLate := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent { return moveAfter(e, "grab-dup", "req-available") }
-	checkSuiteFirst := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent { return moveAfter(e, "checksuite-completed", "pr-opened") }
-	deployFirst := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent { return moveAfter(e, "pr-merged", "deploy-completed") }
+	dupLate := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent {
+		return moveAfter(e, "grab-dup", "req-available")
+	}
+	checkSuiteFirst := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent {
+		return moveAfter(e, "checksuite-completed", "pr-opened")
+	}
+	deployFirst := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent {
+		return moveAfter(e, "pr-merged", "deploy-completed")
+	}
 	cs := []c{
 		{"a: grab delivered after dl-done (parked phase)", "arr-movie-happy", grabAfterAll, Features{}, true},
 		{"a: request webhook lags until after dl-done (radarr opens orphan root first)", "arr-movie-happy", grabBeforeReq, Features{}, false},
@@ -145,7 +153,9 @@ func TestFrontierOrdering(t *testing.T) {
 // but without the dedup set root.open starts a phantom attempt 2 that never closes.
 func TestFrontierLateDup(t *testing.T) {
 	sc := load(t, "arr-out-of-order-dup")
-	dupLate := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent { return moveAfter(e, "grab-dup", "req-available") }
+	dupLate := func(e []fixtures.FixtureEvent) []fixtures.FixtureEvent {
+		return moveAfter(e, "grab-dup", "req-available")
+	}
 	for _, nd := range []bool{false, true} {
 		col, eng := run(t, sc, runOpts{Reorder: dupLate, F: Features{NoDedup: nd}})
 		var st wfState
@@ -230,5 +240,5 @@ func TestFrontierConcurrentRMW(t *testing.T) {
 	if closed == trials {
 		t.Log("no lost update observed in this run (race is timing dependent)")
 	}
-	
+
 }

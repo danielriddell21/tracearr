@@ -1,0 +1,28 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: Source
+metadata: { name: overseerr }
+spec:
+  ingress: { kind: webhook, path: /webhook/overseerr }
+  auth: { preset: bearer, secret_env: OVERSEERR_TOKEN }
+  decode: json
+  events:
+    - name: not-a-media-notification          # TEST_NOTIFICATION, ISSUE_*, ...
+      match: "!body.?notification_type.orValue('').startsWith('MEDIA_')"
+      drop: true
+    - name: request
+      match: "true"
+      type: "overseerr.request.{{ body.notification_type.lowerAscii().substring(6) }}"
+      id: "overseerr:{{ body.notification_type }}:{{ body.?request.?request_id.orValue('') }}"
+      keys:
+        request.id: body.?request.?request_id
+        media.tmdb: body.media.tmdbId
+        media.tvdb: body.media.tvdbId
+      attrs:
+        media.source: source
+        media.type: body.media.media_type
+        media.title: body.subject
+        media.request_id: body.?request.?request_id
+        media.requested_by: body.?request.?requestedBy_username
+        media.tmdb_id: { expr: body.media.tmdbId, type: int }
+        media.tvdb_id: { expr: body.media.tvdbId, type: int }
+        media.seasons: "body.extra.filter(x, x.name == 'Requested Seasons').map(x, string(x.value)).join(',')"

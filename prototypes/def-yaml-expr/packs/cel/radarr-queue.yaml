@@ -1,0 +1,19 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: Source
+metadata: { name: radarr-queue }
+spec:
+  ingress: { kind: poll, path: "GET /api/v3/queue" }
+  auth: { preset: none }
+  decode: json
+  events:
+    - name: queue-issues
+      match: has(body.records)
+      for_each: "body.records.filter(r, r.?status.orValue('') == 'failed' || r.?trackedDownloadStatus.orValue('') == 'warning')"
+      as: rec
+      type: radarr.queue.issue
+      id: "radarr:queue:{{ rec.id }}:{{ rec.status }}"
+      keys:
+        download.id: rec.?downloadId
+      attrs:
+        queue.status: rec.?status
+        error.message: rec.?errorMessage

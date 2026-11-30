@@ -1,0 +1,47 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: Source
+metadata: { name: radarr }
+spec:
+  ingress: { kind: webhook, path: /webhook/radarr }
+  auth: { preset: basic, username_env: ARR_USER, password_env: ARR_PASS }
+  decode: json
+  vars:
+    protocol: "body.?downloadClientType.orValue('') in ['SABnzbd', 'Nzbget', 'NzbVortex', 'UsenetBlackhole'] ? 'usenet' : 'torrent'"
+  events:
+    - name: other-event-types                 # Test, Health, Rename, ...
+      match: "!(body.?eventType.orValue('') in ['Grab', 'Download'])"
+      drop: true
+    - name: grab
+      match: "body.eventType == 'Grab'"
+      type: radarr.grab
+      id: "radarr:grab:{{ body.downloadId }}"
+      keys: &keys
+        media.tmdb: body.movie.tmdbId
+        media.imdb: body.movie.imdbId
+        download.id: body.downloadId
+      attrs:
+        <<: &movie
+          media.source: source
+          media.type: "'movie'"
+          media.title: "body.movie.title + ' (' + string(int(body.movie.year)) + ')'"
+          media.tmdb_id: { expr: body.movie.tmdbId, type: int }
+          media.download_client: body.?downloadClient
+          media.download_client_id: body.downloadId
+          media.protocol: vars.protocol
+        media.indexer: body.?release.?indexer
+        media.release_title: body.?release.?releaseTitle
+        media.release_group: body.?release.?releaseGroup
+        media.quality: body.?release.?quality
+        media.size_bytes: { expr: "body.?release.?size", type: int }
+        media.custom_format_score: { expr: "body.?release.?customFormatScore", type: int }
+    - name: import
+      match: "body.eventType == 'Download'"
+      type: radarr.import
+      id: "radarr:import:{{ body.downloadId }}:{{ body.movieFile.id }}"
+      keys: *keys
+      attrs:
+        <<: *movie
+        media.import_path: body.movieFile.path
+        media.file_size_bytes: { expr: body.movieFile.size, type: int }
+        media.codec: body.?movieFile.?mediaInfo.?videoCodec
+        media.is_upgrade: body.?isUpgrade

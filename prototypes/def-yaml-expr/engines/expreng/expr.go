@@ -28,8 +28,10 @@ func sample(t def.VarType) any {
 	case def.String:
 		return ""
 	}
-	var x any
-	return x
+	// expr has no "dynamic" declaration: an env value's Go type is the static type.
+	// A nil sample is typed `nil` and rejects every field access, so decoded
+	// JSON (body, fan-out items) is declared as map[string]any.
+	return map[string]any{}
 }
 
 var funcs = []expr.Option{

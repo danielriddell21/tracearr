@@ -32,6 +32,26 @@ type WasmModule struct {
 
 const defaultWasmMemMB = 64
 
+var (
+	cacheOnce sync.Once
+	cache     wazero.CompilationCache
+)
+
+// compileCache: in-memory, or on disk when DEFL_WASM_CACHE is set (survives process restarts).
+// Compiling the 4.7 MB Go-built plugin costs ~1.3 s cold.
+func compileCache() wazero.CompilationCache {
+	cacheOnce.Do(func() {
+		if dir := os.Getenv("DEFL_WASM_CACHE"); dir != "" {
+			if c, err := wazero.NewCompilationCacheWithDir(dir); err == nil {
+				cache = c
+				return
+			}
+		}
+		cache = wazero.NewCompilationCache()
+	})
+	return cache
+}
+
 func LoadWasm(path string, lim Limits, reuse bool) (*WasmModule, error) {
 	bin, err := os.ReadFile(path)
 	if err != nil {
@@ -43,6 +63,7 @@ func LoadWasm(path string, lim Limits, reuse bool) (*WasmModule, error) {
 	}
 	ctx := context.Background()
 	rt := wazero.NewRuntimeWithConfig(ctx, wazero.NewRuntimeConfig().
+		WithCompilationCache(compileCache()).
 		WithMemoryLimitPages(mem*16). // 64 KiB pages
 		WithCloseOnContextDone(true))
 	wasi_snapshot_preview1.MustInstantiate(ctx, rt)

@@ -1,0 +1,23 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: TraceModel
+metadata: { name: github }
+spec:
+  join_keys: [vcs.change, vcs.sha, cicd.run, deployment.id]
+  links:
+    - { from: vcs.sha, to: vcs.merge_sha }    # deploy run (sha = merge commit) -> the PR that produced it
+  root_fallback: { name: github.activity, kind: INTERNAL }
+  spans:
+    - when: "event.type == 'github.pull_request.opened'"
+      root: true
+      name: "pull_request #{{ event.keys['vcs.change'] }}"
+      kind: SERVER
+    - when: "event.type == 'github.workflow_run.requested'"
+      root: true
+      name: "{{ event.attrs['cicd.pipeline.name'] }}"
+      kind: SERVER
+    - when: "event.type == 'github.workflow_run.requested'"
+      name: "{{ event.attrs['cicd.pipeline.name'] }}"
+      kind: INTERNAL
+    - when: "event.type == 'github.deployment.created'"
+      name: "deploy {{ event.attrs['deployment.environment.name'] }}"
+      kind: INTERNAL

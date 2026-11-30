@@ -1,0 +1,11 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: Source
+metadata: { name: broken }
+spec:
+  ingress: { kind: webhook, path: /webhook/broken }
+  auth: { preset: none }
+  events:
+    - match: "lowerCase(body.a) == 'x'"
+      type: "x.{{ nope }}"
+      attrs:
+        a: "(1 +"

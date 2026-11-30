@@ -368,6 +368,14 @@ func TestAuthNegative(t *testing.T) {
 
 // ---- sandboxing ---------------------------------------------------------------------------
 
+func TestWasmLoadCost(t *testing.T) {
+	st := time.Now()
+	if _, err := LoadWasm("plugins/ghsig.wasm", Limits{}, false); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("LoadWasm (compile, or cache hit if already compiled in this process): %v", time.Since(st).Round(time.Millisecond))
+}
+
 func TestSandboxWASM(t *testing.T) {
 	m, err := LoadWasm("plugins/ghsig.wasm", Limits{Timeout: 100 * time.Millisecond, MemoryMB: 32}, false)
 	if err != nil {
@@ -414,7 +422,7 @@ func indent(s string) string {
 func TestSandboxStarlark(t *testing.T) {
 	d := &Delivery{Kind: "webhook", Path: "/x", Body: []byte(`{"a":[1,2,3]}`), At: time.Now()}
 	for name, src := range map[string]string{
-		"runaway-loop": "def handle(req):\n  n = 0\n  for i in range(10**12):\n    n += i\n  return []",
+		"runaway-loop": "def handle(req):\n  n = 0\n  for i in range(1000000000):\n    n += i\n  return []",
 		"runtime-err":  "def handle(req):\n  return [{\"type\": \"x\", \"keys\": {\"k\": req.body[\"a\"][7]}}]",
 		"no-io":        "def handle(req):\n  return open(\"/etc/passwd\")",
 		"no-load":      "load(\"x.star\", \"y\")\ndef handle(req):\n  return []",
@@ -514,9 +522,9 @@ func BenchmarkL3_WASMAuth_FreshInstance_GitHubPR(b *testing.B) {
 func BenchmarkL3_WASMAuth_WarmInstance_GitHubPR(b *testing.B) {
 	dir := b.TempDir()
 	raw, _ := os.ReadFile("packs/github.yaml")
-	s := strings.Replace(string(raw), "wasm: ../plugins/ghsig.wasm", "wasm: "+mustAbs("plugins/ghsig.wasm")+"\n  wasm_reuse: true", 1)
+	s := strings.Replace(string(raw), "wasm: ../plugins/ghsig.wasm", "wasm: ghsig.wasm\n  wasm_reuse: true", 1)
+	wb, _ := os.ReadFile("plugins/ghsig.wasm")
+	os.WriteFile(filepath.Join(dir, "ghsig.wasm"), wb, 0o644)
 	os.WriteFile(filepath.Join(dir, "github.yaml"), []byte(s), 0o644)
 	benchProcess(b, "github-pr-to-deploy", "pr-merged", dir)
 }
-
-func mustAbs(p string) string { a, _ := filepath.Abs(p); return a }

@@ -137,10 +137,10 @@ type explodeArgs struct {
 	Into   string
 }
 
-var errNoScopeLogs = errors.New("Explode: transform context does not expose plog.ScopeLogs")
+var errNoScopeLogs = errors.New("explode: transform context does not expose plog.ScopeLogs")
 
 func newExplodeFactory() ottl.Factory[tctx] {
-	return ottl.NewFactory("Explode", &explodeArgs{}, func(_ ottl.FunctionContext, oa ottl.Arguments) (ottl.ExprFunc[tctx], error) {
+	return ottl.NewFactory("explode", &explodeArgs{}, func(_ ottl.FunctionContext, oa ottl.Arguments) (ottl.ExprFunc[tctx], error) {
 		args := oa.(*explodeArgs)
 		return func(ctx context.Context, t tctx) (any, error) {
 			v, err := args.Source.Get(ctx, t)
@@ -153,13 +153,13 @@ func newExplodeFactory() ottl.Factory[tctx] {
 				s = x
 			case pcommon.Value:
 				if x.Type() != pcommon.ValueTypeSlice {
-					return nil, fmt.Errorf("Explode: source is %s, not a slice", x.Type())
+					return nil, fmt.Errorf("explode: source is %s, not a slice", x.Type())
 				}
 				s = x.Slice()
 			case nil:
 				return nil, nil
 			default:
-				return nil, fmt.Errorf("Explode: source is %T, not a slice", v)
+				return nil, fmt.Errorf("explode: source is %T, not a slice", v)
 			}
 			sl, ok := t.GetScopeSchemaURLItem().(plog.ScopeLogs)
 			if !ok {

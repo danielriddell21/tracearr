@@ -1,0 +1,94 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: Source
+metadata: { name: github }
+spec:
+  ingress: { kind: webhook, path: /webhook/github }
+  auth:
+    preset: hmac
+    header: X-Hub-Signature-256
+    prefix: "sha256="
+    algorithm: sha256
+    encoding: hex
+    secret_env: GITHUB_WEBHOOK_SECRET
+  decode: json
+  vars:
+    ev: "headers['x-github-event']"
+    merged: "vars.ev == 'pull_request' && body.pull_request.merged_at != nil"
+    dstatus: |
+      vars.ev != 'deployment_status' ? '' :
+      body.deployment_status.state == 'success' ? 'succeeded' :
+      body.deployment_status.state in ['failure', 'error'] ? 'failed' : body.deployment_status.state
+  events:
+    - name: ping
+      match: "vars.ev == 'ping'"
+      drop: true
+    - name: pull-request
+      match: "vars.ev == 'pull_request'"
+      type: "github.pull_request.{{ vars.merged ? 'merged' : body.action }}"
+      id: "{{ headers['x-github-delivery'] }}"
+      keys:
+        vcs.repo: body.repository.full_name
+        vcs.change: str(body.number)
+        vcs.sha: body.pull_request.head.sha
+        vcs.merge_sha: "vars.merged ? body.pull_request.merge_commit_sha : ''"
+      attrs:
+        vcs.provider.name: "'github'"
+        vcs.repository.url.full: body.repository.html_url
+        vcs.change.id: str(body.number)
+        vcs.change.title: body.pull_request.title
+        vcs.change.state: "vars.merged ? 'merged' : body.pull_request.state"
+        vcs.ref.head.name: body.pull_request.head.ref
+        vcs.ref.head.revision: body.pull_request.head.sha
+        vcs.ref.base.name: body.pull_request.base.ref
+    - name: workflow-run
+      match: "vars.ev == 'workflow_run'"
+      type: "github.workflow_run.{{ body.action }}"
+      id: "{{ headers['x-github-delivery'] }}"
+      keys:
+        vcs.repo: body.repository.full_name
+        vcs.change: "map(body.workflow_run.pull_requests, str(#.number))"
+        vcs.sha: body.workflow_run.head_sha
+        cicd.run: str(body.workflow_run.id)
+      attrs:
+        cicd.pipeline.name: body.workflow_run.name
+        cicd.pipeline.run.id: str(body.workflow_run.id)
+        cicd.pipeline.run.url.full: body.workflow_run.html_url
+        cicd.pipeline.result: body.workflow_run.conclusion
+        vcs.ref.head.name: body.workflow_run.head_branch
+        vcs.ref.head.revision: body.workflow_run.head_sha
+    - name: check-suite
+      match: "vars.ev == 'check_suite'"
+      type: "github.check_suite.{{ body.action }}"
+      id: "{{ headers['x-github-delivery'] }}"
+      keys:
+        vcs.repo: body.repository.full_name
+        vcs.change: "map(body.check_suite.pull_requests, str(#.number))"
+        vcs.sha: body.check_suite.head_sha
+      attrs:
+        check_suite.conclusion: body.check_suite.conclusion
+        vcs.ref.head.revision: body.check_suite.head_sha
+    - name: deployment
+      match: "vars.ev == 'deployment'"
+      type: "github.deployment.{{ body.action }}"
+      id: "{{ headers['x-github-delivery'] }}"
+      keys: &deploykeys
+        vcs.repo: body.repository.full_name
+        vcs.sha: body.deployment.sha
+        deployment.id: str(body.deployment.id)
+        cicd.run: str(body.workflow_run?.id)
+      attrs:
+        deployment.environment.name: body.deployment.environment
+        deployment.id: str(body.deployment.id)
+        vcs.ref.head.revision: body.deployment.sha
+    - name: deployment-status
+      match: "vars.ev == 'deployment_status'"
+      type: "github.deployment_status.{{ body.deployment_status.state }}"
+      id: "{{ headers['x-github-delivery'] }}"
+      keys: *deploykeys
+      attrs:
+        deployment.environment.name: body.deployment_status.environment
+        deployment.id: str(body.deployment.id)
+        deployment.status: vars.dstatus
+    - name: everything-else
+      match: "true"
+      drop: true

@@ -1,0 +1,9 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: Source
+metadata: { name: broken }
+spec:
+  ingress: { kind: webhook, path: /webhook/broken }
+  auth: { preset: none }
+  events:
+    - mach: "true"
+      type: x.grab

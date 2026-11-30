@@ -148,3 +148,6 @@ func toKV(m map[string]any) []attribute.KeyValue {
 	}
 	return out
 }
+
+// Exporter is the SDK span exporter interface, re-exported for cmd/emit.
+type Exporter = sdktrace.SpanExporter

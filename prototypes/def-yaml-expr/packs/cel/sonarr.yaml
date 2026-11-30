@@ -1,0 +1,57 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: Source
+metadata: { name: sonarr }
+spec:
+  ingress: { kind: webhook, path: /webhook/sonarr }
+  auth: { preset: basic, username_env: ARR_USER, password_env: ARR_PASS }
+  decode: json
+  vars:
+    protocol: "body.?downloadClientType.orValue('') in ['SABnzbd', 'Nzbget', 'NzbVortex', 'UsenetBlackhole'] ? 'usenet' : 'torrent'"
+  events:
+    - name: other-event-types
+      match: "!(body.?eventType.orValue('') in ['Grab', 'Download'])"
+      drop: true
+    - name: grab                              # ONE event; the pack's episodes become repeated keys
+      match: "body.eventType == 'Grab'"
+      type: sonarr.grab
+      id: "sonarr:grab:{{ body.downloadId }}"
+      keys:
+        media.tvdb: body.series.tvdbId
+        media.tmdb: body.?series.?tmdbId
+        media.episode: "body.episodes.map(e, fmt('S%02dE%02d', [e.seasonNumber, e.episodeNumber]))"
+        download.id: body.downloadId
+      attrs:
+        media.source: source
+        media.type: "'tv'"
+        media.title: body.series.title
+        media.tvdb_id: { expr: body.series.tvdbId, type: int }
+        media.episodes: "body.episodes.map(e, fmt('S%02dE%02d', [e.seasonNumber, e.episodeNumber]))"
+        media.download_client: body.?downloadClient
+        media.download_client_id: body.downloadId
+        media.protocol: vars.protocol
+        media.indexer: body.?release.?indexer
+        media.release_title: body.?release.?releaseTitle
+        media.release_group: body.?release.?releaseGroup
+        media.quality: body.?release.?quality
+        media.size_bytes: { expr: "body.?release.?size", type: int }
+        media.custom_format_score: { expr: "body.?customFormatInfo.?customFormatScore", type: int }
+    - name: import                            # one Event per episode in the webhook
+      match: "body.eventType == 'Download'"
+      for_each: body.episodes
+      as: ep
+      type: sonarr.import
+      id: "sonarr:import:{{ body.downloadId }}:{{ body.episodeFile.id }}:{{ ep.id }}"
+      keys:
+        media.tvdb: body.series.tvdbId
+        media.tmdb: body.?series.?tmdbId
+        media.episode: "fmt('S%02dE%02d', [ep.seasonNumber, ep.episodeNumber])"
+        download.id: body.downloadId
+      attrs:
+        media.source: source
+        media.type: "'tv'"
+        media.season_number: { expr: ep.seasonNumber, type: int }
+        media.episode_number: { expr: ep.episodeNumber, type: int }
+        media.import_path: body.episodeFile.path
+        media.file_size_bytes: { expr: body.episodeFile.size, type: int }
+        media.codec: body.?episodeFile.?mediaInfo.?videoCodec
+        media.is_upgrade: body.?isUpgrade

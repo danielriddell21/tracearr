@@ -32,12 +32,14 @@ log_statements:
       - set(log.attributes["media.indexer"], log.cache["b"]["release"]["indexer"])
       - set(log.attributes["media.release_title"], log.cache["b"]["release"]["releaseTitle"])
       - set(log.attributes["media.size_bytes"], Int(log.cache["b"]["release"]["size"])) where log.cache["b"]["release"]["size"] != nil
-  - conditions: [log.cache["b"]["eventType"] == "Grab"]
+  - conditions:
+      - log.cache["b"]["eventType"] == "Grab"
     statements:
       - set(log.attributes["media.release_group"], log.cache["b"]["release"]["releaseGroup"])
       - set(log.attributes["media.quality"], log.cache["b"]["release"]["quality"])
       - set(log.attributes["tracearr.id"], Concat(["sonarr:sonarr.grab", log.cache["b"]["downloadId"]], ":"))
-  - conditions: [log.cache["b"]["eventType"] == "Download"]
+  - conditions:
+      - log.cache["b"]["eventType"] == "Download"
     statements:
       - set(log.cache["f"], log.cache["b"]["episodeFile"])
       - set(log.attributes["media.release_group"], log.cache["f"]["releaseGroup"])
@@ -46,6 +48,8 @@ log_statements:
       - set(log.attributes["media.file_size_bytes"], Int(log.cache["f"]["size"]))
       - set(log.attributes["media.codec"], log.cache["f"]["mediaInfo"]["videoCodec"])
       - set(log.attributes["media.resolution"], Format("%dx%d", [Int(log.cache["f"]["mediaInfo"]["width"]), Int(log.cache["f"]["mediaInfo"]["height"])]))
+      - set(log.attributes["media.season_number"], Int(log.cache["b"]["episodes"][0]["seasonNumber"])) where Len(log.cache["b"]["episodes"]) == 1
+      - set(log.attributes["media.episode_number"], Int(log.cache["b"]["episodes"][0]["episodeNumber"])) where Len(log.cache["b"]["episodes"]) == 1
       - set(log.attributes["media.is_upgrade"], log.cache["b"]["isUpgrade"]) where log.cache["b"]["isUpgrade"] != nil
       - set(log.attributes["tracearr.id"], Concat(["sonarr:sonarr.import", log.cache["b"]["downloadId"], String(Int(log.cache["f"]["id"]))], ":"))
 drop:

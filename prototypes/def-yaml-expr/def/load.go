@@ -54,11 +54,12 @@ type Source struct {
 
 // Model is one compiled TraceModel (sanity emitter only).
 type Model struct {
-	Name     string
-	JoinKeys []string
-	Links    []LinkRule
-	Fallback cTemplate
-	Spans    []cSpanRule
+	Name         string
+	JoinKeys     []string
+	Links        []LinkRule
+	Fallback     cTemplate
+	FallbackKind string
+	Spans        []cSpanRule
 }
 
 type cSpanRule struct {
@@ -217,6 +218,7 @@ func (c *compiler) model(d ModelDoc) *Model {
 	if len(m.JoinKeys) == 0 {
 		c.fail(1, 1, "spec.join_keys", errors.New("at least one join key is required"))
 	}
+	m.FallbackKind = d.Spec.Fallback.Kind
 	m.Fallback = c.template(d.Spec.Fallback.Name, "spec.root_fallback.name", modelDecls)
 	for i, sr := range d.Spec.Spans {
 		p := fmt.Sprintf("spec.spans[%d]", i)

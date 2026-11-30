@@ -1,0 +1,20 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: TraceModel
+metadata: { name: arr }
+spec:
+  join_keys: [media.tmdb, media.tvdb, download.id]
+  root_fallback: { name: media.request, kind: SERVER }   # orphan flows (no Overseerr request)
+  spans:
+    - when: "event.type in ['overseerr.request.pending', 'overseerr.request.auto_approved']"
+      root: true
+      name: media.request
+      kind: SERVER
+    - when: "event.type in ['radarr.grab', 'sonarr.grab']"
+      name: "{{ event.type }}"
+      kind: CLIENT
+    - when: "event.type.endsWith('.download.queued')"
+      name: download.transfer
+      kind: CLIENT
+    - when: "event.type.endsWith('.import')"
+      name: "{{ event.type }}"
+      kind: INTERNAL

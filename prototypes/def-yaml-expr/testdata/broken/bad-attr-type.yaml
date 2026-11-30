@@ -1,0 +1,11 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: Source
+metadata: { name: broken }
+spec:
+  ingress: { kind: webhook, path: /webhook/broken }
+  auth: { preset: none }
+  events:
+    - match: "true"
+      type: x.grab
+      attrs:
+        media.size_bytes: { expr: body.size, type: integer }

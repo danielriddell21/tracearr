@@ -1,0 +1,41 @@
+apiVersion: tracearr.dev/v1alpha1
+kind: Source
+metadata: { name: sabnzbd }
+spec:
+  ingress: { kind: script, path: /script/sabnzbd }
+  auth: { preset: bearer, secret_env: SCRIPT_TOKEN }
+  decode: json
+  events:
+    - name: queued
+      match: "body.event == 'queue_added'"
+      type: sabnzbd.download.queued
+      id: "sabnzbd:queued:{{ body.download_id }}"
+      keys: &keys
+        download.id: body.download_id
+      attrs: &common
+        media.download_client_id: body.download_id
+        media.category: body.category
+        media.release_title: body.name
+        media.size_bytes: { expr: "body.size_bytes", type: int }
+    - name: failed
+      match: "body.event == 'post_processed' && body.status == 'Failed'"
+      type: sabnzbd.download.failed
+      id: "sabnzbd:failed:{{ body.download_id }}"
+      keys: *keys
+      attrs:
+        <<: *common
+        download.status: "'failed'"
+        error.type: "'download.failed'"
+        download.bytes_downloaded: { expr: "body.size_bytes", type: int }
+    - name: done
+      match: "body.event == 'post_processed'"
+      type: sabnzbd.download.done
+      id: "sabnzbd:done:{{ body.download_id }}"
+      keys: *keys
+      attrs:
+        <<: *common
+        download.status: "'completed'"
+        download.bytes_downloaded: { expr: "body.size_bytes", type: int }
+    - name: other
+      match: "true"
+      drop: true
