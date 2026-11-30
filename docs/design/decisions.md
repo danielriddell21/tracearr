@@ -25,6 +25,7 @@ Branch: `exp/otel-sidecar-design`. Research inputs: `docs/design/research/01..07
 | D18 | Timestamps | Source time; document Tempo `ingestion_time_range_slack` for old-trace search | Decided |
 | D19 | Upgrade semantics | Neutral "new attempt" label until import confirms upgrade | Decided |
 | D20 | Key collisions | Pack author defines execution-unique keys per source | Decided |
+| D22 | Name | Working name **breadcrumb** (replaces tracearr). Not final: breadcrumb.dev, Docker `breadcrumb` and npm taken; free variants breadcrumbhq / usebreadcrumb / breadcrumbio. Note clash with Sentry "breadcrumbs" concept. Naming exploration (13 rounds) removed from repo; see git history | Working |
 | D21 | Pack support scope | Project ships and supports preconfigured *arr-stack packs only; the engine stays generic so users write and maintain their own packs for anything else (community, not first-party) | Decided |
 
 Evidence: `docs/design/prototype-comparison.md`, `prototypes/*/RESULTS.md`.
