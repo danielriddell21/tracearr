@@ -161,3 +161,63 @@ Verdicts:
 4. **esvane**: .dev and registries free, and the "fade/vanish" meaning is poetic for traces that accumulate then disappear. Docker and GitHub names are taken, and the Spanish verb link may confuse.
 
 Next step before choosing: register the .dev domain and a GitHub org for the front-runners, then do a proper trademark search (USPTO/EUIPO classes 9 and 42).
+
+---
+
+# Round 4
+
+Owner feedback: no made-up words. The name must be a real word or real-word compound clearly related to telemetry/tracing. Rejected so far: everything in rounds 1-3. Method is the same as round 3 (Google Registry RDAP for `.dev`, Identity Digital RDAP for `.io`, npm/PyPI/crates.io APIs, Docker Hub users/orgs, `gh api search` for exact GitHub login and repos, web search for product clashes). "Free" means the check returned 404/not found. "Taken" on Docker means a user or org of that name exists.
+
+## Finding: single real words are essentially all gone
+
+Every plain word I tried is taken on the registries, and nearly all have a registered `.dev` domain: waypoint, breadcrumb, contrail, footprint, ledger, beacon, wake, logbook, plumbline, cairn, sextant, spoor, vestige, slipstream, fathom, waybill, trailmark, backtrace. Each has hundreds to tens of thousands of GitHub repo-name hits and a GitHub user or org of that exact name, and npm and PyPI are taken for all of them. The only single words with `.dev` free are `theodolite` and `tracklog` (a compound). Real compounds are the realistic route; the table lists the 20 candidates, with the single words grouped first.
+
+## Table
+
+| Name | Meaning | `.dev` / `.io` | npm / PyPI / crates | Docker | GitHub (exact login, repos) | Other conflicts | Verdict |
+|---|---|---|---|---|---|---|---|
+| `waypoint` | Navigation: a recorded point on a route | Taken / taken | Taken x3 | Free | User exists; 5.7k repos | HashiCorp Waypoint (deployment tool, widely known), so a direct dev-tools clash | Avoid |
+| `breadcrumb` | Trail of visited points | Taken / taken | npm, PyPI taken; crates free | Taken | User exists; 4k repos | Common UI term; Sentry "breadcrumbs" feature | Avoid |
+| `contrail` | Trail left behind an aircraft | Taken / taken | Taken x3 | Taken | User exists; 1k repos | Juniper Contrail (SDN) | Avoid |
+| `footprint` | Trace left behind | Taken / taken | Taken x3 | Taken | User exists; 14k repos | Generic | Avoid |
+| `ledger` | Immutable record of events | Taken / taken | Taken x3 | Free | Org exists; 70k repos | Ledger (crypto hardware), Hyperledger | Avoid |
+| `beacon` | Signal that marks a location | Taken / taken | Taken x3 | Taken | Org exists; 23k repos | Elastic Beats and others | Avoid |
+| `wake` | Trail behind a ship | Taken / taken | Taken x3 | Free | User exists; 19k repos | Generic | Avoid |
+| `logbook` | Ship/flight record | Taken / taken | Taken x3 | Free | User exists; 8k repos | Generic | Avoid |
+| `plumbline` | Surveyor's vertical reference | Taken / taken | Taken x3 | Taken | Org exists; 274 repos | | Avoid |
+| `cairn` | Stacked stones marking a trail | Taken / taken | Taken x3 | Free | Org exists; 2.7k repos | Many dev-tool projects already use the name (not individually checked) | Avoid |
+| `sextant` | Navigation instrument | Taken / taken | Taken x3 | Taken | User exists; 592 repos | | Avoid |
+| `spoor` | Animal track/trail | Taken / taken | Taken x3 | Taken | User exists; 1.5k repos | | Avoid |
+| `vestige` | Trace remaining of something | Taken / taken | Taken x3 | Taken | User exists; 589 repos | | Avoid |
+| `slipstream` | Wake behind a moving body | Taken / taken | Taken x3 | Taken | Org exists; 990 repos | | Avoid |
+| `fathom` | Depth measurement | Taken / taken | Taken x3 | Taken | User exists; 2k repos | Fathom Analytics (web analytics product) | Avoid |
+| `waybill` | Shipment tracking document | Taken / taken | Taken x3 | Free | User exists; 502 repos | | Avoid |
+| `backtrace` | Stack trace | Taken / taken | Taken x3 | Taken | User exists; 569 repos | Backtrace.io (error-reporting vendor, observability product) | Avoid |
+| `theodolite` | Surveying instrument that measures angles precisely | **Free** / taken | npm and crates taken; PyPI free | Taken (org) | Org `Theodolite` exists; 61 repos | [cau-se/theodolite](https://github.com/cau-se/theodolite) (60 stars, Kiel University scalability-benchmarking framework in the Kieker/OpenTelemetry research ecosystem, per the [MooBench/Theodolite papers](https://arxiv.org/pdf/2009.00304)); TheodoliteGroup/Theodolite (Swift, 72 stars) | Acceptable meaning, but 3 syllables-plus, and a namesake in the same field |
+| `tracklog` | GPS track log (a recorded path) | **Free** / free | Free x3 | Free | User `tracklog` exists; 147 repos | [thcyron/tracklog](https://github.com/thcyron/tracklog) (GPX app, 25 stars); tracklog.com live | Good |
+| `spanbook` | Span plus logbook: a book of spans | **Free** / free | Free x3 | Free | No user; 0 repos | spanbook.com no response | Good, zero collisions |
+| `spanwake` | The wake a span leaves behind | **Free** / free | Free x3 | Free | No user; 0 repos | spanwake.com no response | Good, zero collisions |
+| `causelog` | Log of causes (causal chain) | **Free** / free | Free x3 | Free | No user; 3 repos ([Causelog](https://github.com/DavidNeurieder/Causelog), product-decision memory, Rust, 0 stars) | causelog.com live | Good |
+| `trailbook` | Book of trails | **Free** / free | Free x3 | Free | Org `trailbook` and `trailbooks` exist; 35 repos (hiking apps, 1 star) | trailbook.com no response | Acceptable |
+| `tracetrail` | Trace plus trail | **Free** / free | npm taken; PyPI and crates free | Free | Org `TraceTrail` exists; 7 repos (a 51-star Python repo) | | Poor, redundant words |
+| `afterwake` | What follows in the wake | **Free** / free | Free x3 | Free | User `AFTERWAKE` exists (IRC bot repos, 15 stars) | afterwake.com live | Acceptable, but the sound suggests "hangover" |
+| `wayledger` | Ledger of waypoints | **Free** / taken | Free x3 | Free | No user; 3 repos | A mileage-tracker iPhone app and a group by that name | Poor, a mileage app |
+| `wakelog` | Wake plus log | Taken / free | Free x3 | Free | Org exists; 16 repos | | Poor, .dev gone |
+| `tracewake` | Trace plus wake | Taken / taken | Free x3 | Free | No user; 3 repos | | Poor, .dev gone |
+| `signalbook` | Signal plus book | Taken / taken | npm taken | Free | No user; 10 repos | | Poor |
+| `deadreckon` | Navigation by computing position from past movement; fits inferring state with no direct signal | Taken / taken | Free x3 | Free | User exists; 134 repos | | Poor, .dev gone |
+
+No observability product, company or tracing library by any of the six finalists' names turned up in web search. That search was shallow, so run a proper trademark search before committing.
+
+## Round 4 shortlist (best 6)
+
+1. **spanbook**: "span" plus "book" (as in logbook): a book of spans. .dev, .io, npm, PyPI, crates, Docker and GitHub login are all free, with zero repo hits. Key conflict: none found; the name is a compound that sounds slightly like a notebook product.
+2. **spanwake**: the wake a span leaves behind; evokes causal trails. Every check came back free, with zero repo hits. Key conflict: none found, but "wake" is ambiguous (wake up vs wake behind a ship) and it is a hard consonant cluster to say.
+3. **causelog**: a log of causes, which is exactly the product's value (causal chains). .dev and .io free and all registries free. Key conflict: a 0-star Rust "Causelog" product-memory repo exists, and causelog.com is live.
+4. **tracklog**: a GPS track log, i.e. a recorded path of positions over time. .dev, .io, registries and Docker all free. Key conflicts: `tracklog` GitHub user exists, thcyron/tracklog (GPX app, 25 stars) and tracklog.com is live. Closest to the "recorded path" idea but sounds like GPS software.
+5. **theodolite**: real surveying instrument, a good measurement and "instrumentation" metaphor. .dev free and PyPI free. Key conflict: cau-se/theodolite (60 stars) is a benchmarking framework used in Kieker/OpenTelemetry research, plus a Swift view framework, and npm, crates and `.io` are taken. Long for a CLI.
+6. **trailbook**: a book of trails. .dev, .io and registries free. Key conflict: GitHub orgs `trailbook` and `trailbooks` exist (hiking-app repos), and the name is generic.
+
+Before choosing: register the `.dev`, create the GitHub org, and run a trademark search.
+
+Note: product clashes named in the single-word rows (HashiCorp Waypoint, Juniper Contrail, Sentry breadcrumbs, Fathom Analytics, Backtrace.io, Ledger) are from general knowledge and were not individually re-verified; the registry, domain and GitHub results above were all queried live.
