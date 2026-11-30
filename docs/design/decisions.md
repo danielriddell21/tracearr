@@ -7,13 +7,26 @@ Branch: `exp/otel-sidecar-design`. Research inputs: `docs/design/research/01..07
 | D1 | Scope | Generic "any webhook/event app → correlated OTel traces"; *arr becomes one source pack | Decided |
 | D2 | Form factors in scope | Standalone sidecar, OTel Collector component, network observer | Decided |
 | D3 | Packaging | One shared Go core, two shells: standalone binary + Collector receiver | Decided |
-| D4 | Correlation model | Prototype A (declarative state machine per key) vs C (near-stateless, hashed IDs) | Prototyping |
-| D5 | Long-lived span handling | Configurable strategy; strategies prototyped against real backends | Prototyping |
-| D6 | Source definition model | Prototype 4 styles: YAML+CEL/expr, layered (YAML+expr, Starlark/WASM escape), Starlark, OTTL-style | Prototyping |
-| D7 | Network capture | Spike: reverse-proxy tap + eBPF response-body check | Prototyping |
+| D4 | Correlation model | Keep both A (state machine, stored IDs) and C (hashed IDs + explicit store) as parallel tracks for now | Decided (open) |
+| D5 | Long-lived span handling | Ship all strategies (`anchor`, `hold-open`, `linked`, `events-only`) selectable via config; `upsert` excluded | Decided |
+| D6 | Source definition model | YAML + expressions, with optional Starlark escape hatch in first release; no WASM | Decided |
+| D7 | Network capture | Supplementary reverse/forward-proxy tap, HTTP only, alongside webhooks; eBPF not pursued | Decided |
 | D8 | Bugs found on main | Note only (see below); no fix now | Decided |
 | D9 | Prototype location | `prototypes/<name>/` on this branch, self-contained Go modules | Decided |
 | D10 | Prototype evaluation | Shared fixtures (*arr flows incl. season pack, upgrade, restart; one non-media flow), real Tempo/Jaeger check, common scorecard | Decided |
+
+| D11 | Expression engine | Both expr and CEL behind a pluggable engine interface | Decided |
+| D12 | State store / HA | Single instance, embedded KV; store behind an interface so a shared backend can be added later (HA = multiple concurrent instances) | Decided |
+| D13 | Pack authors | Mixed: maintainers ship curated packs, users make light YAML edits | Decided |
+| D14 | Missing payload field | Skip the field, warn, continue; per-field `required` flag drops the event | Decided |
+| D15 | Polling | In scope: outbound fetch, credentials, persisted cursors | Decided |
+| D16 | Trace-shape rules home | Join keys, links and span names live in source definitions | Decided |
+| D17 | Collector receiver | Design core to be Collector-friendly; no spike yet | Decided |
+| D18 | Timestamps | Source time; document Tempo `ingestion_time_range_slack` for old-trace search | Decided |
+| D19 | Upgrade semantics | Neutral "new attempt" label until import confirms upgrade | Decided |
+| D20 | Key collisions | Pack author defines execution-unique keys per source | Decided |
+
+Evidence: `docs/design/prototype-comparison.md`, `prototypes/*/RESULTS.md`.
 
 Rule: anything needing a decision whose pros/cons are unverified gets a prototype first.
 
