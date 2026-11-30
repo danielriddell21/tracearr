@@ -409,3 +409,81 @@ All eight have `.dev`, `.io`, npm, PyPI, crates and Docker free, and no exact Gi
 8. **threadtale** (10): thread + tale, one thread through scattered events as a story. 14 tiny repo hits (1 star at most). Key conflict: close to a Round 1 rejected `threadline`; sounds like a social or e-commerce app.
 
 Runners-up: `sagaspan`, `talewake`, `spoortale`, `trailstitch` (all free everywhere, zero or near-zero repos, but clunkier). Still worth doing before adopting any pick: register the `.dev`, create the GitHub org, and run a trademark search.
+
+---
+
+# Round 8 (relaxed criteria)
+
+## Criteria (supersede earlier ones)
+
+- **Hard filters**: `<name>.dev` unregistered (Google Registry RDAP `pubapi.registry.google/rdap/domain/<name>.dev`, 404 = free) AND Docker Hub namespace free (`hub.docker.com/v2/users/<name>/` and `/orgs/<name>/` both 404). No clash with an existing devtools/observability product.
+- **Soft** (reported, not blockers): same-name GitHub repos (prominence matters), npm. Not considered: GitHub user/org existence, PyPI, crates, non-tech products.
+- **Style**: real words or blends of real words, nothing purely invented, no "graph". Wanted all at once: short, says what it does, evocative metaphor with a story, playful. Loose crossovers OK.
+- Everything named in rounds 1-7 is excluded.
+
+## Method
+
+About 330 candidates were run through the two hard filters plus npm (script, checked 2026-11-30). GitHub repo-name search (`gh api search/repositories`) and two shallow web searches were run on the finalists. Neither web search found an observability or devtools product under any finalist name (results were generic tracing-tool listicles); this is not a trademark search.
+
+## Finding: revisiting earlier real words
+
+Every strong real word previously rejected on npm/PyPI/GitHub-login grounds now fails the hard filters because `.dev` is registered: ostinato, tideline, threadline, astrolabe, orrery, causeway, seam, skein, plait, weft, tracery, tarn, spoor (and bobbin, cairn, waypoint etc. from earlier). Only Docker was free for threadline and tideline, but `.dev` is gone.
+
+Real words from rounds 4-6 that pass both hard filters: `planimeter`, `hodometer`, `clinometer`, `ichnite`, `ichnology`, `stylograph`, `oscillograph`, `cyclograph`, `tracklog` (all free on `.dev` and Docker), and `pursuivant` (npm taken only). `hodograph`, `occultation`, `theodolite` and `tachymeter` fail on Docker. Those are all obscure instrument words, so they are weak on "short, playful, obviously tracing".
+
+Fresh single words also fail: about 60 probed (hansel, gretel, bloodhound, whodunit, stakeout, gumshoe, domino, ripple, relay, pebble, crumb, tattle, snitch, sniffer, grapevine, odyssey, cliffhanger, serial, plotline, storyline and others) all have `.dev` registered and/or Docker taken. Exceptions that pass the hard filters: `distaff` (npm taken) and `dateline` (npm taken). So the realistic path is short two-word blends with a story.
+
+## Candidates passing both hard filters
+
+All rows: `.dev` free, Docker user and org free. "Repos" = GitHub repo-name search hits (top hit and stars).
+
+| Name | Story | Says what it does | npm | Repos | Notes |
+|---|---|---|---|---|---|
+| `cluestring` | Detective's corkboard: red string joins scattered clues into one case | Correlation, strongly | Free | 2 (1 star, 0) | Best fit overall |
+| `harehound` | Hare and hounds: a paper chase where hounds follow a trail laid by the hare | Following a trail across hours/days | Free | 7 (0 stars) | Playful, hare = event, hound = engine |
+| `crumbtrace` | Hansel and Gretel breadcrumbs plus trace | Tracing, literally | Free | 0 | Clean |
+| `crumbthread` | Breadcrumb plus thread | Correlation | Free | 0 | Clean, less crisp |
+| `crumbline` | Breadcrumb plus line | Trail | Free | 7 (0 stars) | Weaker than crumbtrace |
+| `crumbtale` | Breadcrumb plus tale | Story | Free | 0 | Soft, less technical |
+| `snailtrace` | A snail is slow (long-running) and leaves a slime trail | Long-running traces | Free | 3 (snailtracer 106 stars, an Ethereum benchmark, one letter off) | Playful, slight near-clash |
+| `threadhound` | Bloodhound that follows one thread through everything | Correlation | Free | 3 (0 stars) | Pairs with `harehound` idea |
+| `yarnhound` | Hound plus yarn: follows the yarn | Correlation | Free | 0 | Odd but clean |
+| `cluethread` | Clue plus thread (Ariadne's clew) | Correlation | Free | 0 | Clean |
+| `cluechase` | Clue plus chase | Following | Free | 2 (0 stars) | Reads as a game |
+| `hareline` | Hare plus line (the trail the hare lays) | Trail | Free | 6 (0 stars) | Looks like a typo of "hairline" |
+| `whisperchain` | Telephone game: a message mutates as it is relayed | Correlation across relays | Free | 38 (chrischoy/WhisperChain, 332 stars) | Prominent repo, avoid |
+| `tattlethread` | A tattletale that follows one thread | Correlation | Free | 0 | Playful but long |
+| `tattlespan` | Tattletale plus span | Tracing | Free | 0 | Playful |
+| `snitchthread` | As above | Correlation | Free | 0 | Long |
+| `dominotrail` | Domino chain: one event knocks over the next | Causality | Free | 0 | Clean |
+| `rubechain` | Rube Goldberg machine: absurdly long causal chain | Causality | Free | 0 | "chain" suggests blockchain |
+| `pigeontrail` | Carrier pigeon relay | Message path | Free | 1 (0 stars) | Odd |
+| `pigeonspan` | Pigeon plus span | Tracing | Free | 0 | Odd |
+| `bottlepost` | Message in a bottle: events drift for days | Long-running | Free | 4 (0 stars) | Weak on tracing |
+| `scenttrail` | Tracker follows a scent | Trail | Free | 2 (0 stars) | Clean |
+| `pebblepath` | Hansel's pebbles | Trail | Free | 6 (0 stars) | Looks like Pebble watch |
+| `snailspan` | Snail plus span | Tracing | Free | 0 | Clean |
+| `slowfuse` | A lit fuse burning slowly toward the end | Long-running | Free | not run | Weak on tracing |
+| `relaytale` | Relay race plus tale | Handoffs | Free | 0 | Clean |
+| `taptrail` / `wiretrail` | Wiretap plus trail (proxy capture) | Proxy tracing | Free | not run | Sounds like surveillance |
+| `distaff` | Real word: the stick holding raw fibre before it is spun into thread; events in, thread out | Weak on first read | Taken | 28 (GuildOfWeavers/distaff, 247 stars, a STARK VM) | Single real word; also an archaic "female side" sense |
+| `dateline` | Real word: the place and date line that opens a news story | Time/place correlation | Taken | 81 (D3-dateline, 37 stars) | Also NBC's "Dateline" (non-tech) |
+| `hodometer` | Ancient wheel counter for distance travelled | Progress of long journeys | Free | 3 (gary23w/Hodometer, 23 stars) | Hard to say |
+| `planimeter` | Instrument that measures an area by tracing its boundary | Literally tracing | Free | 72 (Planimeter game engine, 751 stars, dormant) | 10 letters |
+| `pursuivant` | Herald's follower and record-keeper | Following | Taken | few | Long |
+| `stylograph`, `ichnite`, `ichnology`, `tracklog` | See rounds 4 and 6 | | Free | See rounds 4 and 6 | `ichnite` has a 1-star Ruby logging gem; `tracklog` has a 25-star GPX app |
+
+Failed a hard filter (examples): `shadow`, `hansel`, `bloodhound`, `gumshoe`, `whodunit`, `stakeout`, `hound`, `scent`, `sniffer`, `glowworm`, `blaze`, `gretel` (all have `.dev` registered), `dominoes`, `tailing`, `hodograph`, `occultation` (Docker taken).
+
+## Round 8 best 8
+
+1. **cluestring**: the detective's red string linking scattered clues into one case; correlation is the product. `.dev` and Docker free, npm free. Soft: 2 tiny repos (1 star).
+2. **harehound**: hare and hounds, the paper chase; the engine follows a trail laid across days. Playful, memorable. `.dev`, Docker, npm free. Soft: 7 repos, all 0 stars. Says "tracing" less directly than cluestring.
+3. **crumbtrace**: Hansel and Gretel's breadcrumbs plus trace; the most literal. All free. Soft: zero repos. Slightly less playful.
+4. **snailtrace**: slow things that leave a trail, a joke on "long-running" traces. All free. Soft: `snailtracer` (106 stars, Ethereum benchmark) is one letter away.
+5. **threadhound**: a bloodhound that follows one thread through everything. All free. Soft: 3 repos, 0 stars. Close in feel to the rejected `threadline`.
+6. **distaff**: the only single real word. `.dev` and Docker free. Soft: npm taken; GuildOfWeavers/distaff (247 stars, STARK virtual machine, not observability); metaphor is subtle.
+7. **hodometer**: the oldest "distance travelled" counter; fits hours-to-days workflows. All free. Soft: gary23w/Hodometer (23 stars); awkward to pronounce.
+8. **dominotrail**: one event tips the next; causal chain. All free, zero repos. Longest of the eight and least playful.
+
+Before adopting any of these, register the `.dev`, check the GitHub org name, and run a trademark search (USPTO/EUIPO classes 9 and 42).
