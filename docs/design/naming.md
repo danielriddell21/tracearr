@@ -221,3 +221,66 @@ No observability product, company or tracing library by any of the six finalists
 Before choosing: register the `.dev`, create the GitHub org, and run a trademark search.
 
 Note: product clashes named in the single-word rows (HashiCorp Waypoint, Juniper Contrail, Sentry breadcrumbs, Fathom Analytics, Backtrace.io, Ledger) are from general knowledge and were not individually re-verified; the registry, domain and GitHub results above were all queried live.
+
+---
+
+# Round 5
+
+Owner feedback: likes `theodolite`. This round (1) deep-checks it, (2) proposes more real surveying/measurement/navigation-instrument words. Same methods as round 4. "Free" = 404 / not found.
+
+## Deep check: theodolite
+
+| Check | Finding |
+|---|---|
+| cau-se/theodolite | [cau-se/theodolite](https://github.com/cau-se/theodolite): Kiel University Software Engineering Group scalability-benchmarking framework (Kubernetes operator, Helm install, Apache 2.0). 60 stars, 11 forks, last pushed 2026-09-17 so still maintained. Listed as a SPEC Research Group tool; site theodolite.rocks; many papers and a dissertation ([arXiv 2009.00304](https://arxiv.org/pdf/2009.00304)). Same wider field (monitoring and benchmarking of cloud-native systems, with a MooBench variant that measures OpenTelemetry/Kieker overhead), but it is a load-testing/benchmark tool, not a tracer. Confusion risk is real among researchers and Kubernetes operators searching for "theodolite", less so for generic users |
+| Docker Hub | **Taken**: org `theodolite` (Kiel University) with 9 image repos (benchmark apps, tens of thousands of pulls in total). A different namespace would be needed, e.g. `theodolitedev/...` or GHCR only |
+| GitHub | Org `Theodolite` exists; other orgs `TheodoliteGroup`, `Theodoliteshop`. Repos: TheodoliteGroup/Theodolite (Swift view framework, 72 stars, dormant since 2019) |
+| Other 2026 projects using the exact name | Several new ones: npm `theodolite` 0.2.0 (a code-ownership map tool, [joshuafitzmorris/theodolite](https://github.com/joshuafitzmorris/theodolite), created Oct 2026); crates.io `theodolite` (an LSP-bridge MCP server, [qompassai/theodolite](https://github.com/qompassai/theodolite), created Oct 2026); whp199/theodolite (40 stars, Python, an LLM neuron atlas). PyPI is free |
+| `.dev` / `.io` / `.com` | `.dev` **not registered** (RDAP 404). `.io` registered 2026-02-27 (renewed to 2028) and **serving a live product**: "Theodolite - Who can reach what matters", a cloud-access/sensitive-data security product (AWS, Azure, SharePoint). `.com` redirects to swisstek.com. theodolite.org/.rocks used by the Kiel project |
+| Trademarks/companies | THEODOLITE is a registered mark of Hunter Research and Technology, LLC for navigation/surveying/measurement mobile software ([serial 85237387](https://trademark.justia.com/852/37/theodolite-85237387.html), plus a 2021 filing); that is the well-known "Theodolite" phone app, in the software class. Also a security product on theodolite.io. Real trademark exposure and a crowded name |
+| Meaning/pronunciation | "the-OD-oh-lite" (4 syllables, 10 letters); the instrument measures horizontal and vertical angles for triangulation, a fair metaphor for locating events precisely in a workflow. Meaning understood in English and most European languages |
+| CLI ergonomics | 10 characters is long to type. A short binary alias is plausible (`theo` or `tdl`) but not checked against existing packages; `theo` is a common first name |
+
+Verdict (2 lines):
+- Not recommended as the primary name: although `.dev` is free, the name is already used by an active research benchmark tool in the same observability niche (cau-se/theodolite, owns the Docker org), a live `.io` security product, new npm/crates projects, and a THEODOLITE software trademark in the navigation/measurement class.
+- If the owner still wants it: use `.dev`, GHCR instead of Docker Hub, and have a lawyer check the Hunter Research mark.
+
+## New instrument-word candidates
+
+Same format as before. `.dev` and `.io` columns come from RDAP.
+
+| Name | Meaning | `.dev` / `.io` | npm / PyPI / crates | Docker | GitHub exact login, repos | Conflicts | Verdict |
+|---|---|---|---|---|---|---|---|
+| `planimeter` | Instrument that measures an area by tracing its boundary with a pointer; "tracing" is literal | **Free** / taken | Free x3 | Free | Org `Planimeter` exists; 72 repos ([Planimeter game engine](https://github.com/Planimeter/game-engine-2d), 751 stars, dormant since 2022) | planimeter.com live | Good |
+| `hodometer` | Ancient instrument counting wheel turns to measure distance travelled (odometer's ancestor) | **Free** / free | Free x3 | Free | No user; 3 repos ([gary23w/Hodometer](https://github.com/gary23w/Hodometer), 23 stars, a Windows tray app) | hodometer.com live | Good, but hard to pronounce ("ho-DOM-eter") |
+| `clinometer` | Measures slope/inclination | **Free** / free | Free x3 | Free | No user; 56 repos (BasicAirData/Clinometer, an Android app, 47 stars) | clinometer.com no response | Good on availability, weak on meaning for tracing |
+| `inclinometer` | Same instrument, alternate name | **Free** / free | Free x3 | Free | No user; 199 repos | | Acceptable, long |
+| `tachymeter` | Measures rate/speed (also a watch bezel scale) | **Free** / free | npm and crates free; PyPI taken | Taken | User exists; 15 repos including [jamiealquiza/tachymeter](https://github.com/jamiealquiza/tachymeter) (140 stars, active Go timing library, same perf-measurement space) | tachymeter.com live | Acceptable, but the Go library clashes |
+| `graticule` | Reticle/grid of lines used to measure positions on a map or scope | **Free** / taken | npm and crates taken; PyPI free | Taken | User exists; 154 repos (a geocoding Ruby gem 298 stars; Leaflet graticule plugins) | graticule.com live | Poor, registries taken |
+| `collimator` | Instrument that aligns rays into parallel beams | **Free** / taken | npm and PyPI taken; crates free | Taken | User exists; 80 repos | Also the name of a simulation software company (unverified) | Poor |
+| `telemetron` | Telemeter-like coinage | **Free** / taken | npm and PyPI free; crates taken | Taken | User exists; 23 repos | Borderline coinage, not a standard word | Avoid (rule: real words only) |
+| `alidade` | Sighting rule for plane tables | Taken / taken | Taken x3 | Free | User exists; 38 repos | | Avoid |
+| `gnomon` | Sundial pointer | Taken / taken | Taken x3 | Taken | User exists; 246 repos | | Avoid |
+| `chronograph` | Time-measuring instrument | Taken / taken | Taken x3 | Free | Org exists; 389 repos | | Avoid |
+| `odometer` | Counts distance travelled | Taken / taken | Taken x3 | Free | User exists; 969 repos | | Avoid |
+| `heliograph` | Signalling mirror | Taken / taken | npm, crates taken; PyPI free | Taken | User exists; 63 repos | | Avoid |
+| `pelorus` | Ship's compass-bearing card | Taken / taken | Taken x3 | Taken | Org exists; 75 repos | | Avoid |
+| `azimuth` | Compass bearing angle | Taken / taken | Taken x3 | Taken | Org exists; 1k repos | | Avoid |
+| `kymograph` | Records motion/pressure on a rotating drum, i.e. a trace over time | Taken / taken | Free x3 | Free | User exists; 70 repos | `.dev` already registered | Avoid, .dev gone |
+| `fiducial` | Reference mark used for measurement | Taken / taken | npm free; PyPI, crates taken | Taken | User exists; 368 repos | | Avoid |
+| `ephemeris` | Table of positions over time | Taken / taken | Taken x3 | Taken | User exists; 747 repos | | Avoid |
+| `dioptra` | Ancient Greek sighting instrument | Taken / taken | npm, PyPI taken; crates free | Taken | Org exists; 101 repos | [usnistgov/dioptra](https://github.com/usnistgov/dioptra) (AI testing, 304 stars, active) | Avoid |
+| `groma` | Roman surveying cross | Taken / taken | npm and crates free; PyPI taken | Taken | User exists; 1.7k repos | | Avoid |
+| `telemeter` | Remote measuring device | Taken / taken | npm and crates free; PyPI taken | Taken | Org exists; 371 repos | | Avoid |
+| `stadia`, `heliotrope`, `rangefinder` | Surveying terms | Taken / taken | Mostly taken | Taken | Exist | Stadia is also Google's gaming service | Avoid |
+| `transit`, `plumb` | Surveying instruments | Taken / taken | Taken x3 | Taken | 55k and 16k repos | | Avoid |
+
+No observability product or company by the names of the top five turned up in web searches, which were shallow. Run a real trademark search before choosing.
+
+## Round 5 picks (best 5 new)
+
+1. **planimeter**: the instrument works by tracing a boundary, so the metaphor is literal and apt. `.dev`, npm, PyPI, crates and Docker free. Key conflict: GitHub org `Planimeter` (a dormant Lua game engine, 751 stars) and `.io` taken.
+2. **hodometer**: distance-travelled counter, a good fit for tracking progress across long workflows. Everything free including `.dev`, `.io`, Docker and GitHub login. Key conflict: gary23w/Hodometer (Windows app, 23 stars) and it is awkward to say.
+3. **clinometer**: everything free, `.dev` included. Key conflict: BasicAirData/Clinometer (Android app, 47 stars); the slope-measuring meaning is weakly tied to tracing.
+4. **inclinometer**: same as clinometer but longer; everything free. Key conflict: none beyond generality; 199 repo hits.
+5. **tachymeter**: measures rate; `.dev`, `.io`, npm and crates free. Key conflict: jamiealquiza/tachymeter (140-star, active Go timing library), PyPI taken, and Docker and GitHub names taken.
