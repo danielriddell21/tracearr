@@ -674,3 +674,92 @@ Failed a hard filter: `chronoplex` and `filometer` and `sequiter` (Docker user t
 8. **aitiodrome**: aitia + dromos = "course of causes", the domino chain as a track. All pass, 0 repos. 10 letters, harder to spell than ichnodrome.
 
 Runners-up: `ichnophore` (track-bearer), `mitodrome` (the thread's course), `stibonema` (trodden-path thread), `aitiochron` (cause-time), `hodonym` (a real, obscure word).
+
+---
+
+# Round 11 (Anglo/Norse compounds)
+
+Owner direction: one fused word built from two Old English / Old Norse / Middle English roots (or anglicised forms), the way wayfarer, wheelwright or kenning-compounds are made. No "-trace", no modern English mashups. It should read like a plausible old word and evoke following a trail or thread of causes over time. Roots: wyrd (what comes to pass, fate), spor/spur (track), last (footprint), stig/sith (path/journey), fare, wend, thread, tide (time), spell (tale), -wright (maker), -ward, -ling, -fold, -stead, -mark, -ren (run). Everything from rounds 1-10 is excluded.
+
+Method as Round 8: hard = `<name>.dev` free (Google RDAP 404) + Docker Hub user and org free (404); soft = GitHub repo-name hits (count, top hit, stars) and npm. Checked 2026-11-30. about 64 compounds probed; all but four listed (the four failures are below). Two shallow web searches on finalists found no devtools/observability product under any finalist name (only generic tracing listicles and unrelated "wyrd" games/calendar tools); not a trademark search. Roots: wyrd = fate/events that come to pass, spor/spur = track, last = footprint/track, stig = path (ON stigr), sith = journey (OE sith), leid = way (ON leid), ferd = journey (ON ferd), fare = go/journey, wend = go/turn, tide = time, spell = tale.
+
+## Candidates passing all three hard filters (`.dev`, Docker user, Docker org free; npm free unless noted)
+
+| Name | Roots / meaning | Repos |
+|---|---|---|
+| `wyrdwend` | wyrd + wend = the going of fate; events unfolding | 0 |
+| `wyrdspor` | wyrd + spor = track of what comes to pass | 0 |
+| `wyrdstead` | wyrd + stead = place where fate is recorded | 0 |
+| `wyrdsith` | wyrd + sith = the journey of fate | 0 |
+| `wyrdren` | wyrd + ren = fate's run | 0 |
+| `wyrdmark` | wyrd + mark = fate-mark | 0 |
+| `wyrdfold` | wyrd + fold | 1 (0 stars) |
+| `wyrdling` | wyrd + ling = child of fate | 2 (0) |
+| `wyrdwright` | wyrd + wright = fate-maker | 1 (0) |
+| `wyrdway` | wyrd + way | 1 (etomarat/wyrdway, 2 stars) |
+| `lastwyrd` | last (footprint) + wyrd = footprint-fate | 0 |
+| `sporwyrd` | spor + wyrd | 0 |
+| `tidewyrd` | tide + wyrd = fate over time | 0 |
+| `spurfare` | spur + fare = track-journey (cf. wayfarer) | 0 |
+| `spurwend` | spur + wend = go along the track | 0 |
+| `spurward` | spur + ward = track-guardian / toward the track | 0 |
+| `spurwright` | spur + wright = track-maker (cf. wheelwright) | 0 |
+| `spurren` | spur + ren = track-run | 0 |
+| `spurling` | spur + ling | 9 (0, noise: surname) |
+| `lastfare` | last + fare = footprint-journey | 1 (0) |
+| `laststead` | last + stead = footprint-place | 0 |
+| `lastwright` | last + wright = footprint-maker (a "last" is also a cobbler's form) | 0 |
+| `lastling` | last + ling | 1 (0) |
+| `lastmark` | last + mark | 19 (0, noise) |
+| `lastspell` | last + spell | 5 (0) |
+| `lastward` | last + ward | 6 (0) |
+| `stigfare` | stig (ON path) + fare = path-journey | 0 |
+| `stigwend` | stig + wend | 0 |
+| `stigspell` | stig + spell = path-tale | 0 |
+| `leidwend` | leid (ON way) + wend | 0 |
+| `ferdwend` | ferd (ON journey) + wend | 0 |
+| `ferdspell` | ferd + spell = journey-tale | 0 |
+| `sithspell` | sith (journey) + spell = journey-tale (cf. gospel/godspell) | 0 |
+| `sithling` | sith + ling | 0 |
+| `sithfold` | sith + fold | 0 |
+| `tidesith` | tide + sith = time-journey | 0 |
+| `tidespor` | tide + spor = time-track | 0 |
+| `tidefare` | tide + fare = time-journey | 1 (0; tidefarer-codex) |
+| `tidewend` | tide + wend = going with the tide/time | 0 |
+| `tidewyrd` | see above | 0 |
+| `tidling` | tide + ling | 0 |
+| `tidefold` | tide + fold | 2 (0) |
+| `tidespell` | tide + spell = time-tale | 1 (0) |
+| `tidewick` | tide + wick (settlement) | 5 (0) |
+| `slothwend` | sloth (ON slod, trail; cf. sleuth) + wend | 0 |
+| `slodspell` | slod + spell = trail-tale | 0 |
+| `slothmark` | sloth + mark | 4 (Slothmarks, 2 stars); "sloth" misreads as the animal |
+| `spellwend` | spell + wend = the tale goes on | 0 |
+| `spellfare` | spell + fare = tale-journey | 0 |
+| `spellstead` | spell + stead = tale-place | 0 |
+| `spellfold` | spell + fold | 2 (0) |
+| `sporspell` | spor + spell = track-tale | 0 |
+| `wendspell` | wend + spell | 0 |
+| `wayspell` | way + spell = way-tale | 0 |
+| `threadwend` | thread + wend = thread-going | 0 |
+| `threadling` | thread + ling | 7 (Florob/threadlings, 5 stars) |
+| `threadren` | thread + ren | 6 (0, noise) |
+| `wendwright` | wend + wright = journey-maker | 0 |
+| `stigspell` | see above | 0 |
+
+Failed a hard filter: `spellwright`, `tidewright` (.dev registered; tidewright also has a 79-star repo), `wendling` (.dev registered), `lastren` (Docker user and org taken).
+
+## Round 11 best 8
+
+1. **spurfare**: spur (track) + fare (journey), shaped like wayfarer/seafarer: one who travels the track. 8 letters, easy to say and type. All hard filters pass, npm free, 0 repos. Closest to "reads like a real old word".
+2. **wyrdwend**: wyrd (what comes to pass) + wend (go): events as they come to pass, one after another; also echoes "weird" and "wend your way". 8 letters. All pass, npm free, 0 repos.
+3. **sithspell**: sith (journey) + spell (tale), patterned on godspell/gospel: the tale of a journey, the stitched story of a workflow. 9 letters. All pass, 0 repos. Slight "Sith" read in modern ears.
+4. **spurwright**: spur (track) + wright (maker), like wheelwright/playwright: the maker of tracks. 10 letters. All pass, 0 repos.
+5. **tidespor**: tide (time) + spor (track): the track left over time, which fits hours-to-days workflows. 8 letters, playful. All pass, 0 repos. Spor is the Scandinavian "spoor" cognate.
+6. **stigfare**: ON stig (path) + fare: path-faring; short and CLI-friendly. All pass, 0 repos. Slight "stig/stigma" read.
+7. **wyrdspor**: wyrd + spor: the track of what comes to pass, causality as a footprint trail. 8 letters. All pass, 0 repos.
+8. **spellwend**: spell (tale) + wend (go): the tale wends on; storytelling flavour for stitching events into a tale. 9 letters. All pass, 0 repos.
+
+Runners-up: `wayspell`, `lastwright`, `threadwend`, `tidefare`, `slodspell`. No finalist has any repo hit with stars; none has an npm package.
+
+Before adopting any, register the `.dev`, check the GitHub org name, and run a trademark search (USPTO/EUIPO classes 9 and 42).
